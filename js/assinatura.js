@@ -7,8 +7,8 @@
   try { ligado = localStorage.getItem(CHAVE) !== 'nao'; } catch (e) { /* sem acesso: fica ligado */ }
 
   const som = new Audio();
-  som.preload = 'none';
-  som.src = 'sounds/abertura.mp3';
+  som.preload = 'auto';
+  som.src = 'sounds/abertura-2.mp3';
   let aEsperaDeToque = false;
 
   const tocar = () => { som.currentTime = 0; return som.play(); };
@@ -28,7 +28,14 @@
     tocar().then(desistir).catch(() => { aEsperaDeToque = true; });
   }
 
+  /* Carrega o som logo à abertura, para começar sem demora quando se toca */
   if (ligado) {
+    fetch('sounds/abertura-2.mp3')
+      .then((r) => (r.ok ? r.blob() : Promise.reject()))
+      .then((dados) => {
+        if (som.paused && !som.currentTime) { som.src = URL.createObjectURL(dados); som.load(); }
+      })
+      .catch(() => {});
     tocar().catch(() => {
       aEsperaDeToque = true;
       ['touchend', 'click'].forEach((t) => document.addEventListener(t, primeiroToque, true));
