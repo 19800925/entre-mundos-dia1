@@ -1049,3 +1049,6 @@ body.alto-contraste .screen { color: #fff; }
 body.alto-contraste :is(.nota, .dim, p, small) { color: #fff; opacity: 1; }
 body.alto-contraste :is(.papel, .oracle-card) :is(p, small), body.alto-contraste #oraculo #oracleText { color: #241d45; }
 body.alto-contraste :is(.pill, .folha-dia, .msg-card-home) { border-color: var(--gold); }
+/* Alvos de toque de pelo menos 44 px */
+[data-estante] { min-height: 44px; }
+.passos-dias button { min-width: 44px; min-height: 44px; }
