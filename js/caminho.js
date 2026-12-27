@@ -64,7 +64,7 @@
     }
     if (!window.EM_TESTE) return;
     if (!nivel2Aberto()) {
-      const b = novo('button', 'paginas-link', 'TESTE: ABRIR O NÍVEL 2');
+      const b = novo('button', 'pill gold destaque-nivel', '✦ ABRIR O NÍVEL 2 ✦');
       b.addEventListener('click', () => { window.EM_TESTE_NIVEL2 = true; mudarNivel(2); });
       zona.append(b);
     }
@@ -212,7 +212,7 @@
     cartao.append(b);
     mostrarResposta(N().final);
     if (nivel === 1) {
-      const c = novo('button', 'pill gold', 'CONTINUAR PARA O NÍVEL 2 ✦');
+      const c = novo('button', 'pill gold destaque-nivel', '✦ CONTINUAR PARA O NÍVEL 2 ✦');
       c.addEventListener('click', () => mudarNivel(2));
       cartao.append(c);
     }
