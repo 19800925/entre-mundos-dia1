@@ -635,3 +635,13 @@ html, body, .app-shell { height: 100vh; }
 #silencio > * { flex-shrink: 0; }
 .sons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 8px 20px 0; }
 .sons .pill { min-width: 0; height: 36px; padding: 0 14px; font-size: 10px; }
+
+/* ─── CHECK-IN ─── */
+#mensagem { justify-content: flex-start; }
+#mensagem > * { flex-shrink: 0; }
+#mensagem .hero { flex: 0 0 auto; }
+.checkin { width: 100%; padding: 0 20px 12px; text-align: center; }
+.checkin h2 { font-family: 'Cinzel', serif; font-size: 11px; font-weight: 400; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 12px; }
+.checkin-opcoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.checkin .pill { min-width: 0; height: 40px; padding: 0 14px; font-size: 10px; }
+#checkinNota { min-height: 20px; margin-top: 8px; font-size: 13px; font-style: italic; color: var(--gold-light); }
