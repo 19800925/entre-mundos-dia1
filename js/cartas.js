@@ -42,6 +42,14 @@
     quemfui: { nome: 'Carta a quem fui', curto: 'A quem fui', ajuda: 'Reconhece o caminho, as dificuldades e as conquistas.', inicio: 'Vi o caminho que fizeste…' },
     nunca: { nome: 'Carta que nunca vou enviar', curto: 'Que nunca vou enviar', ajuda: 'O que ficou por dizer a alguém? Esta carta fica só contigo.', inicio: 'Nunca te disse que…' },
   };
+  /* Pontos de partida, opcionais, para a carta que não se envia */
+  const COMECOS = [
+    ['Não consegui dizer adeus', 'Ficou por te dizer adeus… '],
+    ['Quero agradecer', 'Quero agradecer-te por… '],
+    ['Magoou-me', 'Quando isto aconteceu, senti… '],
+    ['Tenho saudades', 'Tenho saudades de… '],
+  ];
+  const soComeco = (t) => COMECOS.some(([, c]) => c.trim() === t.trim());
   const tipoDe = (c) => TIPOS[c.tipo] || TIPOS.futuro; /* as cartas antigas eram para o futuro */
   let escolhido = 'futuro';
   let dataEscolhida = '';
@@ -153,8 +161,27 @@
     texto.rows = 9;
     texto.setAttribute('aria-label', 'A tua carta');
     texto.value = rascunho();
-    texto.addEventListener('input', () => rascunho(texto.value));
+    texto.addEventListener('input', () => {
+      rascunho(texto.value);
+      chips.querySelectorAll('button').forEach((b) => marca(b, texto.value.startsWith(b.dataset.comeco.trim())));
+    });
     papel.append(titulo, ajuda, texto);
+    const partida = novo('div', 'carta-partida');
+    const chips = novo('div', 'carta-comecos');
+    COMECOS.forEach(([nome, comeco]) => {
+      const b = botao(nome, 'pill', () => {
+        const escolher = b.getAttribute('aria-pressed') !== 'true';
+        /* nunca apaga nem substitui o que já escreveste */
+        if (!texto.value.trim() || soComeco(texto.value)) {
+          texto.value = escolher ? comeco : '';
+          rascunho(texto.value);
+        } else showToast('O teu texto mantém-se');
+        atualizar();
+      });
+      b.dataset.comeco = comeco;
+      chips.append(b);
+    });
+    partida.append(novo('p', 'nota', 'Se quiseres, começa por aqui:'), chips, novo('p', 'nota', 'Podes parar quando quiseres.'));
     const pergunta = novo('h3');
     const opcoes = novo('div', 'carta-datas');
     const data = novo('input');
@@ -164,7 +191,7 @@
     data.min = emDias(1);
     data.value = dataEscolhida;
     const selar = botao('', 'pill gold', () => guardar());
-    f.append(papel, pergunta, opcoes, novo('p', 'nota', 'Ou escolhe o dia:'), data, selar);
+    f.append(partida, papel, pergunta, opcoes, novo('p', 'nota', 'Ou escolhe o dia:'), data, selar);
 
     const atualizar = () => {
       const tipo = TIPOS[escolhido];
@@ -174,6 +201,9 @@
       pergunta.textContent = escolhido === 'futuro' ? 'QUANDO A QUERES RELER?' : 'QUERES RELÊ-LA NUMA DATA?';
       selar.textContent = data.value ? 'SELAR A CARTA ✦' : 'GUARDAR NO ENVELOPE ✦';
       if (escolhido === 'futuro') selar.textContent = 'SELAR A CARTA ✦';
+      partida.hidden = escolhido !== 'nunca';
+      if (partida.hidden && soComeco(texto.value)) { texto.value = ''; rascunho(''); }
+      chips.querySelectorAll('button').forEach((b) => marca(b, texto.value.startsWith(b.dataset.comeco.trim())));
       tipos.querySelectorAll('button').forEach((b) => marca(b, b.dataset.tipo === escolhido));
       opcoes.querySelectorAll('button').forEach((b) => {
         marca(b, b.dataset.data === data.value);
@@ -195,7 +225,7 @@
     data.addEventListener('input', () => { dataEscolhida = data.value; atualizar(); });
 
     function guardar() {
-      if (texto.value.trim().length < 3) { showToast('Escreve primeiro a tua carta'); return; }
+      if (texto.value.trim().length < 3 || soComeco(texto.value)) { showToast('Escreve primeiro a tua carta'); return; }
       const abre = data.value;
       if (escolhido === 'futuro' && !abre) { showToast('Escolhe quando a queres reler'); return; }
       if (abre && abre <= hoje()) { showToast('Escolhe uma data no futuro'); return; }
