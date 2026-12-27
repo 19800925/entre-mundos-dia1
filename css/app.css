@@ -761,3 +761,33 @@ html, body, .app-shell { height: 100vh; }
 /* a indicação e os botões só aparecem depois de o livro abrir */
 #oraculo .virar-dica, #oraculo .actions, #oraculo .paginas-link { transition: opacity 0.4s ease; }
 #oraculo.a-abrir-livro .virar-dica, #oraculo.a-abrir-livro .actions, #oraculo.a-abrir-livro .paginas-link { opacity: 0; transition: none; }
+
+/* ─── CAMINHOS ─── */
+#mensagem #caminhoBtn { margin: 0 auto; }
+#caminho > * { flex-shrink: 0; }
+#caminhoVoltar { margin: 8px auto 0; }
+#caminhoTrilho { list-style: none; width: 220px; margin: 8px auto 0; padding: 0; }
+#caminhoTrilho li { position: relative; height: 58px; display: flex; justify-content: center; }
+#caminhoTrilho li:nth-child(4n+2) { transform: translateX(52px); }
+#caminhoTrilho li:nth-child(4n+4) { transform: translateX(-52px); }
+#caminhoTrilho li:not(:last-child)::after { content: ''; position: absolute; top: 42px; height: 18px; width: 2px; background: linear-gradient(var(--gold), transparent); opacity: 0.5; }
+.passo { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gold); background: #141b42; color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 14px; cursor: pointer; }
+.passo.feito { background: var(--gold); color: #141b42; }
+.passo.aberto { box-shadow: 0 0 0 4px rgba(201,168,76,0.25), 0 0 20px rgba(201,168,76,0.7); }
+.passo:disabled { opacity: 0.3; cursor: default; }
+#caminhoEstado { margin: 10px 24px 4px; text-align: center; font-style: italic; color: var(--gold-light); }
+#caminhoDia { width: calc(100% - 48px); margin: 10px 24px; padding: 24px 22px; text-align: center; border: 1px solid rgba(201,168,76,0.25); border-radius: 20px; background: rgba(255,255,255,0.03); }
+#caminhoDia:empty { display: none; }
+#caminhoDia h2 { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 400; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 12px; }
+#caminhoDia h3 { font-family: 'Cinzel', serif; font-size: 10px; font-weight: 400; letter-spacing: 0.22em; color: var(--gold); margin: 22px 0 8px; }
+#caminhoDia p { font-size: 16px; line-height: 1.6; }
+#caminhoDia .caminho-mensagem { font-style: italic; font-size: 18px; }
+#caminhoDia .pill { min-width: 0; height: 40px; padding: 0 18px; margin-top: 12px; font-size: 10px; }
+#caminhoDia .caminho-concluir { display: block; margin: 26px auto 0; }
+.caminho-aviso { padding: 4px 32px 0; text-align: center; }
+/* ecrã Mensagem: dar lugar à entrada dos Caminhos */
+#mensagem .hero-eye { width: min(36vw, 140px); }
+#mensagem .msg-card-home { margin-top: 18px; margin-bottom: 18px; }
+#mensagem .checkin { padding-bottom: 0; }
+#mensagem #caminhoBtn { min-height: 34px; }
+@media (max-height: 700px) { #mensagem .hero-eye { width: 74px; } #mensagem .msg-card-home { margin-top: 12px; margin-bottom: 10px; } }
