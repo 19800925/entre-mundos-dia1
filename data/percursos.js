@@ -136,4 +136,268 @@ const PERCURSOS = [
       {"titulo": "Uma nova rotina", "mensagem": "A vida nova mora nos dias comuns.", "reflexao": "Grandes decisões sustentam-se em hábitos pequenos, ligados a algo que já fazes.", "pergunta": "Que hábito simples apoiaria quem queres ser?", "exercicio": "Completa: «Depois de…, vou…». Experimenta hoje.", "pausa": ["silencio", 60], "fecho": "Plantaste algo que se rega todos os dias."},
       {"titulo": "A nova etapa", "mensagem": "Não precisas de ver a estrada inteira para continuar.", "reflexao": "Haverá avanços e pausas. Recomeçar outra vez, quando for preciso, também faz parte.", "pergunta": "Como queres tratar-te quando algo não correr como esperavas?", "exercicio": "Escreve uma frase de encorajamento para um dia difícil e guarda-a à mão.", "pausa": ["silencio", 300], "fecho": "Recomeçaste. E podes fazê-lo as vezes que precisares."},
     ] },
+  {
+    "id": "regresso",
+    "nome": "Regresso a Mim",
+    "duracao": 21,
+    "simbolo": "simbolo-regresso.webp",
+    "escolha": "Quero voltar a mim.",
+    "descricao": "Três semanas para escutar, libertar e florescer.",
+    "objetivo": "Perceber o que precisas, largar o que pesa e viver mais de acordo com o que és.",
+    "semanas": [
+      "SEMANA 1 · ESCUTAR",
+      "SEMANA 2 · LIBERTAR",
+      "SEMANA 3 · FLORESCER"
+    ],
+    "final": "O regresso não é um lugar onde se chega uma vez. É um caminho que já sabes fazer.",
+    "resumo": "Durante três semanas escutaste o que sentes, largaste alguns pesos e escolheste o que queres ver florescer.",
+    "dias": [
+      {
+        "titulo": "Chegar",
+        "mensagem": "Antes de mudar alguma coisa, chega onde estás.",
+        "reflexao": "Passamos dias inteiros um passo à frente de nós. Regressar começa por notar o momento presente.",
+        "pergunta": "Como chegas hoje a este caminho?",
+        "exercicio": "Escolhe uma palavra para o teu estado, como se fosse o tempo lá fora: nevoeiro, sol, vento. Aponta-a.",
+        "pausa": [
+          "respiracao"
+        ],
+        "fecho": "Chegaste. É o primeiro passo do regresso."
+      },
+      {
+        "titulo": "A energia",
+        "mensagem": "O teu dia deixa pistas sobre o que precisas.",
+        "reflexao": "Há horas em que tudo flui e outras em que tudo pesa. Conhecê-las evita exigir o mesmo de ti a toda a hora.",
+        "pergunta": "Em que momentos do dia te sentes com mais e com menos energia?",
+        "exercicio": "Traça uma linha do teu dia, a subir e a descer conforme a energia, e marca o ponto mais alto.",
+        "pausa": [
+          "silencio",
+          60
+        ],
+        "fecho": "Agora conheces melhor o teu ritmo."
+      },
+      {
+        "titulo": "Os sentidos",
+        "mensagem": "O corpo vive sempre no presente.",
+        "reflexao": "Quando a cabeça anda longe, os sentidos trazem de volta sem esforço.",
+        "pergunta": "Que sensação simples te faz bem e costuma passar despercebida?",
+        "exercicio": "Faz uma refeição ou uma bebida sem ecrãs, atenta apenas ao sabor, ao cheiro e à temperatura.",
+        "pausa": [
+          "silencio",
+          60
+        ],
+        "fecho": "Houve um momento inteiro que foi só teu."
+      },
+      {
+        "titulo": "A música de dentro",
+        "mensagem": "Há sons que dizem o que as palavras não dizem.",
+        "reflexao": "A música que procuras sem pensar mostra muitas vezes o que se passa em ti.",
+        "pergunta": "Que canção se parece contigo nesta fase, e porquê?",
+        "exercicio": "Ouve essa canção do início ao fim, sem fazer mais nada.",
+        "pausa": [
+          "silencio",
+          120
+        ],
+        "fecho": "Deste som ao que sentes."
+      },
+      {
+        "titulo": "O sim e o não",
+        "mensagem": "O corpo costuma responder antes de ti.",
+        "reflexao": "Perante um convite ou um pedido, há um aperto ou um alívio. Esse sinal merece atenção.",
+        "pergunta": "A que disseste que sim ultimamente, querendo dizer que não?",
+        "exercicio": "Antes de responder ao próximo pedido, conta até três e repara no que sentes no peito e na barriga.",
+        "pausa": [
+          "respiracao"
+        ],
+        "fecho": "Ouviste um sinal que é teu."
+      },
+      {
+        "titulo": "O que falta",
+        "mensagem": "Uma saudade pode apontar para uma necessidade.",
+        "reflexao": "O que te faz falta nem sempre é uma coisa. Pode ser tempo, riso, companhia ou silêncio.",
+        "pergunta": "De que tens saudades na tua própria vida?",
+        "exercicio": "Escolhe uma dessas saudades e marca no calendário um momento para ela.",
+        "pausa": [
+          "silencio",
+          120
+        ],
+        "fecho": "Deste lugar ao que te faz falta."
+      },
+      {
+        "titulo": "Uma semana a escutar",
+        "mensagem": "Escutar é uma forma de respeito.",
+        "reflexao": "Sete dias de atenção mostram coisas que a pressa escondia.",
+        "pergunta": "Que coisa aprendeste sobre ti nestes dias que não queres esquecer?",
+        "exercicio": "Relê as tuas respostas desta semana e sublinha, na cabeça ou num papel, uma frase que te surpreendeu.",
+        "pausa": [
+          "silencio",
+          120
+        ],
+        "fecho": "A primeira semana está completa. Já te ouves melhor."
+      },
+      {
+        "titulo": "Os pesos pequenos",
+        "mensagem": "Nem tudo o que pesa é grande.",
+        "reflexao": "Pequenas pendências juntas ocupam muito espaço cá dentro.",
+        "pergunta": "Que pequenas coisas por resolver te andam a ocupar a cabeça?",
+        "exercicio": "Escolhe uma que demore menos de dez minutos e fecha-a hoje.",
+        "pausa": [
+          "silencio",
+          60
+        ],
+        "fecho": "Um peso a menos."
+      },
+      {
+        "titulo": "As comparações",
+        "mensagem": "Cada vida tem o seu relógio.",
+        "reflexao": "Comparamos o nosso dia inteiro com o melhor momento de outra pessoa. A balança nunca fica justa.",
+        "pergunta": "Com quem te comparas mais, e o que revela isso sobre o que desejas?",
+        "exercicio": "Passa o resto do dia sem abrir a rede ou o sítio onde mais te comparas.",
+        "pausa": [
+          "respiracao"
+        ],
+        "fecho": "Voltaste a olhar para o teu próprio caminho."
+      },
+      {
+        "titulo": "Os «devia»",
+        "mensagem": "Um «devia» pode ser uma ordem antiga.",
+        "reflexao": "Muitas obrigações continuam connosco muito depois de fazerem sentido.",
+        "pergunta": "Que «devia» te acompanha há demasiado tempo?",
+        "exercicio": "Diz essa frase em voz alta começando por «Posso», em vez de «Devia». Repara no que muda.",
+        "pausa": [
+          "silencio",
+          60
+        ],
+        "fecho": "Trocaste uma ordem por uma escolha."
+      },
+      {
+        "titulo": "A necessidade de agradar",
+        "mensagem": "A tua presença vale mais do que o teu desempenho.",
+        "reflexao": "Querer que gostem de nós é humano. Cansa quando passa a mandar em tudo.",
+        "pergunta": "Onde mostras uma versão de ti para não desiludir?",
+        "exercicio": "Dá hoje uma opinião simples e verdadeira numa conversa sem grande risco, como a escolha de um filme ou de um prato.",
+        "pausa": [
+          "respiracao"
+        ],
+        "fecho": "A tua voz teve um pouco mais de espaço."
+      },
+      {
+        "titulo": "O ressentimento",
+        "mensagem": "Guardar uma mágoa também dá trabalho.",
+        "reflexao": "Largar não é dizer que esteve certo. É deixar de carregar a cena todos os dias. Vai só até onde te sentires em segurança.",
+        "pergunta": "Que mágoa pequena voltas a repetir por dentro?",
+        "exercicio": "Sacode os braços, as mãos e os ombros durante um minuto, como quem sacode água, e deixa o corpo pousar.",
+        "pausa": [
+          "silencio",
+          120
+        ],
+        "fecho": "O corpo largou um pouco. Chega por hoje."
+      },
+      {
+        "titulo": "O ecrã",
+        "mensagem": "O silêncio faz falta mais vezes do que parece.",
+        "reflexao": "Enchemos cada intervalo com um ecrã. Alguns intervalos existem para respirar.",
+        "pergunta": "O que procuras quando pegas no telemóvel sem motivo?",
+        "exercicio": "Deixa o telemóvel noutra divisão durante trinta minutos.",
+        "pausa": [
+          "silencio",
+          60
+        ],
+        "fecho": "Houve espaço entre ti e o ruído."
+      },
+      {
+        "titulo": "Mais leve",
+        "mensagem": "Largar é um gesto que se repete.",
+        "reflexao": "Nesta semana olhaste para pesos diferentes. Alguns saem depressa, outros pedem tempo.",
+        "pergunta": "O que te sentes capaz de deixar ficar para trás a partir de hoje?",
+        "exercicio": "Arruma ou oferece um objeto que já pertence a uma fase que terminou.",
+        "pausa": [
+          "silencio",
+          300
+        ],
+        "fecho": "A segunda semana está completa. Há mais espaço em ti."
+      },
+      {
+        "titulo": "O que floresce",
+        "mensagem": "Há coisas em ti prontas a crescer.",
+        "reflexao": "Depois de largar, sobra espaço. Vale a pena escolher o que o ocupa.",
+        "pergunta": "O que gostarias de ver crescer em ti?",
+        "exercicio": "Planta, rega ou cuida de algo vivo, e deixa que te lembre dessa intenção.",
+        "pausa": [
+          "silencio",
+          120
+        ],
+        "fecho": "Semeaste uma intenção."
+      },
+      {
+        "titulo": "A curiosidade",
+        "mensagem": "Aprender devolve movimento.",
+        "reflexao": "A curiosidade não precisa de utilidade. Basta que te acorde.",
+        "pergunta": "O que sempre quiseste experimentar e ainda não experimentaste?",
+        "exercicio": "Dedica quinze minutos a descobrir como se começa essa experiência.",
+        "pausa": [
+          "respiracao"
+        ],
+        "fecho": "Abriste uma janela nova."
+      },
+      {
+        "titulo": "A alegria",
+        "mensagem": "A alegria também se pratica.",
+        "reflexao": "Esperamos grandes ocasiões, mas ela mora muitas vezes em coisas pequenas e um pouco tolas.",
+        "pergunta": "O que te faz rir sem precisar de razão?",
+        "exercicio": "Dança uma música inteira como se ninguém fosse saber, ou mexe-te como te for confortável.",
+        "pausa": [
+          "silencio",
+          60
+        ],
+        "fecho": "Houve leveza no teu dia."
+      },
+      {
+        "titulo": "O teu espaço",
+        "mensagem": "Um lugar cuidado convida-te a ficar.",
+        "reflexao": "O que está à tua volta fala contigo todos os dias.",
+        "pergunta": "Que canto da tua casa gostarias que dissesse quem és?",
+        "exercicio": "Prepara um pequeno canto só teu com uma luz, um objeto querido e um lugar para te sentares.",
+        "pausa": [
+          "silencio",
+          120
+        ],
+        "fecho": "Agora há um lugar que te espera."
+      },
+      {
+        "titulo": "A tua gente",
+        "mensagem": "Algumas pessoas lembram-te de quem és.",
+        "reflexao": "Há companhias depois das quais te sentes maior por dentro.",
+        "pergunta": "Com quem te sentes mais tu?",
+        "exercicio": "Propõe a essa pessoa um encontro, um passeio ou uma chamada com data marcada.",
+        "pausa": [
+          "respiracao"
+        ],
+        "fecho": "Aproximaste-te do que te faz bem."
+      },
+      {
+        "titulo": "O teu ritual",
+        "mensagem": "Um gesto repetido torna-se casa.",
+        "reflexao": "Três minutos todos os dias sustentam mais do que uma grande promessa.",
+        "pergunta": "Que pequeno ritual queres levar destes dias?",
+        "exercicio": "Faz hoje o teu ritual pela primeira vez e decide a que hora o vais repetir.",
+        "pausa": [
+          "silencio",
+          300
+        ],
+        "fecho": "Tens um caminho de volta para qualquer dia."
+      },
+      {
+        "titulo": "Regresso",
+        "mensagem": "Voltaste a ti. Podes voltar sempre.",
+        "reflexao": "Vinte e um dias não te transformam noutra pessoa. Aproximam-te de quem já eras.",
+        "pergunta": "Quem és tu quando te permites ser?",
+        "exercicio": "Grava uma mensagem de voz para ti, com aquilo que queres lembrar, e guarda-a no telemóvel.",
+        "pausa": [
+          "silencio",
+          300
+        ],
+        "fecho": "O caminho termina aqui. O regresso continua contigo."
+      }
+    ]
+  },
 ];

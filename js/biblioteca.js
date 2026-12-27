@@ -256,6 +256,7 @@
 
     const c = novo('article', 'folha-dia');
     const parte = (t) => c.append(novo('h3', '', t));
+    if (p.semanas) c.append(novo('h3', '', p.semanas[Math.floor(dia / 7)]));
     c.append(novo('h2', '', `DIA ${dia + 1} · ${d.titulo.toUpperCase()}`));
     parte('MENSAGEM DO DIA'); c.append(novo('p', 'mensagem', d.mensagem));
     parte('REFLEXÃO'); c.append(novo('p', '', d.reflexao));
