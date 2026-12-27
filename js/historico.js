@@ -6,9 +6,13 @@
   const $ = (id) => document.getElementById(id);
   const ecra = $('historico');
 
+  /* Se o que está guardado não tiver a forma esperada, mostra como vazio */
   function ler(chave, inicial) {
-    try { return JSON.parse(localStorage.getItem(chave) || 'null') ?? inicial; }
-    catch (e) { return inicial; }
+    try {
+      const v = JSON.parse(localStorage.getItem(chave) || 'null');
+      const serve = v && typeof v === 'object' && Array.isArray(v) === Array.isArray(inicial);
+      return serve ? v : inicial;
+    } catch (e) { return inicial; }
   }
   const novo = (tag, classe, texto) => {
     const el = document.createElement(tag);
