@@ -11,6 +11,11 @@
   let sugerido = null;
   let vista = null;          /* { id, dia, volta, fim } */
   let regresso = null;       /* percurso a que voltar depois de uma prática */
+  function definirRegresso(v) {
+    regresso = v;
+    document.body.classList.toggle('de-percurso', !!v);
+    $('closeCycleBtn').textContent = v ? 'VOLTAR AO MEU DIA ✦' : 'FECHAR';
+  }
 
   const hoje = () => new Date().toDateString();
   const data = (x) => new Date(x).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -191,7 +196,7 @@
   }
 
   function biblioteca() {
-    regresso = null;
+    definirRegresso(null);
     mostrar(ecra);
     desenhar();
   }
@@ -269,10 +274,9 @@
     const [tipo, seg] = d.pausa;
     c.append(novo('p', 'nota', 'Se te apetecer, faz uma pausa antes de escrever.'),
       botao(tipo === 'respiracao' ? 'IR RESPIRAR' : `SILÊNCIO · ${seg / 60} MIN`, 'pill', () => {
-        regresso = { id, volta, dia };
+        definirRegresso({ id, volta, dia });
         if (seg) document.querySelector(`.preset[data-seconds="${seg}"]`).click();
         document.querySelector(`[data-pausa="${tipo}"]`).click();
-        showToast('Toca em CAMINHOS para regressar');
       }));
 
     parte('ESCRITA DA ALMA');
@@ -353,10 +357,25 @@
   $('caminhoBtn').addEventListener('click', () => {
     if (regresso) {
       const r = regresso;
-      regresso = null;
+      definirRegresso(null);
       abrir(r.id, r.volta, r.dia);
+      if (r.id !== 'calma') pagina.querySelector('#percursoTexto')?.scrollIntoView({ block: 'center' });
     } else biblioteca();
   });
-  document.addEventListener('pausa-calma', () => { regresso = { id: 'calma' }; });
+  document.addEventListener('pausa-calma', () => definirRegresso({ id: 'calma' }));
+
+  /* No fim da prática, um ecrã claro com o botão para voltar ao dia */
+  const textoDoFim = (texto) => { $('cycleTexto').innerHTML = `${texto}<br>✦<br>Bem feito.`; };
+  const voltar = () => { if (regresso) $('caminhoBtn').click(); };
+  document.addEventListener('respiracao-completa', () => {
+    textoDoFim(regresso ? 'RESPIRAÇÃO CONCLUÍDA' : 'CICLO COMPLETO'); /* o ecrã é aberto pela Respiração */
+  });
+  document.addEventListener('silencio-completo', () => {
+    if (!regresso) return;
+    textoDoFim('SILÊNCIO CONCLUÍDO');
+    $('cycleDone').classList.add('show');
+  });
+  $('closeCycleBtn').addEventListener('click', () => { $('cycleDone').classList.remove('show'); voltar(); });
+  document.querySelectorAll('.volta-percurso').forEach((b) => b.addEventListener('click', voltar));
   $('caminhoBiblioteca').addEventListener('click', biblioteca);
 })();
