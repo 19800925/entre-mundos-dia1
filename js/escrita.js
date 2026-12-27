@@ -8,7 +8,22 @@
   const estado = $('escritaEstado');
   const lista = $('escritaLista');
   const btnApagar = $('escritaApagar');
+  const procura = $('escritaProcura');
   let atual = null;
+
+  /* Procura sem ligar a maiúsculas nem acentos */
+  const simples = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  /* Estado escolhido no check-in, por dia */
+  function estadosPorDia() {
+    try { return JSON.parse(localStorage.getItem('entreMundos.checkin.v1')) || {}; }
+    catch (e) { return {}; }
+  }
+
+  function chaveDia(d) {
+    const dois = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
+  }
 
   /* Devolve null se não for possível ler, para nunca escrever por cima */
   function ler() {
@@ -57,15 +72,31 @@
   function desenhar() {
     lista.textContent = '';
     const entradas = ler();
+    procura.hidden = !entradas || !entradas.length;
     if (!entradas || !entradas.length) {
+      procura.value = '';
       const p = document.createElement('p');
       p.className = 'escrita-vazio';
       p.textContent = entradas ? 'Ainda não há textos.' : 'Não foi possível ler os textos.';
       lista.append(p);
       return;
     }
+    const estados = estadosPorDia();
+    const termo = simples(procura.value.trim());
+    const visiveis = entradas.filter((e) => {
+      const d = new Date(e.criado);
+      const quando = d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+      return !termo || simples(`${e.texto} ${estados[chaveDia(d)] || ''} ${quando}`).includes(termo);
+    });
+    if (!visiveis.length) {
+      const p = document.createElement('p');
+      p.className = 'escrita-vazio';
+      p.textContent = 'Nenhum texto encontrado.';
+      lista.append(p);
+      return;
+    }
     let diaAnterior = '';
-    [...entradas].sort((a, b) => b.criado - a.criado).forEach((e) => {
+    visiveis.sort((a, b) => b.criado - a.criado).forEach((e) => {
       const data = new Date(e.criado);
       const dia = data.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
       if (dia !== diaAnterior) {
@@ -79,7 +110,11 @@
       const hora = document.createElement('small');
       hora.textContent = data.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
       const resumo = document.createElement('span');
-      resumo.textContent = e.texto;
+      const sentia = estados[chaveDia(data)];
+      if (sentia) hora.textContent += ` · ${sentia}`;
+      /* Ao procurar, mostra o excerto onde a palavra aparece */
+      const onde = termo ? simples(e.texto).indexOf(termo) : -1;
+      resumo.textContent = onde > 25 ? `…${e.texto.slice(onde - 15)}` : e.texto;
       b.append(hora, resumo);
       b.addEventListener('click', () => {
         abrir(e);
@@ -90,6 +125,9 @@
   }
 
   campo.addEventListener('input', guardar);
+  procura.addEventListener('input', desenhar);
+  /* Atualiza o estado mostrado ao voltar a este separador */
+  document.querySelector('.nav-item[data-tab="escrita"]').addEventListener('click', desenhar);
 
   $('escritaNovo').addEventListener('click', () => { abrir(null); campo.focus(); });
 

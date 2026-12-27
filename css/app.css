@@ -663,3 +663,8 @@ html, body, .app-shell { height: 100vh; }
   #mensagem .msg-card-home p { line-height: 1.4; }
   #mensagem .msg-card-home #afirmacao { margin-top: 10px; padding-top: 10px; }
 }
+
+/* ─── PROCURA NA ESCRITA ─── */
+#escritaProcura { width: calc(100% - 48px); height: 42px; margin-top: 16px; padding: 0 18px; border-radius: 21px; border: 1px solid rgba(201,168,76,0.3); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+#escritaProcura:focus { outline: none; border-color: var(--gold); }
+#escritaProcura[hidden] { display: none; }
