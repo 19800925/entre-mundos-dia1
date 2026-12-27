@@ -357,5 +357,6 @@
       abrir(r.id, r.volta, r.dia);
     } else biblioteca();
   });
+  document.addEventListener('pausa-calma', () => { regresso = { id: 'calma' }; });
   $('caminhoBiblioteca').addEventListener('click', biblioteca);
 })();

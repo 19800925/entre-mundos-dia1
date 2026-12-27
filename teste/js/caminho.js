@@ -185,6 +185,7 @@
       b.addEventListener('click', () => {
         if (d.seg) document.querySelector(`.preset[data-seconds="${d.seg}"]`).click();
         irPara(d.tipo);
+        document.dispatchEvent(new CustomEvent('pausa-calma'));
       });
       cartao.append(b);
     } else if (emCurso && !tarefa.pratica) {
