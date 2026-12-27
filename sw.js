@@ -17,6 +17,7 @@ const FICHEIROS = [
   'js/aviso.js',
   'js/partilha.js',
   'js/oraculo.js',
+  'js/ecra.js',
   'js/respiracao.js',
   'js/silencio.js',
   'js/mensagem-diaria.js',
@@ -89,7 +90,8 @@ const FICHEIROS = [
 ];
 /* Os sons ficam numa cópia à parte, para não voltarem a ser descarregados a cada versão */
 const SONS = 'entre-mundos-sons-1';
-const FICHEIROS_SOM = ['sounds/chuva.mp3', 'sounds/mar.mp3', 'sounds/musica.mp3', 'sounds/abertura-2.mp3'];
+/* Chuva, mar e música só se descarregam quando são escolhidos pela primeira vez */
+const FICHEIROS_SOM = ['sounds/abertura-2.mp3', 'sounds/taca.mp3', 'sounds/taca-3.mp3'];
 const LETRAS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {

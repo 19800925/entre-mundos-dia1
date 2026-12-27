@@ -138,12 +138,18 @@
     <div class="breath-orb" id="breathVisual">
       <span id="breathStage">INSPIRA<br><strong>4s</strong></span>
     </div>
-    <p class="small-meta">4 • 4 • 6</p>
+    <p class="small-meta" id="breathRitmo">4 • 4 • 6</p>
     <p class="small-meta dim" id="cycleCount">3 CICLOS</p>
+    <p class="nota" id="breathPergunta" hidden>Ficou em pausa. Continuar?</p>
     <div class="actions stack">
       <button id="startBreathBtn" class="pill gold">COMEÇAR</button>
       <button id="resetBreathBtn" class="pill">REINICIAR</button>
     </div>
+    <p class="small-meta dim">RITMO</p>
+    <div class="escolhas" id="breathRitmos"></div>
+    <p class="small-meta dim">DURAÇÃO</p>
+    <div class="escolhas" id="breathDuracoes"></div>
+    <button id="breathSino" class="paginas-link">SINO: DESLIGADO</button>
   </main>
 
   <!-- ORÁCULO -->
@@ -251,6 +257,12 @@
 
   <!-- NAV -->
 
+  <div class="mini-leitor" id="miniSilencio" hidden>
+    <button id="miniAbrir" aria-label="Abrir o Silêncio">SILÊNCIO <b id="miniTempo">00:00</b></button>
+    <button id="miniPausa">PAUSA</button>
+    <button id="miniParar">PARAR</button>
+  </div>
+
   <nav class="bottom-nav">
     <button class="nav-item active" data-tab="mensagem">
       <span class="icon">●</span><span>MENSAGEM</span>
@@ -288,6 +300,7 @@
 <script src="js/aviso.js"></script>
 <script src="js/partilha.js"></script>
 <script src="js/oraculo.js"></script>
+<script src="js/ecra.js"></script>
 <script src="js/respiracao.js"></script>
 <script src="js/silencio.js"></script>
 <script src="js/mensagem-diaria.js"></script>

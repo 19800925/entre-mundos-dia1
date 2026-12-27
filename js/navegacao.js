@@ -19,18 +19,6 @@ Router.rota(/^#\/pausa\/(respirar|silencio)$/, (qual) => {
   Router.abrir(qual === 'respirar' ? 'respiracao' : 'silencio');
 });
 
-/* Ao sair do ecrã, a respiração para e o silêncio (com o som) fica em pausa.
-   Bloquear o telemóvel não muda de ecrã, por isso o silêncio continua. */
-function aoSairDoEcra(id, parar) {
-  const ecra = document.getElementById(id);
-  new MutationObserver(() => { if (!ecra.classList.contains('active')) parar(); })
-    .observe(ecra, { attributes: true, attributeFilter: ['class'] });
-}
-document.addEventListener('DOMContentLoaded', () => {
-  aoSairDoEcra('respiracao', () => { if (breathRunning) resetBreath(); });
-  aoSairDoEcra('silencio', () => { if (silenceRunning) pauseSilence(); });
-});
-
 /* Pede ao telemóvel para não apagar os dados da app quando precisar de espaço */
 navigator.storage?.persisted?.().then((sim) => sim || navigator.storage.persist()).catch(() => {});
 

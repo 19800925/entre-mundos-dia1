@@ -305,18 +305,8 @@ box-shadow: 0 0 50px rgba(59,111,212,0.8), 0 0 100px rgba(59,111,212,0.4), inset
 border-color: rgba(120,180,255,1);
 }
 }
-.breath-orb.expanding::before { animation: breathExpand 4s ease-in-out forwards; }
-.breath-orb.holding::before { animation: none; box-shadow: 0 0 60px rgba(59,111,212,0.9), 0 0 120px rgba(59,111,212,0.5); }
-.breath-orb.exhaling::before { animation: breathContract 6s ease-in-out forwards; }
-
-@keyframes breathExpand {
-0% { transform: scale(0.85); opacity: 0.7; }
-100% { transform: scale(1.1); opacity: 1; }
-}
-@keyframes breathContract {
-0% { transform: scale(1.1); opacity: 1; }
-100% { transform: scale(0.85); opacity: 0.7; }
-}
+.breath-orb { flex-shrink: 0; aspect-ratio: 1; will-change: transform; }
+.breath-orb.a-reter::before { animation: none; box-shadow: 0 0 60px rgba(59,111,212,0.9), 0 0 120px rgba(59,111,212,0.5); }
 
 #breathStage {
 font-family: 'Cinzel', serif;
@@ -1007,3 +997,14 @@ body { font-weight: 500; -webkit-font-smoothing: antialiased; }
 
 /* Telemóveis baixos: a mensagem mais comprida cabe sem deslizar */
 @media (max-height: 660px) { .hero { padding-top: max(12px, calc(50px - env(safe-area-inset-top, 0px))); } }
+
+/* Ritmos e durações da respiração */
+#respiracao > * { flex-shrink: 0; }
+.escolhas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 6px 20px 10px; }
+.escolhas .pill { min-width: 0; min-height: 44px; margin: 0; padding: 0 16px; }
+
+/* Leitor do silêncio, fixo por cima do menu */
+.mini-leitor { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 8px); width: min(calc(100% - 24px), 456px); display: flex; gap: 4px; align-items: center; justify-content: space-between; padding: 4px 8px; border: 1px solid var(--gold-dim); border-radius: 100px; background: rgba(7,11,31,0.95); z-index: 101; }
+.mini-leitor[hidden] { display: none; }
+.mini-leitor button { min-height: 44px; padding: 0 12px; background: none; border: 0; color: var(--gold-light); font: 12px 'Cinzel', serif; letter-spacing: .08em; cursor: pointer; }
+body.com-leitor .screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 72px); }

@@ -409,7 +409,7 @@
     textoDoFim(regresso ? 'RESPIRAÇÃO CONCLUÍDA' : 'CICLO COMPLETO'); /* o ecrã é aberto pela Respiração */
   });
   document.addEventListener('silencio-completo', () => {
-    if (!regresso) return;
+    if (!regresso || !$('silencio').classList.contains('active')) return;
     textoDoFim('SILÊNCIO CONCLUÍDO');
     $('cycleDone').classList.add('show');
   });

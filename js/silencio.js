@@ -28,6 +28,19 @@ function updateSilenceUI() {
   silenceTimeEl.textContent = `${m}:${s}`;
   const frac = silenceLeft / silenceTotal;
   progressEl.style.strokeDashoffset = circumference * (1 - frac);
+  miniLeitor();
+}
+
+/* Leitor pequeno por cima do menu, para o silêncio continuar visível noutros ecrãs */
+function miniLeitor() {
+  const mini = document.getElementById('miniSilencio');
+  const emCurso = silenceRunning || (silenceLeft > 0 && silenceLeft < silenceTotal);
+  const noEcra = document.getElementById('silencio').classList.contains('active');
+  mini.hidden = !emCurso || noEcra;
+  document.body.classList.toggle('com-leitor', !mini.hidden);
+  document.getElementById('miniTempo').textContent = silenceTimeEl.textContent;
+  document.getElementById('miniPausa').textContent = silenceRunning ? 'PAUSA' : 'CONTINUAR';
+  Ecra.acordado('silencio', silenceRunning);
 }
 
 /* Conta pela hora real, para não se atrasar se o iPhone abrandar a app */
@@ -39,6 +52,7 @@ function contar() {
   clearInterval(silenceTimer);
   silenceRunning = false;
   fundo.pause();
+  miniLeitor();
   showToast('✦ Tempo completo ✦');
   document.dispatchEvent(new CustomEvent('silencio-completo', { detail: silenceTotal }));
 }
@@ -49,6 +63,7 @@ function startSilence() {
   silenceEnd = Date.now() + silenceLeft * 1000;
   if (somEscolhido) tocar(fundo);
   silenceTimer = setInterval(contar, 250);
+  miniLeitor();
 }
 
 function pauseSilence() {
@@ -56,6 +71,7 @@ function pauseSilence() {
   clearInterval(silenceTimer);
   silenceRunning = false;
   fundo.pause();
+  miniLeitor();
 }
 
 function resetSilence() {
@@ -65,6 +81,7 @@ function resetSilence() {
   if (somEscolhido) fundo.currentTime = 0;
   silenceLeft = silenceTotal;
   updateSilenceUI();
+  miniLeitor();
 }
 
 function setPreset(secs) {
@@ -106,3 +123,8 @@ document.querySelectorAll('.som').forEach(btn => {
 });
 
 updateSilenceUI();
+
+document.getElementById('miniPausa').addEventListener('click', () => (silenceRunning ? pauseSilence() : startSilence()));
+document.getElementById('miniParar').addEventListener('click', resetSilence);
+document.getElementById('miniAbrir').addEventListener('click', () => Router.ir('#/pausa/silencio'));
+document.addEventListener('rota', miniLeitor);
