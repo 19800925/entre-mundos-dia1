@@ -3,8 +3,8 @@
 ══════════════════════════════════ */
 (() => {
   const CHAVE = 'entreMundos.somAbertura.v1';
-  let ligado = true;
-  try { ligado = localStorage.getItem(CHAVE) !== 'nao'; } catch (e) { /* sem acesso: fica ligado */ }
+  let ligado = false;
+  try { ligado = localStorage.getItem(CHAVE) === 'sim'; } catch (e) { /* sem acesso: fica desligado */ }
 
   const som = new Audio();
   som.preload = 'auto';
@@ -68,4 +68,29 @@
   });
   mostrar();
   document.getElementById('mensagem').appendChild(b);
+
+  /* A pergunta aparece uma vez, a quem ainda não escolheu */
+  let porPerguntar = false;
+  try { porPerguntar = localStorage.getItem(CHAVE) === null; } catch (e) { /* não pergunta */ }
+  if (porPerguntar) {
+    const c = document.createElement('div');
+    c.className = 'pergunta-som';
+    const p = document.createElement('p');
+    p.textContent = 'Queres ouvir um som quando abres a app?';
+    c.append(p);
+    [['SIM', true], ['NÃO', false]].forEach(([nome, sim]) => {
+      const x = document.createElement('button');
+      x.className = 'pill';
+      x.textContent = nome;
+      x.addEventListener('click', () => {
+        ligado = sim;
+        try { localStorage.setItem(CHAVE, sim ? 'sim' : 'nao'); } catch (e) { /* só não se lembra */ }
+        mostrar();
+        if (sim) tocar().catch(() => {});
+        c.remove();
+      });
+      c.append(x);
+    });
+    document.querySelector('#mensagem .msg-card-home').before(c);
+  }
 })();

@@ -85,6 +85,7 @@ const FICHEIROS = [
   'olho-de-ra.png',
   'apple-touch-icon.png',
   'manifest.json',
+  'assets/icon-maskable-512.png',
   'assets/icon-192.png',
   'assets/icon-512.png',
 ];
