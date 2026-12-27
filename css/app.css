@@ -821,3 +821,6 @@ html, body, .app-shell { height: 100vh; }
 #silencio .section-subtitle { margin-bottom: 4px; }
 .pausa-troca { margin: 2px 0 4px; }
 .pausa-troca .pill { height: 34px; }
+
+#escritaVoltar { margin: 8px auto 0; }
+#caminho #caminhoTextos { flex-shrink: 0; }

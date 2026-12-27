@@ -69,6 +69,12 @@
     return el;
   };
 
+  function abrirEscrita() {
+    document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+    $('escrita').classList.add('active');
+    document.dispatchEvent(new CustomEvent('abrir-escrita'));
+  }
+
   function irPara(tab) {
     document.querySelector(`[data-pausa="${tab}"], .nav-item[data-tab="${tab}"]`).click();
   }
@@ -76,7 +82,7 @@
   let perguntaAberta = null;
 
   function escrever(pergunta, contaParaHoje) {
-    irPara('escrita');
+    abrirEscrita();
     $('escritaNovo').click();
     const campo = $('escritaTexto');
     campo.value = `${pergunta}\n\n`;
@@ -280,6 +286,8 @@
   }
 
   $('caminhoBtn').addEventListener('click', entrar);
+  $('escritaVoltar').addEventListener('click', () => irPara('caminho'));
+  $('caminhoTextos').addEventListener('click', () => { abrirEscrita(); $('escrita').scrollTo({ top: 0 }); });
   recomecar.addEventListener('click', () => {
     if (!confirm('Recomeçar desde o dia 1? Os textos, as medalhas e o histórico ficam guardados.')) return;
     const d = ler();

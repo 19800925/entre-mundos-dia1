@@ -69,6 +69,7 @@
     <p id="caminhoEstado" aria-live="polite"></p>
     <article id="caminhoDia"></article>
     <section id="caminhoExtras"></section>
+    <button id="caminhoTextos" class="paginas-link">✎ OS MEUS TEXTOS E CÓPIA DE SEGURANÇA</button>
     <button id="caminhoRecomecar" class="paginas-link" hidden>RECOMEÇAR O CAMINHO</button>
     <p class="small-meta dim caminho-aviso">Se passar um dia sem concluíres, voltas à última etapa. Este caminho acompanha-te, mas não substitui ajuda profissional.</p>
   </main>
@@ -159,10 +160,8 @@
       <button class="pill som" data-som="chuva" aria-pressed="false">CHUVA</button>
       <button class="pill som" data-som="mar" aria-pressed="false">MAR</button>
       <button class="pill som" data-som="musica" aria-pressed="false">MÚSICA</button>
-      <button class="pill" id="tacaBtn" aria-pressed="false">🔔 TAÇA: NÃO</button>
     </div>
     <audio id="somFundo" loop preload="none"></audio>
-    <audio id="somTaca" src="sounds/taca-3.mp3" preload="auto"></audio>
     <div class="actions stack compact">
       <button id="startSilenceBtn" class="pill gold">INICIAR</button>
       <button id="pauseSilenceBtn" class="pill">PAUSAR</button>
@@ -174,6 +173,7 @@
   <!-- ESCRITA DA ALMA -->
 
   <main class="screen" id="escrita">
+    <button id="escritaVoltar" class="paginas-link">← VOLTAR AOS CAMINHOS</button>
     <header class="section-header">ESCRITA DA ALMA</header>
     <p class="section-subtitle">Um espaço só teu.</p>
     <textarea id="escritaTexto" placeholder="Escreve o que sentes..." aria-label="O teu texto"></textarea>
@@ -206,9 +206,6 @@
     </button>
     <button class="nav-item" data-tab="respiracao" id="pausaBtn">
       <span class="icon">◌</span><span>PAUSA</span>
-    </button>
-    <button class="nav-item" data-tab="escrita">
-      <span class="icon">✎</span><span>ESCRITA</span>
     </button>
   </nav>
 </div>

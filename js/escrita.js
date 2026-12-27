@@ -127,7 +127,7 @@
   campo.addEventListener('input', guardar);
   procura.addEventListener('input', desenhar);
   /* Atualiza o estado mostrado ao voltar a este separador */
-  document.querySelector('.nav-item[data-tab="escrita"]').addEventListener('click', desenhar);
+  document.addEventListener('abrir-escrita', desenhar);
 
   $('escritaNovo').addEventListener('click', () => { abrir(null); campo.focus(); });
 

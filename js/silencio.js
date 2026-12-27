@@ -11,10 +11,7 @@ const circumference = 2 * Math.PI * 85; // r=85
 const progressEl = document.getElementById('silenceProgress');
 const silenceTimeEl = document.getElementById('silenceTime');
 const fundo = document.getElementById('somFundo');
-const taca = document.getElementById('somTaca');
-const tacaBtn = document.getElementById('tacaBtn');
 let somEscolhido = '';
-let comTaca = false;
 
 progressEl.style.strokeDasharray = circumference;
 progressEl.style.strokeDashoffset = 0;
@@ -23,11 +20,6 @@ function tocar(audio) {
   audio.play().catch((e) => {
     if (e.name !== 'AbortError') showToast('Não foi possível tocar o som');
   });
-}
-
-function tocarTaca() {
-  taca.currentTime = 0;
-  tocar(taca);
 }
 
 function updateSilenceUI() {
@@ -47,7 +39,6 @@ function contar() {
   clearInterval(silenceTimer);
   silenceRunning = false;
   fundo.pause();
-  if (comTaca) tocarTaca();
   showToast('✦ Tempo completo ✦');
   document.dispatchEvent(new CustomEvent('silencio-completo', { detail: silenceTotal }));
 }
@@ -57,14 +48,6 @@ function startSilence() {
   silenceRunning = true;
   silenceEnd = Date.now() + silenceLeft * 1000;
   if (somEscolhido) tocar(fundo);
-  if (comTaca) {
-    if (silenceLeft === silenceTotal) tocarTaca();
-    else {
-      /* prepara a taça neste toque, para o iPhone a deixar tocar no fim */
-      taca.muted = true;
-      taca.play().then(() => { taca.pause(); taca.muted = false; }).catch(() => { taca.muted = false; });
-    }
-  }
   silenceTimer = setInterval(contar, 250);
 }
 
@@ -73,14 +56,12 @@ function pauseSilence() {
   clearInterval(silenceTimer);
   silenceRunning = false;
   fundo.pause();
-  taca.pause();
 }
 
 function resetSilence() {
   clearInterval(silenceTimer);
   silenceRunning = false;
   fundo.pause();
-  taca.pause();
   if (somEscolhido) fundo.currentTime = 0;
   silenceLeft = silenceTotal;
   updateSilenceUI();
@@ -122,14 +103,6 @@ document.querySelectorAll('.som').forEach(btn => {
       if (silenceRunning) tocar(fundo);
     }
   });
-});
-
-tacaBtn.addEventListener('click', () => {
-  comTaca = !comTaca;
-  tacaBtn.classList.toggle('gold', comTaca);
-  tacaBtn.setAttribute('aria-pressed', comTaca);
-  tacaBtn.textContent = comTaca ? '🔔 TAÇA: SIM' : '🔔 TAÇA: NÃO';
-  if (comTaca) tocarTaca(); else taca.pause();
 });
 
 updateSilenceUI();

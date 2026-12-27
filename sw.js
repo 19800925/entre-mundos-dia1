@@ -1,6 +1,6 @@
 /* Entre Mundos: funcionamento sem internet.
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
-const CACHE = 'entre-mundos-v26';
+const CACHE = 'entre-mundos-v27';
 const FICHEIROS = [
   './',
   'index.html',
@@ -43,7 +43,7 @@ const FICHEIROS = [
 ];
 /* Os sons ficam numa cópia à parte, para não voltarem a ser descarregados a cada versão */
 const SONS = 'entre-mundos-sons-1';
-const FICHEIROS_SOM = ['sounds/chuva.mp3', 'sounds/mar.mp3', 'sounds/musica.mp3', 'sounds/taca-3.mp3'];
+const FICHEIROS_SOM = ['sounds/chuva.mp3', 'sounds/mar.mp3', 'sounds/musica.mp3'];
 const LETRAS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {
