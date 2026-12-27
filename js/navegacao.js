@@ -37,3 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Pede ao telemóvel para não apagar os dados da app quando precisar de espaço */
 navigator.storage?.persisted?.().then((sim) => sim || navigator.storage.persist()).catch(() => {});
+
+/* Modo de teste dos percursos: só no computador de desenvolvimento, com ?dev=1 */
+window.EM_TESTE = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('dev') === '1';
