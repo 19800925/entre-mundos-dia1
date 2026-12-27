@@ -72,11 +72,19 @@
       `UID:${c.id}@entre-mundos`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
       `DTSTART;VALUE=DATE:${curta(c.abre)}`, `DTEND;VALUE=DATE:${curta(dia(seguinte))}`, `SUMMARY:${texto}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${texto}`, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''];
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/calendar' }));
-    a.download = 'carta-entre-mundos.ics';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const ficheiro = new File([linhas.join('\r\n')], 'carta-entre-mundos.ics', { type: 'text/calendar' });
+    const descarregar = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(ficheiro);
+      a.download = ficheiro.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    /* na app instalada no iPhone o descarregamento pode não abrir: partilha o ficheiro */
+    const instalada = navigator.standalone === true;
+    if (instalada && navigator.canShare?.({ files: [ficheiro] })) {
+      navigator.share({ files: [ficheiro] }).catch((e) => { if (e.name !== 'AbortError') descarregar(); });
+    } else descarregar();
   }
 
   const novo = (tag, classe, texto) => {
@@ -106,19 +114,34 @@
   /* Carta para alguém: uma mensagem do oráculo, tirada ao acaso, que segue fechada.
      Vai na própria ligação (o número da mensagem e o nome), sem servidor. */
   let paraQuem = '';
+  let deQuem = '';
+  let sorteada = null;
+  const base64url = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  function campoNome(id, rotulo, valor, guardar) {
+    const i = novo('input', 'carta-nome');
+    i.type = 'text';
+    i.id = id;
+    i.maxLength = 30;
+    i.placeholder = rotulo;
+    i.setAttribute('aria-label', rotulo);
+    i.value = valor;
+    i.addEventListener('input', () => guardar(i.value));
+    return i;
+  }
   function paraAlguem() {
     const f = novo('article', 'folha-dia carta-alguem');
-    const nome = novo('input');
-    nome.type = 'text';
-    nome.id = 'cartaPara';
-    nome.maxLength = 30;
-    nome.placeholder = 'Para quem? (opcional)';
-    nome.setAttribute('aria-label', 'Para quem é a carta');
-    nome.value = paraQuem;
-    nome.addEventListener('input', () => { paraQuem = nome.value; });
+    const previa = novo('p', 'carta-previa');
+    const sortear = () => {
+      let n;
+      do { n = frases[Math.floor(Math.random() * frases.length)]; } while (n === sorteada);
+      sorteada = n;
+      previa.textContent = `«${n}»`;
+    };
+    if (sorteada) previa.textContent = `«${sorteada}»`; else sortear();
     const enviar = async () => {
-      const dados = new URLSearchParams({ c: Math.floor(Math.random() * frases.length) });
-      if (nome.value.trim()) dados.set('p', nome.value.trim());
+      const dados = new URLSearchParams({ t: base64url(sorteada) });
+      if (paraQuem.trim()) dados.set('p', paraQuem.trim());
+      if (deQuem.trim()) dados.set('d', deQuem.trim());
       const url = `${new URL('carta.html', location.href.split('#')[0])}#${dados}`;
       const text = 'Tens uma carta à tua espera ✦';
       if (navigator.share) {
@@ -129,8 +152,11 @@
       catch (e) { showToast('Partilha indisponível'); }
     };
     f.append(novo('h3', '', 'UMA CARTA PARA ALGUÉM'), criarEnvelope(),
-      novo('p', 'nota', 'A carta é tirada ao acaso, como no oráculo, e segue fechada. Tu só escolhes a quem.'),
-      nome, botao('ENVIAR O ENVELOPE ✦', 'pill gold', enviar));
+      novo('p', 'nota', 'A mensagem é tirada ao acaso, como no oráculo. Segue num envelope fechado.'),
+      previa, botao('TROCAR MENSAGEM', 'pill', sortear),
+      campoNome('cartaPara', 'Para quem? (opcional)', paraQuem, (v) => { paraQuem = v; }),
+      campoNome('cartaDe', 'De quem? (opcional)', deQuem, (v) => { deQuem = v; }),
+      botao('ENVIAR O ENVELOPE ✦', 'pill gold', enviar));
     return f;
   }
 

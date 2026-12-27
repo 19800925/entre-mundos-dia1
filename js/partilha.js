@@ -3,7 +3,8 @@
 ══════════════════════════════════ */
 async function shareText(text, label) {
   if (navigator.share) {
-    try { await navigator.share({ text }); return; } catch(e) {}
+    try { await navigator.share({ text }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
   }
   try {
     await navigator.clipboard.writeText(text);

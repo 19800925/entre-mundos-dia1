@@ -59,10 +59,31 @@
     }
     estado.textContent = ok ? 'Guardado ✦' : 'Atenção: não foi possível guardar. Copia o teu texto.';
     btnApagar.hidden = !ok;
-    desenhar();
+    /* redesenha só o texto alterado; a lista toda só quando é preciso */
+    const item = lista.querySelector(`[data-id="${CSS.escape(String(atual))}"] span`);
+    if (item && !procura.value.trim()) item.textContent = texto;
+    else desenhar();
   }
 
+  /* Grava 400 ms depois de parar de escrever, e sempre antes de sair */
+  let espera = null;
+  function adiar() {
+    clearTimeout(espera);
+    estado.textContent = '';
+    espera = setTimeout(despejar, 400);
+  }
+  function despejar() {
+    if (!espera) return;
+    clearTimeout(espera);
+    espera = null;
+    guardar();
+  }
+  document.addEventListener('rota', despejar);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) despejar(); });
+  window.addEventListener('pagehide', despejar);
+
   function abrir(e) {
+    despejar();
     atual = e ? e.id : null;
     campo.value = e ? e.texto : '';
     estado.textContent = '';
@@ -107,6 +128,7 @@
       }
       const b = document.createElement('button');
       b.className = 'escrita-item';
+      b.dataset.id = e.id;
       const hora = document.createElement('small');
       hora.textContent = data.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
       const resumo = document.createElement('span');
@@ -124,7 +146,7 @@
     });
   }
 
-  campo.addEventListener('input', guardar);
+  campo.addEventListener('input', adiar);
   procura.addEventListener('input', desenhar);
   /* Atualiza o estado mostrado ao voltar a este separador */
   document.addEventListener('abrir-escrita', desenhar);
@@ -184,14 +206,35 @@
     });
   }
 
-  /* Os áudios são preparados ao abrir o ecrã: o iPhone só deixa partilhar logo a seguir ao toque */
   const listaCartas = () => { try { return JSON.parse(localStorage.getItem('entreMundos.cartas.v1')) || []; } catch (e) { return []; } };
-  let audios = null;
-  new MutationObserver(() => {
-    audios = $('escrita').classList.contains('active') ? AUDIO.exportar(listaCartas()) : null;
-  }).observe($('escrita'), { attributes: true, attributeFilter: ['class'] });
+  const exportar = $('escritaExportar');
+  let pronta = null; /* cópia preparada, à espera do segundo toque */
 
-  $('escritaExportar').addEventListener('click', async () => {
+  async function entregar(ficheiro) {
+    if (navigator.canShare && navigator.canShare({ files: [ficheiro] })) {
+      try { await navigator.share({ files: [ficheiro] }); return true; }
+      catch (e) { if (e.name === 'AbortError') return false; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(ficheiro);
+    a.download = ficheiro.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return true;
+  }
+  function esquecer() {
+    pronta = null;
+    exportar.textContent = 'GUARDAR CÓPIA';
+  }
+  document.addEventListener('rota', esquecer);
+  campo.addEventListener('input', esquecer);
+
+  exportar.addEventListener('click', async () => {
+    despejar();
+    if (pronta) {
+      if (await entregar(pronta)) { document.dispatchEvent(new CustomEvent('copia-guardada')); esquecer(); }
+      return;
+    }
     const entradas = ler();
     if (!entradas) { showToast('Não foi possível ler os textos'); return; }
     const dados = {};
@@ -199,20 +242,42 @@
       try { const v = JSON.parse(localStorage.getItem(c)); if (v) dados[c] = v; } catch (e) { /* ilegível: fica de fora */ }
     });
     if (!entradas.length && !Object.keys(dados).length) { showToast('Ainda não há nada para guardar'); return; }
-    const nome = `entre-mundos-escrita-${new Date().toISOString().slice(0, 10)}.txt`;
-    const ficheiro = new File([JSON.stringify({ versao: 2, textos: entradas, dados, audios: await (audios || AUDIO.exportar(listaCartas())) }, null, 2)], nome, { type: 'text/plain' });
-    if (navigator.canShare && navigator.canShare({ files: [ficheiro] })) {
-      try { await navigator.share({ files: [ficheiro] }); return; }
-      catch (e) { if (e.name === 'AbortError') return; }
-    }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(ficheiro);
-    a.download = nome;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const d = new Date();
+    const dois = (n) => String(n).padStart(2, '0');
+    const nome = `entre-mundos-${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}.json`;
+    const cartas = listaCartas();
+    const comAudio = cartas.some((c) => c.audio);
+    const audios = await AUDIO.exportar(cartas);
+    const ficheiro = new File([JSON.stringify({ versao: 2, textos: entradas, dados, audios }, null, 2)], nome, { type: 'application/json' });
+    /* com áudios a preparação demora e o iPhone já não deixa partilhar: pede outro toque */
+    if (comAudio) { pronta = ficheiro; exportar.textContent = 'CÓPIA PRONTA — TOCA PARA GUARDAR'; return; }
+    if (await entregar(ficheiro)) document.dispatchEvent(new CustomEvent('copia-guardada'));
   });
 
   $('escritaImportar').addEventListener('click', () => $('escritaFicheiro').click());
+
+  /* Cada parte da cópia tem de ter a forma certa; o que não tiver fica de fora */
+  const objeto = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const listaDe = (v, serve) => Array.isArray(v) && v.every(serve);
+  const caminhoValido = (v) => objeto(v) && ['feitos', 'medalhas', 'historico'].every((k) => v[k] === undefined || Array.isArray(v[k]));
+  const VALIDAR = {
+    'entreMundos.favs.v1': (v) => listaDe(v, (x) => typeof x === 'string'),
+    'entreMundos.paginas.v1': (v) => listaDe(v, (x) => objeto(x) && typeof x.t === 'string' && Number.isFinite(x.d)),
+    'entreMundos.checkin.v1': (v) => objeto(v) && Object.values(v).every((x) => typeof x === 'string'),
+    'entreMundos.caminho.v1': caminhoValido,
+    'entreMundos.caminho2.v1': caminhoValido,
+    'entreMundos.caminho3.v1': caminhoValido,
+    'entreMundos.caminho4.v1': caminhoValido,
+    'entreMundos.biblioteca.v1': (v) => objeto(v) && Object.values(v).every((x) => objeto(x) && Array.isArray(x.feitos) && Array.isArray(x.historico)),
+    'entreMundos.cartas.v1': (v) => listaDe(v, (x) => objeto(x) && typeof x.id === 'string' && Number.isFinite(x.criada)),
+  };
+
+  function resumo(textos, dados) {
+    const n = (q, um, varios) => `${q} ${q === 1 ? um : varios}`;
+    const percursos = Object.keys(dados['entreMundos.biblioteca.v1'] || {}).length
+      + ['', '2', '3', '4'].filter((x) => dados[`entreMundos.caminho${x}.v1`]?.feitos?.length || dados[`entreMundos.caminho${x}.v1`]?.historico?.length).length;
+    return [n(textos, 'texto', 'textos'), n((dados['entreMundos.cartas.v1'] || []).length, 'carta', 'cartas'), n(percursos, 'percurso', 'percursos')].join(', ');
+  }
 
   /* Repor junta os textos da cópia aos existentes, sem apagar nada */
   $('escritaFicheiro').addEventListener('change', async (ev) => {
@@ -226,6 +291,14 @@
       const valida = (e) => e && typeof e.id === 'string' && typeof e.texto === 'string'
         && Number.isFinite(e.criado) && Number.isFinite(e.alterado);
       if (!Array.isArray(copia) || !copia.every(valida)) throw new Error('formato');
+      const dados = {};
+      let recusadas = 0;
+      Object.entries(lido.dados || {}).forEach(([chave, v]) => {
+        if (VALIDAR[chave]?.(v)) dados[chave] = v; else recusadas += 1;
+      });
+      const extra = recusadas ? ' Há partes ilegíveis que ficam de fora.' : '';
+      if (!confirm(`A cópia tem ${resumo(copia.length, dados)}.${extra} Juntar ao que está neste telemóvel?`)) return;
+      despejar();
       const entradas = ler();
       if (!entradas) throw new Error('leitura');
       const porId = new Map(entradas.map((e) => [e.id, e]));
@@ -234,12 +307,20 @@
         if (!existente || e.alterado > existente.alterado) porId.set(e.id, e);
       });
       if (!gravar([...porId.values()])) throw new Error('espaço');
-      if (lido.dados) juntarOutras(lido.dados);
+      juntarOutras(dados);
       if (lido.audios) await AUDIO.importar(lido.audios);
       abrir(null);
       desenhar();
       showToast('Cópia reposta ✦');
-      if (lido.dados) setTimeout(() => location.reload(), 900);
+      /* alguns ecrãs só mostram os dados repostos ao abrir de novo: é a pessoa que escolhe */
+      if (lido.dados && !$('atualizarDepois')) {
+        const b = document.createElement('button');
+        b.id = 'atualizarDepois';
+        b.className = 'pill gold';
+        b.textContent = 'ATUALIZAR PARA VER TUDO';
+        b.addEventListener('click', () => location.reload());
+        $('escritaImportar').parentElement.after(b);
+      }
     } catch (e) { showToast('Ficheiro não reconhecido'); }
   });
 

@@ -17,6 +17,7 @@
   #abrir { display: block; width: 100%; max-width: 320px; background: none; border: 0; cursor: pointer; }
   #papel { width: 100%; max-width: 400px; color: #3b2a14; background: url('papel-carta.webp') center / 100% 100% no-repeat #e9d9b0; padding: 56px 34px; font: 500 28px/1.5 'Dancing Script', 'Cormorant Garamond', cursive; overflow-wrap: anywhere; }
   #nome { text-align: left; margin-bottom: 16px; }
+  #de { text-align: right; margin-top: 16px; }
   a { color: #c9a84c; font: 400 12px 'Cinzel', serif; letter-spacing: .14em; text-decoration: none; padding: 14px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -25,7 +26,8 @@
 <h1 id="titulo">UMA CARTA PARA TI</h1>
 <button id="abrir" aria-label="Abrir a carta"></button>
 <p id="dica">Toca no envelope para o abrir.</p>
-<div id="papel" hidden><p id="nome" hidden></p><p id="texto"></p></div>
+<div id="papel" hidden><p id="nome" hidden></p><p id="texto"></p><p id="de" hidden></p></div>
+<a id="voltaCarta" href="./#/cartas/alguem" hidden>✉ ENVIAR UMA CARTA DE VOLTA</a>
 <a href="./">✦ CONHECER A ENTRE MUNDOS</a>
 <script src="data/oraculo.js"></script>
 <script src="js/envelope.js"></script>
@@ -36,8 +38,18 @@
     $('abrir').append(env);
     function mostrar() {
       const dados = new URLSearchParams(location.hash.slice(1));
+      /* ligações novas levam o texto (t); as antigas levam o número da frase (c) */
+      let texto;
+      try {
+        const t = dados.get('t');
+        if (t) texto = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (x) => x.charCodeAt(0))).slice(0, 400);
+      } catch (e) { texto = undefined; }
       const n = Number(dados.get('c') ?? NaN);
-      const texto = typeof frases !== 'undefined' && Number.isInteger(n) ? frases[n] : undefined;
+      if (!texto && typeof frases !== 'undefined' && Number.isInteger(n)) texto = frases[n];
+      const de = (dados.get('d') || '').slice(0, 30);
+      $('de').textContent = de ? `De ${de}` : '';
+      $('de').hidden = !de;
+      $('voltaCarta').hidden = true;
       const para = (dados.get('p') || '').slice(0, 30);
       $('titulo').textContent = texto ? (para ? `UMA CARTA PARA ${para.toUpperCase()}` : 'UMA CARTA PARA TI') : 'NÃO FOI POSSÍVEL LER ESTA CARTA';
       $('abrir').hidden = $('dica').hidden = !texto;
@@ -52,7 +64,7 @@
       $('dica').hidden = true;
       if (navigator.vibrate) navigator.vibrate(30);
       const espera = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2600;
-      setTimeout(() => { $('abrir').hidden = true; $('papel').hidden = false; }, espera);
+      setTimeout(() => { $('abrir').hidden = true; $('papel').hidden = false; $('voltaCarta').hidden = false; }, espera);
     });
     addEventListener('hashchange', mostrar);
     mostrar();

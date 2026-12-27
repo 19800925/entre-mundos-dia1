@@ -1,6 +1,6 @@
 /* Entre Mundos: funcionamento sem internet.
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
-const CACHE = 'entre-mundos-v56';
+const CACHE = 'entre-mundos-v57';
 const FICHEIROS = [
   'js/apoio.js',
   'js/router.js',
@@ -101,8 +101,11 @@ self.addEventListener('install', (event) => {
       .then(() => caches.open(SONS))
       .then((sons) => Promise.all(FICHEIROS_SOM.map((f) =>
         sons.match(f).then((c) => c || sons.add(f)).catch(() => {}))))
-      .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'atualizar') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -161,10 +164,10 @@ self.addEventListener('fetch', (event) => {
       caches.match(pedido).then((c) => c || fetch(pedido).then((r) => guardar(pedido, r)))
     );
   } else if (url.origin === self.location.origin) {
+    /* Primeiro a cópia guardada, toda da mesma versão. O que não estiver vai à rede */
     event.respondWith(
-      fetch(pedido, { cache: 'no-cache' })
-        .then((r) => guardar(pedido, r))
-        .catch(() => caches.match(pedido, { ignoreSearch: true }))
+      caches.open(CACHE).then((cache) => cache.match(pedido, { ignoreSearch: true })
+        .then((c) => c || fetch(pedido).then((r) => guardar(pedido, r))))
     );
   }
 });

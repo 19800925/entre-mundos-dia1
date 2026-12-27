@@ -516,30 +516,10 @@ font-size: 6px;
 color: var(--gold);
 }
 
-/* ─── TOAST ─── */
-.toast {
-position: fixed;
-top: 50%;
-left: 50%;
-transform: translate(-50%, -50%) scale(0.85);
-background: rgba(201,168,76,0.12);
-border: 1px solid rgba(201,168,76,0.3);
-color: var(--gold-light);
-font-family: 'Cinzel', serif;
-font-size: 11px;
-letter-spacing: 0.15em;
-padding: 14px 28px;
-border-radius: 100px;
-opacity: 0;
-pointer-events: none;
-transition: all 0.3s;
-z-index: 999;
-backdrop-filter: blur(12px);
-}
-.toast.show {
-opacity: 1;
-transform: translate(-50%, -50%) scale(1);
-}
+/* ─── TOAST: por cima do menu ─── */
+.toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 12px); transform: translate(-50%, 8px); width: max-content; max-width: calc(100% - 32px); text-align: center; background: rgba(12,18,48,0.97); border: 1px solid rgba(201,168,76,0.45); color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.1em; padding: 12px 22px; border-radius: 100px; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 999; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+body.com-leitor .toast { bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 72px); }
 
 /* ─── CYCLE COMPLETE OVERLAY ─── */
 .cycle-done {
@@ -1008,3 +988,10 @@ body { font-weight: 500; -webkit-font-smoothing: antialiased; }
 .mini-leitor[hidden] { display: none; }
 .mini-leitor button { min-height: 44px; padding: 0 12px; background: none; border: 0; color: var(--gold-light); font: 12px 'Cinzel', serif; letter-spacing: .08em; cursor: pointer; }
 body.com-leitor .screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 72px); }
+
+/* Carta para alguém */
+.carta-previa { font-style: italic; font-size: 19px; margin: 12px 0; }
+.carta-nome { display: block; width: 100%; min-height: 44px; margin: 8px 0; padding: 0 16px; text-align: center; border-radius: 100px; border: 1px solid var(--gold-dim); background: rgba(255,255,255,0.04); color: inherit; font: 17px 'Cormorant Garamond', serif; }
+
+/* Aviso de versão nova */
+.versao-nova { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); min-height: 44px; padding: 0 18px; border-radius: 100px; border: 1px solid var(--gold); background: #0c1230; color: var(--gold-light); font: 600 16px 'Cormorant Garamond', serif; z-index: 1000; cursor: pointer; }
