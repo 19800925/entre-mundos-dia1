@@ -941,3 +941,17 @@ body.de-percurso .volta-percurso { display: block; }
 .a-abrir .env-folha { transform: translateY(-58px); }
 @media (prefers-reduced-motion: reduce) { .env-folha, .env-aba, .env-selo { transition: none; } .papel-lido { animation: none; } }
 .envelope.a-abrir { margin-top: 74px; }
+
+/* Cartas: letra manuscrita sobre papel pautado */
+.papel { --manuscrita: 'Dancing Script', 'Cormorant Garamond', cursive; --linha: 34px; }
+.papel-titulo { font-family: var(--manuscrita); font-weight: 700; font-size: 29px; letter-spacing: 0; line-height: 1.2; color: #4a2e10; }
+.papel-titulo::after { content: '— ✦ —'; display: block; font-size: 12px; letter-spacing: .3em; color: #8d6f24; margin-top: 2px; }
+.papel .papel-ajuda { font-size: 15px; }
+.papel textarea, .folha-dia .papel textarea, .papel .carta-texto {
+  font-family: var(--manuscrita); font-style: normal; font-weight: 500; font-size: 23px; line-height: var(--linha);
+  letter-spacing: .01em; text-align: left; color: #33200c; padding: 0 4px;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--linha) - 1px), rgba(110,78,30,.22) calc(var(--linha) - 1px) var(--linha));
+  background-attachment: local;
+}
+.papel textarea::placeholder { font-style: normal; }
+.papel-lido .papel-ajuda { font-family: var(--manuscrita); font-style: normal; font-size: 18px; text-align: right; margin-top: 14px; }
