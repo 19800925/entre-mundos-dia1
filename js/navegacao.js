@@ -13,3 +13,12 @@ navBtns.forEach(btn => {
     btn.classList.add('active');
   });
 });
+
+/* Pausa: um separador com dois ecrãs, Respirar e Silêncio */
+document.querySelectorAll('[data-pausa]').forEach(b => {
+  b.addEventListener('click', () => {
+    const pausa = document.getElementById('pausaBtn');
+    pausa.dataset.tab = b.dataset.pausa; /* lembra a última escolha */
+    pausa.click();
+  });
+});

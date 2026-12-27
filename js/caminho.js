@@ -70,7 +70,7 @@
   };
 
   function irPara(tab) {
-    document.querySelector(`.nav-item[data-tab="${tab}"]`).click();
+    document.querySelector(`[data-pausa="${tab}"], .nav-item[data-tab="${tab}"]`).click();
   }
 
   let perguntaAberta = null;
