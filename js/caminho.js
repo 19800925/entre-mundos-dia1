@@ -40,9 +40,9 @@
   };
   function nivel2Aberto() {
     const um = lerNivel(1);
-    return !!(um.historico?.length || um.feitos?.length >= caminhoCalma.length || lerNivel(2).feitos?.length || window.EM_TESTE_NIVEL2);
+    return !!(um.historico?.length || um.feitos?.length >= caminhoCalma.length);
   }
-  if (lerNivel(2).feitos?.length) nivel = 2;
+  if (nivel2Aberto() && lerNivel(2).feitos?.length) nivel = 2;
 
   function mudarNivel(n) {
     nivel = n;
@@ -63,11 +63,6 @@
       });
     }
     if (!window.EM_TESTE) return;
-    if (!nivel2Aberto()) {
-      const b = novo('button', 'pill gold destaque-nivel', '✦ ABRIR O NÍVEL 2 ✦');
-      b.addEventListener('click', () => { window.EM_TESTE_NIVEL2 = true; mudarNivel(2); });
-      zona.append(b);
-    }
     const t = novo('button', 'paginas-link', window.EM_TESTE_LIVRE ? 'TESTE: DIAS ABERTOS ✓' : 'TESTE: ABRIR O DIA SEGUINTE JÁ');
     t.addEventListener('click', () => { window.EM_TESTE_LIVRE = !window.EM_TESTE_LIVRE; entrar(); });
     zona.append(t);
