@@ -49,6 +49,7 @@ function contar() {
   fundo.pause();
   if (comTaca) tocarTaca();
   showToast('✦ Tempo completo ✦');
+  document.dispatchEvent(new CustomEvent('silencio-completo', { detail: silenceTotal }));
 }
 
 function startSilence() {

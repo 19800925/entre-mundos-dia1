@@ -44,6 +44,7 @@ function tick() {
       if (currentCycle >= totalCycles) {
         resetBreath();
         document.getElementById('cycleDone').classList.add('show');
+        document.dispatchEvent(new CustomEvent('respiracao-completa'));
         return;
       }
     }
