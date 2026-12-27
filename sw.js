@@ -1,9 +1,12 @@
 /* Entre Mundos: funcionamento sem internet.
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
-const CACHE = 'entre-mundos-v57';
+const CACHE = 'entre-mundos-v58';
 const FICHEIROS = [
   'js/apoio.js',
   'js/router.js',
+  'js/motor.js',
+  'js/hoje.js',
+  'js/imagem.js',
   'privacidade.html',
   'js/audio.js',
   'css/envelope.css', 'js/envelope.js', 'envelope-fundo.webp', 'envelope-frente.webp', 'envelope-aba.webp', 'envelope-forro.webp', 'envelope-selo.webp',

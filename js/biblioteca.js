@@ -17,7 +17,7 @@
     $('closeCycleBtn').textContent = v ? 'VOLTAR AO MEU DIA ✦' : 'FECHAR';
   }
 
-  const hoje = () => new Date().toDateString();
+  const hoje = Motor.hoje;
   const data = (x) => new Date(x).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
   /* Os níveis seguintes da Calma aparecem em "Em curso" e "Concluídos" */
   const NIVEIS = [
@@ -73,7 +73,7 @@
 
   const completo = (p, e) => e.feitos.length >= p.duracao;
   const emCurso = (p, e) => !!e.inicio && !completo(p, e);
-  const abreHoje = (e) => window.EM_TESTE_LIVRE || e.feitos[e.feitos.length - 1] !== hoje();
+  const abreHoje = (e) => Motor.aberto(e.feitos.length, e.feitos);
 
   function mostrar(el) {
     Router.abrir(el.id).scrollTop = 0;
@@ -88,18 +88,9 @@
     return t.texto.startsWith(inicio) ? t.texto.slice(inicio.length) : t.texto;
   }
   function guardarReflexao(id, dia, volta, resposta) {
-    const textos = lerJSON(ESCRITA, []);
-    if (!Array.isArray(textos)) return false;
-    let t = textos.find((x) => doDia(x, id, dia, volta));
-    const agora = Date.now();
-    if (!t) {
-      if (!resposta.trim()) return true;
-      t = { id: `${agora}-${id}-${dia}-${volta}`, criado: agora, percurso: id, dia, volta };
-      textos.push(t);
-    }
-    t.texto = `${percurso(id).dias[dia].pergunta}\n\n${resposta}`;
-    t.alterado = agora;
-    return gravarJSON(ESCRITA, textos);
+    return Motor.guardarReflexao((x) => doDia(x, id, dia, volta),
+      (agora) => ({ id: `${agora}-${id}-${dia}-${volta}`, percurso: id, dia, volta }),
+      percurso(id).dias[dia].pergunta, resposta) !== false;
   }
 
   /* ── A Biblioteca ── */
@@ -275,7 +266,7 @@
     campo.placeholder = 'Escreve à tua maneira…';
     campo.setAttribute('aria-label', 'A tua reflexão');
     campo.value = reflexao(id, dia, volta);
-    const podeConcluir = () => campo.value.trim().length >= 3 && estado(id).exercicio === dia;
+    const podeConcluir = () => Motor.reflexaoValida(campo.value) && estado(id).exercicio === dia;
     const rever = () => { if (concluir) concluir.disabled = !podeConcluir(); };
 
     if (porFazer) {
@@ -326,11 +317,14 @@
   function concluirDia(p, dia) {
     const e = estado(p.id);
     if (e.feitos.length !== dia) return;
-    const fim = dia + 1 === p.duracao;
+    let fim = false;
     const ok = mudar(p.id, (x) => {
-      x.feitos.push(hoje());
+      const r = Motor.concluir(x, p.duracao);
+      fim = r.fim;
+      x.feitos = r.feitos;
+      x.inicio = r.inicio;
+      x.historico = r.historico;
       delete x.exercicio;
-      if (fim) x.historico.unshift({ inicio: x.inicio, fim: hoje(), volta: x.volta });
     });
     if (!ok) return;
     if (fim) { Router.ir(`#/caminhos/${p.id}/fim/${e.volta}`); return; }

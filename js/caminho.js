@@ -18,7 +18,6 @@
   const recomecar = $('caminhoRecomecar');
   let aberto = 0;
 
-  const hoje = () => new Date().toDateString();
   const vazio = () => ({ feitos: [], voltou: false, tarefa: {}, medalhas: [], historico: [], inicio: null });
 
   /* feitos: data em que cada dia foi concluído. null se não for possível ler */
@@ -77,11 +76,7 @@
   const atualizar = ler;
 
   /* Um dia novo por cada dia, depois de cumprida a tarefa do anterior */
-  function disponivel(i, d) {
-    const n = d.feitos.length;
-    if (i < n) return true;
-    return i === n && (window.EM_TESTE_LIVRE || d.voltou || d.feitos[n - 1] !== hoje());
-  }
+  const disponivel = (i, d) => Motor.aberto(i, d.feitos, d.voltou);
 
   /* A tarefa de hoje: escrever a reflexão e fazer a prática */
   function marcar(parte) {
@@ -121,7 +116,7 @@
 
   $('escritaTexto').addEventListener('input', (ev) => {
     const v = ev.target.value;
-    if (perguntaAberta && v.startsWith(perguntaAberta) && v.slice(perguntaAberta.length).trim().length >= 3) marcar('escrita');
+    if (perguntaAberta && v.startsWith(perguntaAberta) && Motor.reflexaoValida(v.slice(perguntaAberta.length))) marcar('escrita');
   });
 
   /* A prática conta quando o exercício chega ao fim */
@@ -228,22 +223,12 @@
     const d = ler();
     if (!d) return false;
     if (d.tarefa.dia !== aberto) d.tarefa = { dia: aberto };
-    let textos;
-    try { textos = JSON.parse(localStorage.getItem('entreMundos.escrita.v1') || '[]'); } catch (e) { return false; }
-    if (!Array.isArray(textos)) return false;
-    let t = textos.find((x) => x.id === textoDeHoje(pergunta)?.id);
-    const agora = Date.now();
-    if (!t) {
-      if (!resposta.trim()) return true;
-      t = { id: `${agora}-calma-${aberto}`, criado: agora };
-      textos.push(t);
-    }
-    t.texto = `${pergunta}\n\n${resposta}`;
-    t.alterado = agora;
-    try { localStorage.setItem('entreMundos.escrita.v1', JSON.stringify(textos)); }
-    catch (e) { return false; }
+    const id = textoDeHoje(pergunta)?.id;
+    const t = Motor.guardarReflexao((x) => x.id === id, (agora) => ({ id: `${agora}-calma-${aberto}` }), pergunta, resposta);
+    if (t === false) return false;
+    if (t === null) return true;
     d.tarefa.texto = t.id;
-    if (resposta.trim().length >= 3) d.tarefa.escrita = true;
+    if (Motor.reflexaoValida(resposta)) d.tarefa.escrita = true;
     return gravar(d);
   }
 
@@ -264,7 +249,7 @@
     const b = novo('button', 'pill gold', rotulo);
     b.id = 'caminhoGuardar';
     b.addEventListener('click', () => {
-      if (campo.value.trim().length < 3) { showToast('Escreve algumas palavras primeiro'); campo.focus(); return; }
+      if (!Motor.reflexaoValida(campo.value)) { showToast('Escreve algumas palavras primeiro'); campo.focus(); return; }
       if (!guardarDeHoje(d.pergunta, campo.value)) { showToast('Não foi possível guardar'); return; }
       campo.blur();
       if (d.tipo) fazerPratica(d);
@@ -317,11 +302,8 @@
     b.addEventListener('click', () => {
       const atual = ler();
       if (!atual || atual.feitos.length !== aberto) return;
-      const feitos = [...atual.feitos, hoje()];
-      const completo = feitos.length === N().dias.length;
+      const { feitos, inicio, historico, fim: completo } = Motor.concluir(atual, N().dias.length);
       const novas = [aberto, ...(completo ? [N().dias.length] : [])].filter((m) => !atual.medalhas.includes(m));
-      const inicio = atual.inicio || feitos[0];
-      const historico = completo ? [{ inicio, fim: hoje() }, ...atual.historico] : atual.historico;
       if (!gravar({ feitos, voltou: false, tarefa: {}, medalhas: [...atual.medalhas, ...novas], historico, inicio })) return;
       desenhar();
       ecra.scrollTo({ top: 0, behavior: 'smooth' });

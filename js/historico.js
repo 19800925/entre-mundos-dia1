@@ -51,6 +51,46 @@
     }
   }
 
+  /* Um quadrado por dia do mês, com a cor do estado. Sem pontuações */
+  const CORES = { 'Em paz': '#6fa8dc', Feliz: '#f0d078', 'Com energia': '#e69138', 'Cansaço': '#8e7cc3', Ansiedade: '#76a5af', Tristeza: '#5b6ea8' };
+  function calendario() {
+    const registos = ler('entreMundos.checkin.v1', {});
+    if (!Object.keys(registos).length) return;
+    const s = parte('O TEU MÊS');
+    const hoje = new Date();
+    const chave = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    s.append(novo('p', 'nota', hoje.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' })));
+    const grelha = novo('div', 'mes');
+    ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].forEach((l) => grelha.append(novo('b', '', l)));
+    const primeiro = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+    for (let i = 0; i < (primeiro.getDay() + 6) % 7; i += 1) grelha.append(novo('span', 'vago'));
+    const ultimo = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();
+    for (let dia = 1; dia <= ultimo; dia += 1) {
+      const estado = registos[chave(new Date(hoje.getFullYear(), hoje.getMonth(), dia))];
+      const c = novo('span', '', String(dia));
+      if (CORES[estado]) {
+        c.style.background = CORES[estado];
+        c.className = 'com-estado';
+        c.setAttribute('aria-label', `Dia ${dia}: ${estado}`);
+        c.title = estado;
+      }
+      grelha.append(c);
+    }
+    s.append(grelha);
+    const legenda = novo('p', 'mes-legenda');
+    Object.entries(CORES).forEach(([nome, cor]) => {
+      const item = novo('span', '', nome);
+      const ponto = novo('i');
+      ponto.style.background = cor;
+      item.prepend(ponto);
+      legenda.append(item);
+    });
+    const semana = [...Array(7).keys()].map((i) => registos[chave(new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - i))]).filter(Boolean);
+    const contagem = semana.reduce((m, e) => m.set(e, (m.get(e) || 0) + 1), new Map());
+    const mais = [...contagem].sort((a, b) => b[1] - a[1])[0];
+    s.append(legenda, novo('p', 'nota', mais ? `Nos últimos sete dias, o que mais registaste foi «${mais[0]}».` : 'Nos últimos sete dias ainda não registaste como te sentes.'));
+  }
+
   function textos() {
     const s = parte('OS TEUS TEXTOS');
     const t = ler('entreMundos.escrita.v1', []).slice().sort((a, b) => b.criado - a.criado);
@@ -107,6 +147,7 @@
     ecra.append(botao('← BIBLIOTECA', () => Router.voltar('#/caminhos')),
       novo('header', 'section-header', 'O MEU HISTÓRICO'),
       novo('p', 'nota', 'Guardado só neste telemóvel. Sem contas nem pontuações.'));
+    calendario();
     estados(todos === true);
     textos();
     paginas();

@@ -1021,3 +1021,31 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visib
 .pergunta-som { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 6px 20px; text-align: center; }
 .pergunta-som p { width: 100%; font-style: italic; }
 .pergunta-som .pill { min-width: 0; margin: 0; padding: 0 22px; }
+/* Telemóveis muito pequenos */
+@media (max-width: 350px) { .bottom-nav { padding-left: 0; padding-right: 0; } .bottom-nav .nav-item { padding-left: 0; padding-right: 0; flex: 1 1 auto; } }
+@media (max-height: 600px) {
+  #mensagem .hero { padding-top: 34px; }
+  #mensagem .hero-eye { width: 68px; }
+  #mensagem .hero h1 { font-size: 22px; }
+}
+
+/* ── Hoje, boas-vindas, calendário e opções de leitura ── */
+.hoje-extra { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 20px; text-align: center; flex-shrink: 0; }
+.leitura { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+.leitura [aria-pressed="true"] { text-decoration: underline; color: var(--gold-light); }
+.boas-vindas { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; text-align: center; background: rgba(7,11,31,0.97); }
+.boas-vindas h2 { font: 600 20px 'Cinzel', serif; letter-spacing: .18em; color: var(--gold); }
+.boas-vindas p { font-size: 20px; line-height: 1.6; max-width: 340px; }
+.mes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0; font-size: 13px; }
+.mes span, .mes b { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 8px; }
+.mes span { background: rgba(255,255,255,0.05); }
+.mes span.vago { background: none; }
+.mes span.com-estado { color: #0a0f2a; font-weight: 700; }
+.mes-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 13px; }
+.mes-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+body.letra-maior .screen { zoom: 1.15; }
+body.alto-contraste { --gold: #ffd866; --gold-light: #ffe9a8; --text: #ffffff; --gold-dim: rgba(255,216,102,0.85); }
+body.alto-contraste .screen { color: #fff; }
+body.alto-contraste :is(.nota, .dim, p, small) { color: #fff; opacity: 1; }
+body.alto-contraste :is(.papel, .oracle-card) :is(p, small), body.alto-contraste #oraculo #oracleText { color: #241d45; }
+body.alto-contraste :is(.pill, .folha-dia, .msg-card-home) { border-color: var(--gold); }
