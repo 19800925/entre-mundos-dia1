@@ -15,11 +15,11 @@
     } catch (e) { return null; }
   }
 
-  /* Chamado quando uma página é mostrada; guarda as 100 mais recentes */
+  /* Chamado quando uma página é mostrada; guarda as 500 mais recentes */
   window.registarPagina = (frase) => {
     const h = ler();
     if (!h || (h[0] && h[0].t === frase)) return;
-    try { localStorage.setItem(CHAVE, JSON.stringify([{ t: frase, d: Date.now() }, ...h].slice(0, 100))); }
+    try { localStorage.setItem(CHAVE, JSON.stringify([{ t: frase, d: Date.now() }, ...h].slice(0, 500))); }
     catch (e) { /* sem espaço: o histórico fica como está */ }
   };
 
