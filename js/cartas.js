@@ -31,18 +31,59 @@
   const dois = (n) => String(n).padStart(2, '0');
   const dia = (d) => `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
   const hoje = () => dia(new Date());
-  /* meses à frente, sem saltar para o mês seguinte (31 jan + 1 mês = 28 fev) */
-  const daquiA = (meses) => {
-    const d = new Date();
-    const n = d.getDate();
-    d.setDate(1);
-    d.setMonth(d.getMonth() + meses);
-    d.setDate(Math.min(n, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
-    return dia(d);
-  };
   const porExtenso = (x) => new Date(typeof x === 'string' ? `${x}T12:00:00` : x)
     .toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
-  const chegou = (c) => c.abre <= hoje();
+  const chegou = (c) => !c.abre || c.abre <= hoje(); /* sem data: pode abrir já */
+
+  const TIPOS = {
+    passado: { nome: 'Carta ao meu passado', curto: 'Ao meu passado', ajuda: 'O que gostavas de ter ouvido nessa altura?', inicio: 'Naquela altura, gostava de te ter dito…' },
+    futuro: { nome: 'Carta ao meu futuro', curto: 'Ao meu futuro', ajuda: 'O que queres lembrar quando voltares a ler?', inicio: 'Quando voltares a ler estas palavras…' },
+    quemfui: { nome: 'Carta a quem fui', curto: 'A quem fui', ajuda: 'Reconhece o caminho, as dificuldades e as conquistas.', inicio: 'Vi o caminho que fizeste…' },
+    nunca: { nome: 'Carta que nunca vou enviar', curto: 'Que nunca vou enviar', ajuda: 'O que ficou por dizer a alguém? Esta carta fica só contigo.', inicio: 'Nunca te disse que…' },
+  };
+  const tipoDe = (c) => TIPOS[c.tipo] || TIPOS.futuro; /* as cartas antigas eram para o futuro */
+  let escolhido = 'futuro';
+  let dataEscolhida = '';
+
+  const emDias = (n) => {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return dia(d);
+  };
+
+  /* Envelope azul com selo dourado em lua (desenho fixo, sem texto do utilizador) */
+  function envelope() {
+    const e = novo('div', 'envelope');
+    e.innerHTML = `<svg viewBox="0 0 240 150" aria-hidden="true">
+      <rect class="env-fundo" x="4" y="4" width="232" height="142" rx="10"/>
+      <rect class="env-folha" x="30" y="22" width="180" height="104" rx="4"/>
+      <path class="env-frente" d="M4 14 L120 92 L236 14 V136 Q236 146 226 146 H14 Q4 146 4 136 Z"/>
+      <path class="env-vinco" d="M6 144 L96 76 M234 144 L144 76"/>
+      <path class="env-aba" d="M4 14 Q4 4 14 4 H226 Q236 4 236 14 L120 92 Z"/>
+      <g class="env-selo">
+        <circle cx="120" cy="86" r="24"/>
+        <path d="M126 73 a14 14 0 1 0 0 26 a17 17 0 0 1 0 -26 Z"/>
+      </g>
+    </svg>`;
+    return e;
+  }
+
+  /* Evento de calendário: avisa no dia, sem revelar a carta */
+  function lembrete(c) {
+    const curta = (x) => x.replace(/-/g, '');
+    const seguinte = new Date(`${c.abre}T12:00:00`);
+    seguinte.setDate(seguinte.getDate() + 1);
+    const texto = 'Entre Mundos: tens uma carta à tua espera';
+    const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Entre Mundos//Carta//PT', 'BEGIN:VEVENT',
+      `UID:${c.id}@entre-mundos`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
+      `DTSTART;VALUE=DATE:${curta(c.abre)}`, `DTEND;VALUE=DATE:${curta(dia(seguinte))}`, `SUMMARY:${texto}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${texto}`, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/calendar' }));
+    a.download = 'carta-entre-mundos.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
 
   const novo = (tag, classe, texto) => {
     const el = document.createElement(tag);
@@ -57,7 +98,7 @@
   };
 
   function atualizarAviso() {
-    aviso.hidden = !(ler() || []).some((c) => chegou(c) && !c.lida);
+    aviso.hidden = !(ler() || []).some((c) => c.abre && chegou(c) && !c.lida);
   }
 
   function apagar(carta) {
@@ -67,71 +108,117 @@
     desenhar();
   }
 
-  function abrirCarta(carta) {
+  function abrirCarta(carta, el, env) {
+    if (env.classList.contains('a-abrir')) return;
+    env.classList.add('a-abrir');
+    el.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    if (navigator.vibrate) navigator.vibrate(30);
     const lista = ler();
     if (lista) gravar(lista.map((c) => (c.id === carta.id ? { ...c, lida: true } : c)));
-    desenhar(carta.id);
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      /* se entretanto saíste deste ecrã, a carta fica por reler */
+      if (!ecra.classList.contains('active')) { atualizarAviso(); return; }
+      desenhar(carta.id);
+      ecra.querySelector('.papel-lido')?.scrollIntoView({ block: 'start', behavior: calmo ? 'auto' : 'smooth' });
+    }, calmo ? 0 : 1300);
   }
 
   function formulario() {
     const f = novo('article', 'folha-dia');
-    f.append(novo('h3', '', 'ESCREVE PARA TI'));
+    f.append(novo('h3', '', 'QUE CARTA QUERES ESCREVER?'));
+    const tipos = novo('div', 'carta-tipos');
+    f.append(tipos);
+
+    const papel = novo('div', 'papel');
+    const titulo = novo('p', 'papel-titulo');
+    const ajuda = novo('p', 'papel-ajuda');
     const texto = novo('textarea');
     texto.id = 'cartaTexto';
-    texto.rows = 8;
-    texto.placeholder = 'Olá, sou eu. Quando leres isto…';
+    texto.rows = 9;
     texto.setAttribute('aria-label', 'A tua carta');
     texto.value = rascunho();
     texto.addEventListener('input', () => rascunho(texto.value));
-    f.append(texto, novo('h3', '', 'QUANDO A QUERES RELER?'));
-
+    papel.append(titulo, ajuda, texto);
+    const pergunta = novo('h3');
     const opcoes = novo('div', 'carta-datas');
     const data = novo('input');
     data.type = 'date';
     data.id = 'cartaData';
     data.setAttribute('aria-label', 'Data para abrir a carta');
-    const amanha = new Date();
-    amanha.setDate(amanha.getDate() + 1);
-    data.min = dia(amanha);
-    const marcar = () => opcoes.querySelectorAll('button').forEach((b) => {
-      const ativo = b.dataset.data === data.value;
-      b.classList.toggle('gold', ativo);
-      b.setAttribute('aria-pressed', ativo);
+    data.min = emDias(1);
+    data.value = dataEscolhida;
+    const selar = botao('', 'pill gold', () => guardar());
+    f.append(papel, pergunta, opcoes, novo('p', 'nota', 'Ou escolhe o dia:'), data, selar);
+
+    const atualizar = () => {
+      const tipo = TIPOS[escolhido];
+      titulo.textContent = tipo.nome;
+      ajuda.textContent = tipo.ajuda;
+      texto.placeholder = tipo.inicio;
+      pergunta.textContent = escolhido === 'futuro' ? 'QUANDO A QUERES RELER?' : 'QUERES RELÊ-LA NUMA DATA?';
+      selar.textContent = data.value ? 'SELAR A CARTA ✦' : 'GUARDAR NO ENVELOPE ✦';
+      if (escolhido === 'futuro') selar.textContent = 'SELAR A CARTA ✦';
+      tipos.querySelectorAll('button').forEach((b) => marca(b, b.dataset.tipo === escolhido));
+      opcoes.querySelectorAll('button').forEach((b) => {
+        marca(b, b.dataset.data === data.value);
+        b.hidden = b.dataset.data === '' && escolhido === 'futuro';
+      });
+    };
+    const marca = (b, sim) => { b.classList.toggle('gold', sim); b.setAttribute('aria-pressed', sim); };
+
+    Object.entries(TIPOS).forEach(([id, tipo]) => {
+      const b = botao(tipo.curto, 'pill', () => { escolhido = id; atualizar(); });
+      b.dataset.tipo = id;
+      tipos.append(b);
     });
-    [['1 mês', 1], ['6 meses', 6], ['1 ano', 12]].forEach(([nome, meses]) => {
-      const b = botao(nome, 'pill', () => { data.value = daquiA(meses); marcar(); });
-      b.dataset.data = daquiA(meses);
+    [['Sem data', ''], ['30 dias', emDias(30)], ['90 dias', emDias(90)], ['365 dias', emDias(365)]].forEach(([nome, valor]) => {
+      const b = botao(nome, 'pill', () => { data.value = valor; dataEscolhida = valor; atualizar(); });
+      b.dataset.data = valor;
       opcoes.append(b);
     });
-    data.addEventListener('input', marcar);
-    f.append(opcoes, novo('p', 'nota', 'Ou escolhe o dia:'), data);
+    data.addEventListener('input', () => { dataEscolhida = data.value; atualizar(); });
 
-    f.append(botao('SELAR A CARTA ✦', 'pill gold', () => {
+    function guardar() {
       if (texto.value.trim().length < 3) { showToast('Escreve primeiro a tua carta'); return; }
-      if (!data.value || data.value <= hoje()) { showToast('Escolhe uma data no futuro'); return; }
-      if (!confirm(`Selar a carta até ${porExtenso(data.value)}? Até lá não a podes abrir.`)) return;
+      const abre = data.value;
+      if (escolhido === 'futuro' && !abre) { showToast('Escolhe quando a queres reler'); return; }
+      if (abre && abre <= hoje()) { showToast('Escolhe uma data no futuro'); return; }
+      if (abre && !confirm(`Selar a carta até ${porExtenso(abre)}? Até lá não a podes abrir.`)) return;
       const lista = ler();
       const agora = Date.now();
-      const carta = { id: `${agora}-${Math.random().toString(36).slice(2, 8)}`, criada: agora, abre: data.value, texto: texto.value, lida: false };
+      const carta = { id: `${agora}-${Math.random().toString(36).slice(2, 8)}`, tipo: escolhido, criada: agora, abre, texto: texto.value, lida: false };
       if (!lista || !gravar([...lista, carta])) { showToast('Não foi possível guardar. Copia o teu texto.'); return; }
       rascunho('');
-      showToast('Carta selada ✦');
+      dataEscolhida = '';
+      showToast(abre ? 'Carta selada ✦' : 'Carta guardada no envelope ✦');
       desenhar();
-    }), novo('p', 'nota', 'A app não envia avisos quando está fechada. No dia escolhido, o aviso aparece quando a abrires.'));
+    }
+
+    atualizar();
+    f.append(novo('p', 'nota', 'A app não envia avisos quando está fechada. Numa carta com data, podes criar um lembrete no calendário.'));
     return f;
   }
 
   function cartao(c, aberta) {
     const a = novo('article', `folha-dia carta${chegou(c) ? '' : ' selada'}`);
     const quando = `Escrita a ${porExtenso(c.criada)}`;
-    if (!chegou(c)) {
-      a.append(novo('div', 'selo-carta', '✦'), novo('h3', '', 'CARTA SELADA'),
-        novo('p', '', `Abre a ${porExtenso(c.abre)}`), novo('p', 'nota', quando));
-    } else if (c.id === aberta) {
-      a.append(novo('h3', '', quando.toUpperCase()), novo('p', 'carta-texto', c.texto));
+    a.append(novo('h3', '', tipoDe(c).nome.toUpperCase()));
+    if (chegou(c) && c.id === aberta) {
+      const papel = novo('div', 'papel papel-lido');
+      papel.append(novo('p', 'carta-texto', c.texto), novo('p', 'papel-ajuda', quando));
+      a.append(papel, botao('FECHAR O ENVELOPE', 'pill', () => desenhar()));
     } else {
-      a.append(novo('div', 'selo-carta', '✉'), novo('h3', '', c.lida ? 'CARTA ABERTA' : 'CHEGOU O DIA'),
-        novo('p', 'nota', quando), botao(c.lida ? 'RELER' : 'ABRIR A CARTA ✦', 'pill gold', () => abrirCarta(c)));
+      const env = envelope();
+      a.append(env);
+      if (!chegou(c)) {
+        a.append(novo('p', '', `Abre a ${porExtenso(c.abre)}`), novo('p', 'nota', quando),
+          botao('LEMBRAR-ME NO CALENDÁRIO', 'pill', () => lembrete(c)));
+      } else {
+        env.addEventListener('click', () => abrirCarta(c, a, env));
+        if (c.abre && !c.lida) a.append(novo('p', '', 'Chegou o dia.'));
+        a.append(novo('p', 'nota', quando), botao(c.lida ? 'RELER' : 'ABRIR A CARTA ✦', 'pill gold', () => abrirCarta(c, a, env)));
+      }
     }
     a.append(botao('APAGAR', 'paginas-link', () => apagar(c)));
     return a;
@@ -145,11 +232,13 @@
     const lista = ler();
     if (!lista) ecra.append(novo('p', 'nota', 'Não foi possível ler as cartas.'));
     else {
-      const prontas = lista.filter(chegou).sort((a, b) => b.abre.localeCompare(a.abre));
-      const seladas = lista.filter((c) => !chegou(c)).sort((a, b) => a.abre.localeCompare(b.abre));
-      prontas.forEach((c) => ecra.append(cartao(c, aberta)));
+      /* primeiro o que chegou hoje por abrir, depois escrever, depois o arquivo */
+      const porAbrir = (c) => c.abre && chegou(c) && (!c.lida || c.id === aberta);
+      const recentes = [...lista].sort((a, b) => b.criada - a.criada);
+      recentes.filter(porAbrir).forEach((c) => ecra.append(cartao(c, aberta)));
       ecra.append(formulario());
-      seladas.forEach((c) => ecra.append(cartao(c)));
+      if (recentes.some((c) => !porAbrir(c))) ecra.append(novo('h3', 'carta-arquivo', 'AS TUAS CARTAS'));
+      recentes.filter((c) => !porAbrir(c)).forEach((c) => ecra.append(cartao(c, aberta)));
     }
     atualizarAviso();
   }
