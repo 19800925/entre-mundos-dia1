@@ -52,23 +52,6 @@
     return dia(d);
   };
 
-  /* Envelope azul com selo dourado em lua (desenho fixo, sem texto do utilizador) */
-  function envelope() {
-    const e = novo('div', 'envelope');
-    e.innerHTML = `<svg viewBox="0 0 240 150" aria-hidden="true">
-      <rect class="env-fundo" x="4" y="4" width="232" height="142" rx="10"/>
-      <rect class="env-folha" x="30" y="22" width="180" height="104" rx="4"/>
-      <path class="env-frente" d="M4 14 L120 92 L236 14 V136 Q236 146 226 146 H14 Q4 146 4 136 Z"/>
-      <path class="env-vinco" d="M6 144 L96 76 M234 144 L144 76"/>
-      <path class="env-aba" d="M4 14 Q4 4 14 4 H226 Q236 4 236 14 L120 92 Z"/>
-      <g class="env-selo">
-        <circle cx="120" cy="86" r="24"/>
-        <path d="M126 73 a14 14 0 1 0 0 26 a17 17 0 0 1 0 -26 Z"/>
-      </g>
-    </svg>`;
-    return e;
-  }
-
   /* Evento de calendário: avisa no dia, sem revelar a carta */
   function lembrete(c) {
     const curta = (x) => x.replace(/-/g, '');
@@ -134,7 +117,7 @@
       try { await navigator.clipboard.writeText(`${text}\n${url}`); showToast('Ligação copiada ✦'); }
       catch (e) { showToast('Partilha indisponível'); }
     };
-    f.append(novo('h3', '', 'UMA CARTA PARA ALGUÉM'), envelope(),
+    f.append(novo('h3', '', 'UMA CARTA PARA ALGUÉM'), criarEnvelope(),
       novo('p', 'nota', 'A carta é tirada ao acaso, como no oráculo, e segue fechada. Tu só escolhes a quem.'),
       nome, botao('ENVIAR O ENVELOPE ✦', 'pill gold', enviar));
     return f;
@@ -241,7 +224,7 @@
       papel.append(novo('p', 'carta-texto', c.texto), novo('p', 'papel-ajuda', quando));
       a.append(papel, botao('FECHAR O ENVELOPE', 'pill', () => desenhar()));
     } else {
-      const env = envelope();
+      const env = criarEnvelope();
       a.append(env);
       if (!chegou(c)) {
         a.append(novo('p', '', `Abre a ${porExtenso(c.abre)}`), novo('p', 'nota', quando),

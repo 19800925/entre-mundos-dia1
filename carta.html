@@ -8,25 +8,13 @@
 <meta property="og:description" content="Entre Mundos">
 <title>Uma carta para ti · Entre Mundos</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Cinzel:wght@400;600&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/envelope.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px 22px; text-align: center; color: #e8dfc0; background: radial-gradient(circle at 30% 20%, #16214d, #070b1f 70%); font: 500 18px/1.5 'Cormorant Garamond', Georgia, serif; }
   h1 { font: 600 16px 'Cinzel', serif; letter-spacing: .25em; color: #c9a84c; }
   [hidden] { display: none !important; }
-  #envelope { width: 100%; max-width: 300px; background: none; border: 0; cursor: pointer; transition: margin 1s ease; filter: drop-shadow(0 14px 24px rgba(0,0,0,.6)); }
-  #envelope svg { width: 100%; overflow: visible; display: block; }
-  .fundo { fill: #16204f; stroke: #c9a84c; stroke-width: 1.5; }
-  .folha { fill: #e9d9b0; transition: transform 1.3s ease 1.1s; }
-  .frente { fill: #1b275e; stroke: #c9a84c; stroke-width: 1.5; }
-  .vinco { fill: none; stroke: rgba(201,168,76,.45); }
-  .aba { fill: #232f6e; stroke: #c9a84c; stroke-width: 1.5; transform-origin: 120px 6px; transition: transform 1.1s ease .4s; }
-  .selo { transform-origin: 120px 86px; transition: opacity .7s ease, transform .7s ease; }
-  .selo circle { fill: #c9a84c; stroke: #f0dfa0; stroke-width: 2; }
-  .selo path { fill: #4a3410; }
-  #envelope.a-abrir { margin-top: 90px; }
-  .a-abrir .selo { opacity: 0; transform: scale(1.5); }
-  .a-abrir .aba { transform: scaleY(-.75); }
-  .a-abrir .folha { transform: translateY(-58px); }
+  #abrir { display: block; width: 100%; max-width: 320px; background: none; border: 0; cursor: pointer; }
   #papel { width: 100%; max-width: 400px; color: #3b2a14; background: url('papel-carta.webp') center / 100% 100% no-repeat #e9d9b0; padding: 56px 34px; font: 500 28px/1.5 'Dancing Script', 'Cormorant Garamond', cursive; overflow-wrap: anywhere; }
   #nome { text-align: left; margin-bottom: 16px; }
   a { color: #c9a84c; font: 400 12px 'Cinzel', serif; letter-spacing: .14em; text-decoration: none; padding: 14px; }
@@ -35,42 +23,36 @@
 </head>
 <body>
 <h1 id="titulo">UMA CARTA PARA TI</h1>
-<button id="envelope" aria-label="Abrir a carta">
-  <svg viewBox="0 0 240 150" aria-hidden="true">
-    <rect class="fundo" x="4" y="4" width="232" height="142" rx="10"/>
-    <rect class="folha" x="30" y="22" width="180" height="104" rx="4"/>
-    <path class="frente" d="M4 14 L120 92 L236 14 V136 Q236 146 226 146 H14 Q4 146 4 136 Z"/>
-    <path class="vinco" d="M6 144 L96 76 M234 144 L144 76"/>
-    <path class="aba" d="M4 14 Q4 4 14 4 H226 Q236 4 236 14 L120 92 Z"/>
-    <g class="selo"><circle cx="120" cy="86" r="24"/><path d="M126 73 a14 14 0 1 0 0 26 a17 17 0 0 1 0 -26 Z"/></g>
-  </svg>
-</button>
+<button id="abrir" aria-label="Abrir a carta"></button>
 <p id="dica">Toca no envelope para o abrir.</p>
 <div id="papel" hidden><p id="nome" hidden></p><p id="texto"></p></div>
 <a href="./">✦ CONHECER A ENTRE MUNDOS</a>
 <script src="data/oraculo.js"></script>
+<script src="js/envelope.js"></script>
 <script>
   (() => {
     const $ = (id) => document.getElementById(id);
+    const env = criarEnvelope();
+    $('abrir').append(env);
     function mostrar() {
       const dados = new URLSearchParams(location.hash.slice(1));
       const n = Number(dados.get('c') ?? NaN);
       const texto = typeof frases !== 'undefined' && Number.isInteger(n) ? frases[n] : undefined;
       const para = (dados.get('p') || '').slice(0, 30);
       $('titulo').textContent = texto ? (para ? `UMA CARTA PARA ${para.toUpperCase()}` : 'UMA CARTA PARA TI') : 'NÃO FOI POSSÍVEL LER ESTA CARTA';
-      $('envelope').hidden = $('dica').hidden = !texto;
-      $('envelope').classList.remove('a-abrir');
+      $('abrir').hidden = $('dica').hidden = !texto;
+      env.classList.remove('a-abrir');
       $('papel').hidden = true;
       $('texto').textContent = texto || '';
       $('nome').textContent = para ? `Para ${para},` : '';
       $('nome').hidden = !para;
     }
-    $('envelope').addEventListener('click', () => {
-      $('envelope').classList.add('a-abrir');
+    $('abrir').addEventListener('click', () => {
+      env.classList.add('a-abrir');
       $('dica').hidden = true;
       if (navigator.vibrate) navigator.vibrate(30);
       const espera = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2600;
-      setTimeout(() => { $('envelope').hidden = true; $('papel').hidden = false; }, espera);
+      setTimeout(() => { $('abrir').hidden = true; $('papel').hidden = false; }, espera);
     });
     addEventListener('hashchange', mostrar);
     mostrar();
