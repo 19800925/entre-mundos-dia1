@@ -1004,3 +1004,6 @@ body { font-weight: 500; -webkit-font-smoothing: antialiased; }
 #privacidade > * { flex-shrink: 0; }
 #privacidadeTexto h2 { font: 600 17px 'Cinzel', serif; color: var(--gold); margin-top: 18px; }
 #privacidadeTexto p { margin-top: 8px; }
+
+/* Telemóveis baixos: a mensagem mais comprida cabe sem deslizar */
+@media (max-height: 660px) { .hero { padding-top: max(12px, calc(50px - env(safe-area-inset-top, 0px))); } }
