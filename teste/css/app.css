@@ -861,3 +861,8 @@ html, body, .app-shell { height: 100vh; }
 .fim-simbolo { width: 160px; height: 160px; margin: 6px auto; filter: drop-shadow(0 0 24px rgba(201,168,76,0.45)); }
 .fim-mensagem { font-style: italic; font-size: 20px; line-height: 1.5; max-width: 320px; margin: 10px 20px; text-align: center; }
 #caminhoBiblioteca { margin: 8px auto 0; }
+
+/* A escrever a partir da jornada: só o texto e o regresso ao dia */
+#escrita:not(.da-jornada) #escritaContinuar { display: none; }
+#escrita.da-jornada #escritaContinuar { min-width: 0; padding: 0 24px; margin: 10px auto; flex-shrink: 0; }
+#escrita.da-jornada #escritaEstado ~ *:not(#escritaContinuar) { display: none; }

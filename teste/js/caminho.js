@@ -72,6 +72,7 @@
   function escrever(pergunta, contaParaHoje) {
     abrirEscrita();
     voltarPara = 'caminho';
+    $('escrita').classList.add('da-jornada');
     $('escritaNovo').click();
     const campo = $('escritaTexto');
     campo.value = `${pergunta}\n\n`;
@@ -281,7 +282,13 @@
     if (voltarPara === 'caminho') entrar();
     else $('caminhoBtn').click();
   });
-  $('caminhoTextos').addEventListener('click', () => { abrirEscrita(); voltarPara = 'biblioteca'; $('escrita').scrollTo({ top: 0 }); });
+  /* O texto já se guarda sozinho: este botão leva de volta à prática do dia */
+  $('escritaContinuar').addEventListener('click', () => {
+    $('escritaTexto').blur();
+    entrar();
+    cartao.querySelectorAll('h3')[1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('caminhoTextos').addEventListener('click', () => { abrirEscrita(); voltarPara = 'biblioteca'; $('escrita').classList.remove('da-jornada'); $('escrita').scrollTo({ top: 0 }); });
   recomecar.addEventListener('click', () => {
     if (!confirm('Recomeçar desde o dia 1? Os textos, as medalhas e o histórico ficam guardados.')) return;
     const d = ler();
