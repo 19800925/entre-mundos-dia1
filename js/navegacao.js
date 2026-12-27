@@ -34,3 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
   aoSairDoEcra('respiracao', () => { if (breathRunning) resetBreath(); });
   aoSairDoEcra('silencio', () => { if (silenceRunning) pauseSilence(); });
 });
+
+/* Pede ao telemóvel para não apagar os dados da app quando precisar de espaço */
+navigator.storage?.persisted?.().then((sim) => sim || navigator.storage.persist()).catch(() => {});
