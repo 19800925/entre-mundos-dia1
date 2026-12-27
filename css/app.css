@@ -826,7 +826,7 @@ html, body, .app-shell { height: 100vh; }
 #caminho #caminhoTextos { flex-shrink: 0; }
 
 /* ── Biblioteca da Alma ── */
-#biblioteca > *, #percurso > * { flex-shrink: 0; }
+#biblioteca > *, #percurso > *, #historico > * { flex-shrink: 0; }
 .estantes { display: flex; gap: 4px; margin: 10px auto 6px; border-bottom: 1px solid rgba(201,168,76,0.25); }
 .estantes button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--dim); font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.16em; padding: 12px 10px; cursor: pointer; }
 .estantes button.ativo { color: var(--gold); border-bottom-color: var(--gold); }
@@ -896,3 +896,12 @@ body.de-percurso .volta-percurso { display: block; }
 #caminhoNiveis:empty { display: none; }
 #caminhoNiveis .pill { padding: 10px 2px; min-width: 0; white-space: nowrap; font-size: .6rem; letter-spacing: .04em; margin: 0; }
 #caminhoNiveis .paginas-link { grid-column: 1 / -1; }
+
+/* O meu histórico */
+.historico-parte { flex: none; }
+.historico-linha { margin: 10px 0; overflow-wrap: anywhere; }
+.historico-linha small { display: block; font-size: 12px; opacity: 0.6; }
+.historico-medalhas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; }
+.historico-medalhas figure { margin: 0; }
+.historico-medalhas img { width: 100%; max-width: 68px; }
+.historico-medalhas figcaption { font-size: 11px; line-height: 1.3; opacity: 0.8; }
