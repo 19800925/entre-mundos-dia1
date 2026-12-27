@@ -881,3 +881,7 @@ body.de-percurso .volta-percurso { display: block; }
 #somAbertura .corte, #somAbertura.desligado .ondas { display: none; }
 #somAbertura.desligado .corte { display: inline; }
 #somAbertura.desligado { opacity: 0.45; }
+
+#caminhoNiveis { flex-wrap: wrap; justify-content: center; }
+#caminhoNiveis:empty { display: none; }
+#caminhoNiveis .paginas-link { width: 100%; margin: 4px auto 0; }

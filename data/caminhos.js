@@ -41,3 +41,47 @@ const medalhasCalma = [
   ['Caminho da Calma', 'Sete passos, um caminho inteiro. Este olhar é teu.'],
 ];
 const perguntaFinal = 'O que mudou em ti ao longo destes sete dias?';
+
+/* Nível 2: levar a calma para os momentos difíceis */
+const caminhoCalma2 = [
+  { titulo: 'Os primeiros sinais',
+    mensagem: 'A agitação costuma avisar antes de chegar inteira. Quem lhe conhece os sinais ganha tempo.',
+    pergunta: 'Quais são os primeiros sinais de que estás a perder a calma?',
+    pratica: 'Faz os três ciclos de respiração e repara em como o corpo muda do primeiro para o último.', tipo: 'respiracao' },
+  { titulo: 'Antes de responder',
+    mensagem: 'Entre o que te acontece e o que fazes cabe uma pausa. Mesmo curta, muda o que vem a seguir.',
+    pergunta: 'Que situação te faz reagir depressa demais, e como gostarias de responder?',
+    pratica: 'Um minuto de silêncio. Imagina a situação e ensaia a pausa antes da resposta.', tipo: 'silencio', seg: 60 },
+  { titulo: 'Pensamentos a correr',
+    mensagem: 'Um pensamento insistente não é uma ordem. Podes vê-lo passar sem o seguires até ao fim.',
+    pergunta: 'Que pensamento tem dado mais voltas na tua cabeça?',
+    pratica: 'Nomeia cinco coisas que vês, quatro que sentes no corpo, três que ouves, duas que cheiras e uma que saboreias.' },
+  { titulo: 'Conversas difíceis',
+    mensagem: 'Falar com calma não é calar o que importa. É dizê-lo de forma a que possa ser ouvido.',
+    pergunta: 'Que conversa tens adiado, e o que queres mesmo que o outro entenda?',
+    pratica: 'Respira os três ciclos e escreve num papel a primeira frase dessa conversa, sem acusações.', tipo: 'respiracao' },
+  { titulo: 'Guardar espaço',
+    mensagem: 'Uma agenda cheia até às bordas não deixa lugar para respirar. O espaço também se marca.',
+    pergunta: 'O que podes recusar, adiar ou pedir ajuda para fazer esta semana?',
+    pratica: 'Reserva vinte minutos sem tarefas num dia desta semana e aponta quando será.' },
+  { titulo: 'Descansar',
+    mensagem: 'O descanso não é o que sobra do dia. É parte do que te permite vivê-lo.',
+    pergunta: 'Como são as tuas noites, e o que as tornaria um pouco mais serenas?',
+    pratica: 'Dois minutos de silêncio. Deixa o corpo pesar e não tentes resolver nada.', tipo: 'silencio', seg: 120 },
+  { titulo: 'Calma que se partilha',
+    mensagem: 'A tua calma chega a quem está perto. Não para os arranjar, só para lhes fazer companhia.',
+    pergunta: 'Quem precisa da tua presença tranquila, e como a podes oferecer?',
+    pratica: 'Cinco minutos de silêncio. No fim, faz um gesto simples de atenção a essa pessoa.', tipo: 'silencio', seg: 300 },
+];
+
+const medalhasCalma2 = [
+  ['Vigia da Maré', 'Reconheceste a onda antes de ela te levar.'],
+  ['O Instante', 'Abriste espaço entre o impulso e o gesto.'],
+  ['Céu Aberto', 'Deixaste um pensamento passar sem o agarrar.'],
+  ['Ponte', 'Preparaste palavras que aproximam.'],
+  ['Guardião', 'Protegeste um lugar para respirar.'],
+  ['Noite Serena', 'Deste ao descanso o valor que tem.'],
+  ['Farol', 'A tua calma também ilumina quem está perto.'],
+  ['Mestre da Calma', 'Catorze passos. A calma já sabe o teu nome.'],
+];
+const perguntaFinal2 = 'Em que momento difícil consegues agora imaginar-te com mais calma?';
