@@ -1052,3 +1052,4 @@ body.alto-contraste :is(.pill, .folha-dia, .msg-card-home) { border-color: var(-
 /* Alvos de toque de pelo menos 44 px */
 [data-estante] { min-height: 44px; }
 .passos-dias button { min-width: 44px; min-height: 44px; }
+.hoje-extra:empty { display: none; }

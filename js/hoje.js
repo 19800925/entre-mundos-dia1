@@ -1,5 +1,5 @@
 /* ══════════════════════════════════
-   ECRÃ HOJE: sugestão, percurso a continuar, lembrete da cópia e opções de leitura
+   ECRÃ HOJE: sugestão, percurso a continuar, lembrete da cópia e opções de leitura (no Apoio)
 ══════════════════════════════════ */
 (() => {
   const ecra = document.getElementById('mensagem');
@@ -63,6 +63,10 @@
       }
     }
 
+  }
+
+  /* As opções de leitura ficam no ecrã Apoio, para o Hoje não ter informação a mais */
+  function opcoesDeLeitura() {
     const leitura = novo('div', 'leitura');
     [['LETRA MAIOR', 'letra-maior'], ['ALTO CONTRASTE', 'alto-contraste']].forEach(([nome, classe]) => {
       const b = botao(nome, 'paginas-link', () => {
@@ -73,12 +77,13 @@
       b.setAttribute('aria-pressed', document.body.classList.contains(classe));
       leitura.append(b);
     });
-    zona.append(leitura);
+    document.getElementById('apoio').append(leitura);
   }
 
   ['letra-maior', 'alto-contraste'].forEach((c) => {
     try { if (localStorage.getItem(`entreMundos.${c}`) === 'sim') document.body.classList.add(c); } catch (e) { /* fica normal */ }
   });
+  opcoesDeLeitura();
   document.addEventListener('rota', (e) => { if (e.detail === 'mensagem') desenhar(); });
   document.querySelectorAll('.estado').forEach((b) => b.addEventListener('click', desenhar));
   document.addEventListener('copia-guardada', () => guardar('entreMundos.copia.v1', Date.now()));
