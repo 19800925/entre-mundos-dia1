@@ -76,9 +76,7 @@
   const abreHoje = (e) => window.EM_TESTE_LIVRE || e.feitos[e.feitos.length - 1] !== hoje();
 
   function mostrar(el) {
-    document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
-    el.classList.add('active');
-    el.scrollTop = 0;
+    Router.abrir(el.id).scrollTop = 0;
   }
 
   /* ── Reflexões: ficam na Escrita da Alma, ligadas ao percurso e ao dia ── */
@@ -125,7 +123,7 @@
 
   function iniciar(p) {
     if (p.id !== 'calma' && !estado(p.id).inicio && !mudar(p.id, (e) => { e.inicio = hoje(); })) return;
-    abrir(p.id === 'calma' ? 'calma-atual' : p.id); /* a Calma abre no nível em que estás */
+    Router.ir(`#/caminhos/${p.id === 'calma' ? 'calma-atual' : p.id}`); /* a Calma abre no nível em que estás */
   }
 
   function descobrir(lista) {
@@ -174,7 +172,7 @@
       const c = cartaoBase(p);
       c.append(novo('p', 'duracao', `DIA ${n + 1} DE ${p.duracao}`), barra(n, p.duracao),
         novo('p', 'objetivo', `${n} ${n === 1 ? 'dia concluído' : 'dias concluídos'} · começado a ${data(e.inicio)}`),
-        botao('CONTINUAR', 'pill gold', () => abrir(p.id)));
+        botao('CONTINUAR', 'pill gold', () => Router.ir(`#/caminhos/${p.id}`)));
       lista.append(c);
     });
   }
@@ -186,7 +184,7 @@
         algum = true;
         const c = cartaoBase(p);
         c.append(novo('p', 'objetivo', `Concluído a ${data(h.fim)}`),
-          botao('VER ENCERRAMENTO', 'pill', () => encerrar(p.id, h.volta || 0, h)));
+          botao('VER ENCERRAMENTO', 'pill', () => Router.ir(`#/caminhos/${p.id}/fim/${h.volta || 0}`)));
         lista.append(c);
       });
     });
@@ -213,15 +211,18 @@
   /* ── Um percurso ── */
   function abrir(id, volta, dia) {
     if (id.startsWith('calma')) {
-      const detail = id === 'calma-atual' ? undefined : Number(id.slice(5) || 1); /* "calma-atual" mantém o nível */
-      document.dispatchEvent(new CustomEvent('abrir-calma', { detail }));
+      const nivel = id === 'calma-atual' ? undefined : Number(id.slice(5) || 1); /* "calma-atual" mantém o nível */
+      document.dispatchEvent(new CustomEvent('abrir-calma', { detail: { nivel, dia } }));
       return;
     }
     const p = percurso(id);
+    if (!p || !p.dias) { Router.ir('#/caminhos', { substituir: true }); return; }
     const e = estado(id);
     const v = volta ?? e.volta;
     const n = v === e.volta ? e.feitos.length : p.duracao;
-    vista = { id, volta: v, dia: dia ?? (n < p.duracao && abreHoje(e) ? n : Math.max(n - 1, 0)) };
+    /* um dia ainda fechado não se abre pelo endereço */
+    const limite = n < p.duracao && abreHoje(e) ? n : Math.max(n - 1, 0);
+    vista = { id, volta: v, dia: dia >= 0 && dia <= limite ? dia : limite };
     mostrar(pagina);
     desenharDia();
   }
@@ -235,12 +236,15 @@
     const porFazer = atual && dia === n && dia < p.duracao;
     const d = p.dias[dia];
     pagina.textContent = '';
-    pagina.append(botao('← BIBLIOTECA', 'paginas-link', biblioteca),
+    pagina.append(botao('← BIBLIOTECA', 'paginas-link', () => Router.voltar('#/caminhos')),
       novo('header', 'section-header', p.nome.toUpperCase()));
 
     const passos = novo('div', 'passos-dias');
     p.dias.forEach((x, i) => {
-      const b = botao(i < n ? '✦' : String(i + 1), '', () => { vista.dia = i; desenharDia(); });
+      const b = botao(i < n ? '✦' : String(i + 1), '', () => {
+        const volta2 = volta === estado(id).volta ? '' : `/volta/${volta}`;
+        Router.ir(`#/caminhos/${id}/dia/${i + 1}${volta2}`, { substituir: true });
+      });
       if (i === dia) b.classList.add('aberto');
       if (i < n) b.classList.add('feito');
       b.disabled = !(i < n || (atual && i === n && abreHoje(e)));
@@ -291,7 +295,7 @@
         botao(tipo === 'respiracao' ? 'IR RESPIRAR' : `SILÊNCIO · ${seg / 60} MIN`, 'pill', () => {
           definirRegresso({ id, volta, dia });
           if (seg) document.querySelector(`.preset[data-seconds="${seg}"]`).click();
-          document.querySelector(`[data-pausa="${tipo}"]`).click();
+          Router.ir(tipo === 'respiracao' ? '#/pausa/respirar' : '#/pausa/silencio');
         }));
 
       parte('ESCRITA DA ALMA');
@@ -314,7 +318,7 @@
       c.append(concluir, novo('p', 'nota', 'Para concluir, faz o exercício e escreve algumas palavras.'));
     } else if (dia < n) {
       c.append(novo('p', 'fecho', d.fecho));
-      if (n >= p.duracao) c.append(botao('VER ENCERRAMENTO', 'pill', () => encerrar(id, volta, e.historico.find((h) => h.volta === volta))));
+      if (n >= p.duracao) c.append(botao('VER ENCERRAMENTO', 'pill', () => Router.ir(`#/caminhos/${id}/fim/${volta}`)));
     }
     pagina.append(c);
   }
@@ -329,7 +333,7 @@
       if (fim) x.historico.unshift({ inicio: x.inicio, fim: hoje(), volta: x.volta });
     });
     if (!ok) return;
-    if (fim) { encerrar(p.id, e.volta, estado(p.id).historico[0]); return; }
+    if (fim) { Router.ir(`#/caminhos/${p.id}/fim/${e.volta}`); return; }
     desenharDia();
     const festa = novo('div', 'festa');
     festa.setAttribute('role', 'dialog');
@@ -347,26 +351,27 @@
     const img = novo('img', 'fim-simbolo');
     img.src = p.simbolo;
     img.alt = '';
-    pagina.append(botao('← BIBLIOTECA', 'paginas-link', biblioteca), img,
+    pagina.append(botao('← BIBLIOTECA', 'paginas-link', () => Router.voltar('#/caminhos')), img,
       novo('header', 'section-header', p.nome.toUpperCase()),
       novo('p', 'fim-mensagem', `«${p.final || 'Sete passos, um caminho inteiro. Volta a ele sempre que precisares.'}»`));
     const c = novo('article', 'folha-dia');
     c.append(novo('p', '', p.resumo || p.objetivo),
       novo('p', 'mensagem', `${p.duracao} dias concluídos`));
     if (h) c.append(novo('p', 'nota', `De ${data(h.inicio)} a ${data(h.fim)}`));
-    c.append(botao('REVER AS REFLEXÕES', 'pill', () => (id.startsWith('calma') ? abrir(id) : abrir(id, volta, 0))),
+    c.append(botao('REVER AS REFLEXÕES', 'pill', () => Router.ir(id.startsWith('calma') ? `#/caminhos/${id}` : `#/caminhos/${id}/dia/1/volta/${volta}`)),
       botao('REPETIR O PERCURSO', 'pill', () => repetir(p)),
-      botao('REGRESSAR À BIBLIOTECA', 'pill gold', biblioteca));
+      botao('REGRESSAR À BIBLIOTECA', 'pill gold', () => Router.ir('#/caminhos')));
     pagina.append(c);
   }
 
   function repetir(p) {
     /* A Calma tem o seu próprio botão de recomeçar */
-    if (p.id.startsWith('calma')) { abrir(p.id); $('caminhoRecomecar').click(); return; }
+    const ir = () => Router.ir(`#/caminhos/${p.id}`);
+    if (p.id.startsWith('calma')) { ir(); $('caminhoRecomecar').click(); return; }
     const e = estado(p.id);
-    if (!completo(p, e)) { abrir(p.id); return; }
+    if (!completo(p, e)) { ir(); return; }
     if (!confirm('Repetir desde o dia 1? As reflexões e o histórico ficam guardados.')) return;
-    if (mudar(p.id, (x) => { x.volta += 1; x.feitos = []; x.inicio = hoje(); delete x.exercicio; })) abrir(p.id);
+    if (mudar(p.id, (x) => { x.volta += 1; x.feitos = []; x.inicio = hoje(); delete x.exercicio; })) ir();
   }
 
   document.querySelectorAll('[data-estante]').forEach((b) => b.addEventListener('click', () => {
@@ -376,18 +381,30 @@
 
   /* CAMINHOS abre a Biblioteca, ou o percurso de onde se saiu para fazer uma pausa */
   $('caminhoBtn').addEventListener('click', () => {
-    if (regresso) {
-      const r = regresso;
-      definirRegresso(null);
-      abrir(r.id, r.volta, r.dia);
-      if (!r.id.startsWith('calma')) pagina.querySelector('#percursoTexto')?.scrollIntoView({ block: 'center' });
-    } else biblioteca();
+    if (!regresso) { Router.ir('#/caminhos'); return; }
+    const r = regresso;
+    definirRegresso(null);
+    if (r.id.startsWith('calma')) { Router.ir(`#/caminhos/${r.id}`); return; }
+    Router.ir(`#/caminhos/${r.id}/dia/${r.dia + 1}`);
+    pagina.querySelector('#percursoTexto')?.scrollIntoView({ block: 'center' });
   });
+  Router.rota(/^#\/caminhos$/, biblioteca);
+  Router.rota(/^#\/caminhos\/([a-z0-9-]+)(?:\/dia\/(\d+))?(?:\/volta\/(\d+))?$/, (id, dia, volta) =>
+    abrir(id, volta === undefined ? undefined : Number(volta), dia === undefined ? undefined : Number(dia) - 1));
+  Router.rota(/^#\/caminhos\/([a-z0-9]+)\/fim\/(\d+)$/, (id, volta) => {
+    const h = percurso(id) && estado(id).historico.find((x) => (x.volta || 0) === Number(volta));
+    if (h) encerrar(id, Number(volta), h); else biblioteca();
+  });
+  /* de volta ao percurso (também pelo voltar do telemóvel), a pausa terminou */
+  document.addEventListener('rota', (e) => { if (regresso && ['biblioteca', 'caminho', 'percurso'].includes(e.detail)) definirRegresso(null); });
   document.addEventListener('pausa-calma', () => definirRegresso({ id: 'calma-atual' }));
 
   /* No fim da prática, um ecrã claro com o botão para voltar ao dia */
   const textoDoFim = (texto) => { $('cycleTexto').innerHTML = `${texto}<br>✦<br>Bem feito.`; };
-  const voltar = () => { if (regresso) $('caminhoBtn').click(); };
+  const voltar = () => {
+    if (!regresso) return;
+    if (history.state?.n > 0) history.back(); else $('caminhoBtn').click();
+  };
   document.addEventListener('respiracao-completa', () => {
     textoDoFim(regresso ? 'RESPIRAÇÃO CONCLUÍDA' : 'CICLO COMPLETO'); /* o ecrã é aberto pela Respiração */
   });
@@ -398,5 +415,5 @@
   });
   $('closeCycleBtn').addEventListener('click', () => { $('cycleDone').classList.remove('show'); voltar(); });
   document.querySelectorAll('.volta-percurso').forEach((b) => b.addEventListener('click', voltar));
-  $('caminhoBiblioteca').addEventListener('click', biblioteca);
+  $('caminhoBiblioteca').addEventListener('click', () => Router.voltar('#/caminhos'));
 })();

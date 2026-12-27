@@ -328,7 +328,7 @@
     AUDIO.parar();
     ecra.textContent = '';
     const titulos = { menu: 'CARTAS', escrever: 'CARTA PARA MIM', arquivo: 'AS MINHAS CARTAS', alguem: 'PARA ALGUÉM' };
-    if (vista !== 'menu') ecra.append(botao('← CARTAS', 'paginas-link', () => ir('menu')));
+    if (vista !== 'menu') ecra.append(botao('← CARTAS', 'paginas-link', () => Router.voltar('#/cartas')));
     ecra.append(novo('header', 'section-header', titulos[vista]));
     const lista = ler();
     const recentes = [...(lista || [])].sort((a, b) => b.criada - a.criada);
@@ -357,14 +357,16 @@
   }
 
   function ir(destino) {
-    vista = destino;
-    desenhar();
-    ecra.scrollTop = 0;
+    Router.ir(destino === 'menu' ? '#/cartas' : `#/cartas/${destino}`);
   }
 
-  const separador = document.querySelector('.nav-item[data-tab="cartas"]');
-  separador.addEventListener('click', () => ir('menu'));
-  aviso.addEventListener('click', () => separador.click());
+  Router.rota(/^#\/cartas(?:\/(escrever|arquivo|alguem))?$/, (destino) => {
+    vista = destino || 'menu';
+    Router.abrir('cartas');
+    desenhar();
+    ecra.scrollTop = 0;
+  });
+  aviso.addEventListener('click', () => ir('menu'));
   /* sair do ecrã pára a gravação e o som */
   new MutationObserver(() => {
     if (ecra.classList.contains('active')) return;

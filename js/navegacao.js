@@ -1,26 +1,22 @@
 /* ══════════════════════════════════
-   TABS
+   MENU E ECRÃS SIMPLES
 ══════════════════════════════════ */
-const navBtns = document.querySelectorAll('.nav-item');
-const screens = document.querySelectorAll('.screen');
-
-navBtns.forEach(btn => {
+let pausaEscolhida = 'respirar';
+document.querySelectorAll('.nav-item').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const tab = btn.dataset.tab;
-    screens.forEach(s => s.classList.remove('active'));
-    navBtns.forEach(b => b.classList.remove('active'));
-    document.getElementById(tab).classList.add('active');
-    btn.classList.add('active');
+    if (btn.id === 'pausaBtn') Router.ir(`#/pausa/${pausaEscolhida}`);
+    else if (btn.id !== 'caminhoBtn') Router.ir({ mensagem: '#/hoje', cartas: '#/cartas', oraculo: '#/oraculo' }[btn.dataset.tab]);
   });
 });
+document.querySelectorAll('[data-pausa]').forEach((b) => {
+  b.addEventListener('click', () => Router.ir(b.dataset.pausa === 'respiracao' ? '#/pausa/respirar' : '#/pausa/silencio', { substituir: /^#\/pausa/.test(Router.atual()) }));
+});
 
-/* Pausa: um separador com dois ecrãs, Respirar e Silêncio */
-document.querySelectorAll('[data-pausa]').forEach(b => {
-  b.addEventListener('click', () => {
-    const pausa = document.getElementById('pausaBtn');
-    pausa.dataset.tab = b.dataset.pausa; /* lembra a última escolha */
-    pausa.click();
-  });
+Router.rota(/^#\/hoje$/, () => Router.abrir('mensagem'));
+Router.rota(/^#\/oraculo$/, () => Router.abrir('oraculo'));
+Router.rota(/^#\/pausa\/(respirar|silencio)$/, (qual) => {
+  pausaEscolhida = qual;
+  Router.abrir(qual === 'respirar' ? 'respiracao' : 'silencio');
 });
 
 /* Ao sair do ecrã, a respiração para e o silêncio (com o som) fica em pausa.

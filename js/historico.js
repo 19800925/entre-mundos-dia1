@@ -67,7 +67,7 @@
     favs.slice(0, 3).forEach((f) => linha(s, '★ Guardada', f));
     if (favs.length || abertas.length) {
       s.append(botao('VER NO ORÁCULO', () => {
-        document.querySelector('.nav-item[data-tab="oraculo"]').click();
+        Router.ir('#/oraculo');
         $('paginasBtn').click();
       }));
     }
@@ -104,7 +104,7 @@
 
   function desenhar(todos) {
     ecra.textContent = '';
-    ecra.append(botao('← BIBLIOTECA', () => document.querySelector('#caminhoBtn').click()),
+    ecra.append(botao('← BIBLIOTECA', () => Router.voltar('#/caminhos')),
       novo('header', 'section-header', 'O MEU HISTÓRICO'),
       novo('p', 'nota', 'Guardado só neste telemóvel. Sem contas nem pontuações.'));
     estados(todos === true);
@@ -113,10 +113,9 @@
     caminhos();
   }
 
-  $('historicoBtn').addEventListener('click', () => {
+  $('historicoBtn').addEventListener('click', () => Router.ir('#/historico'));
+  Router.rota(/^#\/historico$/, () => {
     desenhar();
-    document.querySelectorAll('.screen').forEach((e) => e.classList.remove('active'));
-    ecra.classList.add('active');
-    ecra.scrollTop = 0;
+    Router.abrir('historico').scrollTop = 0;
   });
 })();

@@ -48,9 +48,9 @@
   /* abre no nível mais alto já começado */
   [2, 3, 4].forEach((n) => { if (desbloqueado(n) && (lerNivel(n).feitos?.length || lerNivel(n).tarefa)) nivel = n; });
 
+  const idNivel = (n) => (n === 1 ? 'calma' : `calma${n}`);
   function mudarNivel(n) {
-    nivel = n;
-    entrar();
+    Router.ir(`#/caminhos/${idNivel(n)}`);
   }
 
   function desenharNiveis() {
@@ -102,21 +102,14 @@
     return el;
   };
 
-  function abrirEscrita() {
-    document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
-    $('escrita').classList.add('active');
-    document.dispatchEvent(new CustomEvent('abrir-escrita'));
-  }
-
-  function irPara(tab) {
-    document.querySelector(`[data-pausa="${tab}"], .nav-item[data-tab="${tab}"]`).click();
+  function irPara(tipo) {
+    Router.ir(tipo === 'respiracao' ? '#/pausa/respirar' : '#/pausa/silencio');
   }
 
   let perguntaAberta = null;
 
   function escrever(pergunta, contaParaHoje) {
-    abrirEscrita();
-    voltarPara = 'caminho';
+    Router.ir('#/escrita');
     $('escrita').classList.add('da-jornada');
     $('escritaNovo').click();
     const campo = $('escritaTexto');
@@ -363,7 +356,10 @@
       b.style.left = `${(x / 360) * 100}%`;
       b.style.top = `${(y / 520) * 100}%`;
       b.setAttribute('aria-label', `Dia ${i + 1}: ${dia.titulo}`);
-      b.addEventListener('click', () => { aberto = i; desenhar(); cartao.scrollIntoView({ behavior: 'smooth' }); });
+      b.addEventListener('click', () => {
+        Router.ir(`#/caminhos/${idNivel(nivel)}/dia/${i + 1}`, { substituir: true });
+        cartao.scrollIntoView({ behavior: 'smooth' });
+      });
       const nome = novo('span', x > 180 ? 'passo-nome esquerda' : 'passo-nome', dia.titulo);
       nome.style.left = b.style.left;
       nome.style.top = b.style.top;
@@ -388,38 +384,32 @@
     desenharExtras(d);
   }
 
-  /* Ao entrar, abre o dia por fazer e mostra essa parte do caminho */
-  function entrar() {
+  /* Abre no topo, com o passo de hoje destacado, sem deslizar */
+  function entrar(dia) {
     const d = atualizar() || vazio();
     const n = d.feitos.length;
     aberto = n < N().dias.length && disponivel(n, d) ? n : Math.max(n - 1, 0);
-    document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
-    ecra.classList.add('active');
+    if (dia !== undefined && dia >= 0 && dia < N().dias.length && disponivel(dia, d)) aberto = dia;
+    Router.abrir('caminho');
     desenhar();
-    const passo = trilho.querySelector('.passo.aberto');
+    if (location.hash.includes('calma-atual')) history.replaceState(history.state, '', `#/caminhos/${idNivel(nivel)}`);
     ecra.scrollTop = 0;
-    /* Com a reflexão já escrita, mostra o que falta fazer */
-    if (d.tarefa.dia === aberto && d.tarefa.escrita) {
-      cartao.querySelector('.caminho-pratica')?.scrollIntoView();
-      return;
-    }
-    if (passo) ecra.scrollTop = Math.max(0, trilho.offsetTop + passo.offsetTop - ecra.clientHeight * 0.55);
   }
 
-  document.addEventListener('abrir-calma', (e) => { if (e.detail) nivel = e.detail; entrar(); });
-  /* A Escrita volta ao sítio de onde se veio: a Calma ou a Biblioteca */
-  let voltarPara = 'caminho';
-  $('escritaVoltar').addEventListener('click', () => {
-    if (voltarPara === 'caminho') entrar();
-    else $('caminhoBtn').click();
+  document.addEventListener('abrir-calma', (e) => {
+    const { nivel: pedido, dia } = e.detail || {};
+    if (pedido && desbloqueado(pedido)) nivel = pedido;
+    entrar(dia);
   });
+  $('escritaVoltar').addEventListener('click', () => Router.voltar('#/caminhos'));
   /* O texto já se guarda sozinho: este botão leva de volta à prática do dia */
   $('escritaContinuar').addEventListener('click', () => {
     $('escritaTexto').blur();
-    entrar();
+    Router.voltar('#/caminhos/calma');
     cartao.querySelectorAll('h3')[1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  $('caminhoTextos').addEventListener('click', () => { abrirEscrita(); voltarPara = 'biblioteca'; $('escrita').classList.remove('da-jornada'); $('escrita').scrollTo({ top: 0 }); });
+  $('caminhoTextos').addEventListener('click', () => { $('escrita').classList.remove('da-jornada'); Router.ir('#/escrita'); $('escrita').scrollTo({ top: 0 }); });
+  Router.rota(/^#\/escrita$/, () => { Router.abrir('escrita'); document.dispatchEvent(new CustomEvent('abrir-escrita')); });
   recomecar.addEventListener('click', () => {
     if (!confirm('Recomeçar desde o dia 1? Os textos, as medalhas e o histórico ficam guardados.')) return;
     const d = ler();
