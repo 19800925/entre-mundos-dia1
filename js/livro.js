@@ -27,28 +27,13 @@
     return [c, g];
   };
 
+  const pergaminho = new Image();
+  pergaminho.src = 'pergaminho.webp';
+
   function folhaDePapel(g, w, h) {
-    g.beginPath();
-    const r = [6, 14, 14, 6];
-    g.moveTo(r[0], 0);
-    g.arcTo(w, 0, w, h, r[1]);
-    g.arcTo(w, h, 0, h, r[2]);
-    g.arcTo(0, h, 0, 0, r[3]);
-    g.arcTo(0, 0, w, 0, r[0]);
-    g.closePath();
-    const luz = g.createRadialGradient(w * 0.3, h * 0.3, 0, w * 0.3, h * 0.3, Math.hypot(w * 0.7, h * 0.7));
-    luz.addColorStop(0, '#fff6d8');
-    luz.addColorStop(1, '#e6d5a3');
-    g.fillStyle = luz;
-    g.fill();
-    g.strokeStyle = '#c9a84c';
-    g.lineWidth = 1;
-    g.stroke();
-    const lombada = g.createLinearGradient(0, 0, 26, 0);
-    lombada.addColorStop(0, 'rgba(70,45,10,0.3)');
-    lombada.addColorStop(1, 'rgba(70,45,10,0)');
-    g.fillStyle = lombada;
-    g.fillRect(0, 1, 26, h - 2);
+    if (pergaminho.complete && pergaminho.naturalWidth) { g.drawImage(pergaminho, 0, 0, w, h); return; }
+    g.fillStyle = '#e3cd98';
+    g.fillRect(0, 0, w, h);
   }
 
   /* Desenha a página tal como está no ecrã, com a mensagem atual */
@@ -82,7 +67,8 @@
     /* o verso: papel um pouco mais escuro, com a tinta a transparecer */
     const [verso, gv] = tela(w, h, k);
     folhaDePapel(gv, w, h);
-    gv.fillStyle = 'rgba(150,115,55,0.14)';
+    gv.globalCompositeOperation = 'source-atop';
+    gv.fillStyle = 'rgba(120,85,35,0.16)';
     gv.fillRect(0, 0, w, h);
     gv.globalAlpha = 0.07;
     gv.translate(w, 0);

@@ -717,3 +717,9 @@ html, body, .app-shell { height: 100vh; }
 .virar-dica { margin-bottom: 14px; }
 #oraculo .oracle-card:focus { outline: none; }
 #oraculo .oracle-card:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+/* pergaminho antigo */
+#oraculo .oracle-card { background: url('../pergaminho.webp') center / 100% 100% no-repeat; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; filter: drop-shadow(0 16px 22px rgba(0,0,0,0.55)); padding: 41px 29px; }
+#oraculo .card-star { display: none; }
+#oraculo #oracleText, #oraculo .folha-a-virar p { color: #3a2410; }
+.folha-a-virar { filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3)); }
