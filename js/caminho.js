@@ -168,6 +168,73 @@
     mostrarResposta(perguntaFinal);
   }
 
+  /* A reflexão de hoje escreve-se no próprio dia e fica nos textos, como sempre */
+  function textoDeHoje(pergunta) {
+    const d = ler();
+    if (!d || d.tarefa.dia !== aberto) return null;
+    try {
+      const textos = JSON.parse(localStorage.getItem('entreMundos.escrita.v1') || '[]');
+      if (d.tarefa.texto) return textos.find((t) => t.id === d.tarefa.texto) || null;
+      /* reflexão começada antes desta versão */
+      return d.tarefa.escrita ? textos.filter((t) => t.texto.startsWith(pergunta)).sort((a, b) => b.criado - a.criado)[0] || null : null;
+    } catch (e) { return null; }
+  }
+
+  function guardarDeHoje(pergunta, resposta) {
+    const d = ler();
+    if (!d) return false;
+    if (d.tarefa.dia !== aberto) d.tarefa = { dia: aberto };
+    let textos;
+    try { textos = JSON.parse(localStorage.getItem('entreMundos.escrita.v1') || '[]'); } catch (e) { return false; }
+    if (!Array.isArray(textos)) return false;
+    let t = textos.find((x) => x.id === textoDeHoje(pergunta)?.id);
+    const agora = Date.now();
+    if (!t) {
+      if (!resposta.trim()) return true;
+      t = { id: `${agora}-calma-${aberto}`, criado: agora };
+      textos.push(t);
+    }
+    t.texto = `${pergunta}\n\n${resposta}`;
+    t.alterado = agora;
+    try { localStorage.setItem('entreMundos.escrita.v1', JSON.stringify(textos)); }
+    catch (e) { return false; }
+    d.tarefa.texto = t.id;
+    if (resposta.trim().length >= 3) d.tarefa.escrita = true;
+    return gravar(d);
+  }
+
+  function escreverAqui(d, depois) {
+    const guardado = textoDeHoje(d.pergunta);
+    const campo = novo('textarea');
+    campo.id = 'caminhoTexto';
+    campo.rows = 4;
+    campo.placeholder = 'Escreve à tua maneira…';
+    campo.setAttribute('aria-label', 'A tua reflexão');
+    campo.value = guardado ? guardado.texto.slice(d.pergunta.length).trim() : '';
+    const aviso = novo('p', 'caminho-falta', guardado ? 'Guardado neste telemóvel.' : '');
+    campo.addEventListener('input', () => {
+      aviso.textContent = guardarDeHoje(d.pergunta, campo.value) ? 'Guardado ✦' : 'Atenção: não foi possível guardar. Copia o teu texto.';
+      depois();
+    });
+    const rotulo = { respiracao: 'GUARDAR E IR RESPIRAR ✦', silencio: 'GUARDAR E IR PARA O SILÊNCIO ✦' }[d.tipo] || 'GUARDAR E CONTINUAR ✦';
+    const b = novo('button', 'pill gold', rotulo);
+    b.id = 'caminhoGuardar';
+    b.addEventListener('click', () => {
+      if (campo.value.trim().length < 3) { showToast('Escreve algumas palavras primeiro'); campo.focus(); return; }
+      if (!guardarDeHoje(d.pergunta, campo.value)) { showToast('Não foi possível guardar'); return; }
+      campo.blur();
+      if (d.tipo) fazerPratica(d);
+      else cartao.querySelector('.caminho-pratica').scrollIntoView({ behavior: 'smooth' });
+    });
+    cartao.append(campo, aviso, b);
+  }
+
+  function fazerPratica(d) {
+    if (d.seg) document.querySelector(`.preset[data-seconds="${d.seg}"]`).click();
+    irPara(d.tipo);
+    document.dispatchEvent(new CustomEvent('pausa-calma'));
+  }
+
   function desenharDia(estadoAtual) {
     const d = caminhoCalma[aberto];
     const emCurso = aberto === estadoAtual.feitos.length;
@@ -176,18 +243,27 @@
     cartao.textContent = '';
     cartao.append(novo('h2', '', `DIA ${aberto + 1} · ${d.titulo.toUpperCase()}`), novo('p', 'caminho-mensagem', d.mensagem));
     cartao.append(titulo('REFLEXÃO', tarefa.escrita), novo('p', '', d.pergunta));
-    const bEscrever = novo('button', 'pill', 'ESCREVER');
-    bEscrever.addEventListener('click', () => escrever(d.pergunta, emCurso));
-    cartao.append(bEscrever);
-    mostrarResposta(d.pergunta);
-    cartao.append(titulo('PRÁTICA', tarefa.pratica), novo('p', '', d.pratica));
+    const tituloReflexao = cartao.querySelector('h3');
+    let concluir, falta;
+    if (emCurso) {
+      escreverAqui(d, () => {
+        const t = ler().tarefa;
+        if (t.dia !== aberto || !t.escrita) return;
+        tituloReflexao.textContent = 'REFLEXÃO ✓';
+        if (t.pratica) { concluir.disabled = false; falta.hidden = true; }
+      });
+    } else {
+      const bEscrever = novo('button', 'pill', 'ESCREVER');
+      bEscrever.addEventListener('click', () => escrever(d.pergunta, false));
+      cartao.append(bEscrever);
+      mostrarResposta(d.pergunta);
+    }
+    const tituloPratica = titulo('PRÁTICA', tarefa.pratica);
+    tituloPratica.className = 'caminho-pratica';
+    cartao.append(tituloPratica, novo('p', '', d.pratica));
     if (d.tipo) {
       const b = novo('button', 'pill', d.tipo === 'respiracao' ? 'IR RESPIRAR' : 'IR PARA O SILÊNCIO');
-      b.addEventListener('click', () => {
-        if (d.seg) document.querySelector(`.preset[data-seconds="${d.seg}"]`).click();
-        irPara(d.tipo);
-        document.dispatchEvent(new CustomEvent('pausa-calma'));
-      });
+      b.addEventListener('click', () => fazerPratica(d));
       cartao.append(b);
     } else if (emCurso && !tarefa.pratica) {
       const b = novo('button', 'pill', 'JÁ FIZ');
@@ -198,6 +274,7 @@
     const cumprida = tarefa.escrita && tarefa.pratica;
     const b = novo('button', 'pill gold caminho-concluir', 'CONCLUIR O DIA ✦');
     b.disabled = !cumprida;
+    concluir = b;
     b.addEventListener('click', () => {
       const atual = ler();
       if (!atual || atual.feitos.length !== aberto) return;
@@ -212,7 +289,9 @@
       festejar(novas);
     });
     cartao.append(b);
-    if (!cumprida) cartao.append(novo('p', 'caminho-falta', 'Para concluir, escreve a tua reflexão e faz a prática.'));
+    falta = novo('p', 'caminho-falta', 'Para concluir, escreve a tua reflexão e faz a prática.');
+    falta.hidden = !!cumprida;
+    cartao.append(falta);
   }
 
   /* O mapa: um caminho que sobe a montanha, do dia 1 ao dia 7 */
@@ -272,6 +351,11 @@
     desenhar();
     const passo = trilho.querySelector('.passo.aberto');
     ecra.scrollTop = 0;
+    /* Com a reflexão já escrita, mostra o que falta fazer */
+    if (d.tarefa.dia === aberto && d.tarefa.escrita) {
+      cartao.querySelector('.caminho-pratica')?.scrollIntoView();
+      return;
+    }
     if (passo) ecra.scrollTop = Math.max(0, trilho.offsetTop + passo.offsetTop - ecra.clientHeight * 0.55);
   }
 
