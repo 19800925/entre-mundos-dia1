@@ -183,6 +183,7 @@
       animarFolha();
     }
     document.getElementById('newOracleBtn').click();
+    setTimeout(() => window.registarPagina(texto.textContent), 400);
   }
 
   pagina.addEventListener('click', virar);
@@ -190,9 +191,11 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); virar(); }
   });
 
-  livro.addEventListener('click', () => {
+  function abrir() {
     if (livro.classList.contains('a-abrir')) return;
-    /* nova página: usa o mesmo sorteio do botão NOVA MENSAGEM, sem repetições seguidas */
+    /* vibração: no Android por aqui; no iPhone vem do interruptor tocado com o dedo */
+    if (navigator.vibrate) navigator.vibrate(18);
+    /* nova página: usa o mesmo sorteio do Oráculo, sem repetições seguidas */
     document.getElementById('newOracleBtn').click();
     livro.classList.add('a-abrir');
     const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -200,8 +203,12 @@
       ecra.classList.remove('fechado');
       livro.classList.remove('a-abrir');
       ecra.scrollTo({ top: 0 });
-    }, semAnimacao ? 250 : 900);
-  });
+      window.registarPagina(texto.textContent);
+    }, semAnimacao ? 250 : 1500);
+  }
+
+  livro.addEventListener('click', abrir);
+  document.getElementById('livroToque').addEventListener('change', abrir);
 
   /* O livro está fechado sempre que se entra no separador Oráculo */
   document.querySelector('.nav-item[data-tab="oraculo"]').addEventListener('click', fechar);

@@ -723,3 +723,32 @@ html, body, .app-shell { height: 100vh; }
 #oraculo .card-star { display: none; }
 #oraculo #oracleText, #oraculo .folha-a-virar p { color: #3a2410; }
 .folha-a-virar { filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3)); }
+
+/* página de livro antigo, ao alto, sobre o bloco de folhas */
+#oraculo .oracle-card { width: min(calc(100% - 56px), 318px); aspect-ratio: 3 / 4; margin: 14px 0 22px; padding: 64px 34px; z-index: 1; filter: none; }
+#oraculo .folhas::before { content: ''; position: absolute; width: min(calc(100% - 56px), 318px); top: 18px; bottom: 16px; left: 50%; transform: translateX(-50%); background: #d9c396; border-radius: 1px 3px 3px 1px; box-shadow: 2px 2px 0 #a98f63, 3px 3px 0 #e2cea2, 5px 5px 0 #9d8358, 6px 6px 0 #d8c194, 8px 8px 0 #8d734b, 9px 9px 0 #cbb283, 11px 11px 0 #24183f, 12px 18px 30px rgba(0,0,0,0.6); }
+#oraculo .virar-dica { margin-top: 6px; }
+#oraculo #oracleText, #oraculo .folha-a-virar p { color: #3b2714; }
+#oraculo .actions { flex-direction: row; justify-content: center; flex-wrap: nowrap; gap: 10px; }
+#oraculo .actions .pill { min-width: 0; width: auto; padding: 0 20px; }
+
+/* capa a abrir, com luz por dentro */
+.livro-wrap { position: relative; }
+.livro-toque { position: absolute; inset: 0; z-index: 3; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.livro-toque input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.livro-capa { transition: transform 1.3s cubic-bezier(.5,.05,.25,1); }
+#livro.a-abrir { animation-play-state: paused; }
+#livro.a-abrir .livro-capa { transform: rotateY(-150deg); }
+.livro-pagina::after { transition: box-shadow 1.3s ease; }
+#livro.a-abrir .livro-pagina::after { box-shadow: 0 0 46px 12px rgba(255,220,130,0.6); }
+
+/* as minhas páginas */
+.paginas-link { margin: 14px auto 4px; min-height: 40px; background: none; border: 0; color: var(--gold); opacity: 0.85; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.22em; cursor: pointer; }
+.paginas-zona { display: none; width: 100%; }
+#oraculo.paginas .paginas-zona { display: block; }
+#oraculo.paginas .livro-zona, #oraculo.paginas .folhas, #oraculo.paginas .virar-dica, #oraculo.paginas .actions { display: none; }
+#histLista { width: 100%; padding: 4px 24px 24px; }
+#histLista h3 { font-family: 'Cinzel', serif; font-size: 11px; font-weight: 400; letter-spacing: 0.2em; color: var(--gold); text-align: center; margin: 12px 0; }
+#histLista small { display: block; font-style: normal; font-size: 11px; opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .livro-capa { transition: none; } }
+@media (max-height: 700px) { #oraculo .oracle-card, #oraculo .folhas::before { width: 250px; } #oraculo .oracle-card { padding: 50px 26px; margin-bottom: 14px; } }

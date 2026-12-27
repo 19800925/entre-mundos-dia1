@@ -1,6 +1,6 @@
 /* Entre Mundos: funcionamento sem internet.
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
-const CACHE = 'entre-mundos-v17';
+const CACHE = 'entre-mundos-v18';
 const FICHEIROS = [
   './',
   'index.html',
@@ -20,6 +20,7 @@ const FICHEIROS = [
   'data/afirmacoes.js',
   'js/afirmacao.js',
   'js/livro.js',
+  'js/paginas.js',
   'pergaminho.webp',
   'capa-livro.webp',
   'js/offline.js',

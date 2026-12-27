@@ -84,10 +84,13 @@
     <header class="section-header">ORÁCULO</header>
     <div class="livro-zona">
       <p class="livro-frase">Respira. Pensa naquilo que procuras compreender.</p>
+      <div class="livro-wrap">
       <button id="livro" aria-label="Abrir o Livro Oráculo">
         <span class="livro-pagina"></span>
         <span class="livro-capa"><img src="capa-livro.webp" alt=""></span>
       </button>
+        <label class="livro-toque" aria-hidden="true"><input type="checkbox" switch id="livroToque" tabindex="-1"></label>
+      </div>
       <p class="livro-dica">TOCA NO LIVRO</p>
     </div>
     <div class="folhas">
@@ -103,7 +106,11 @@
       <button id="favBtn" class="pill">☆ GUARDAR</button>
       <button id="shareOracleBtn" class="pill">PARTILHAR <span class="share-icon">⎙</span></button>
     </div>
-    <div id="favLista"></div>
+    <button id="paginasBtn" class="paginas-link">✦ AS MINHAS PÁGINAS</button>
+    <div class="paginas-zona">
+      <div id="favLista"></div>
+      <div id="histLista"></div>
+    </div>
   </main>
 
   <!-- SILÊNCIO -->
@@ -216,6 +223,7 @@
 <script src="js/escrita.js"></script>
 <script src="js/favoritos.js"></script>
 <script src="js/checkin.js"></script>
+<script src="js/paginas.js"></script>
 <script src="js/livro.js"></script>
 <script src="data/afirmacoes.js"></script>
 <script src="js/afirmacao.js"></script>
