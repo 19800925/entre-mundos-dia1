@@ -154,7 +154,9 @@
       const e = estado(p.id);
       if (p.id !== 'calma' && !p.dias) c.append(novo('p', 'breve', 'Em preparação'));
       else {
-        const rotulo = completo(p, e) ? 'VER PERCURSO' : e.inicio ? 'CONTINUAR' : 'INICIAR PERCURSO';
+        /* a Calma só fica "vista" quando o último nível estiver concluído */
+        const porSubir = p.id === 'calma' && completo(p, e) && !estado('calma4').historico.length;
+        const rotulo = porSubir ? 'CONTINUAR' : completo(p, e) ? 'VER PERCURSO' : e.inicio ? 'CONTINUAR' : 'INICIAR PERCURSO';
         c.append(botao(rotulo, 'pill gold', () => iniciar(p)));
       }
       lista.append(c);

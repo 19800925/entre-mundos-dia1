@@ -46,7 +46,7 @@
   };
   const desbloqueado = (n) => n === 1 || (desbloqueado(n - 1) && completou(n - 1));
   /* abre no nível mais alto já começado */
-  [2, 3, 4].forEach((n) => { if (desbloqueado(n) && lerNivel(n).feitos?.length) nivel = n; });
+  [2, 3, 4].forEach((n) => { if (desbloqueado(n) && (lerNivel(n).feitos?.length || lerNivel(n).tarefa)) nivel = n; });
 
   function mudarNivel(n) {
     nivel = n;
