@@ -955,3 +955,24 @@ body.de-percurso .volta-percurso { display: block; }
 }
 .papel textarea::placeholder { font-style: normal; }
 .papel-lido .papel-ajuda { font-family: var(--manuscrita); font-style: normal; font-size: 18px; text-align: right; margin-top: 14px; }
+
+/* Leitura mais fácil: mesmas letras, mais encorpadas e um pouco maiores.
+   A letra manuscrita das cartas fica como está. */
+:root { --dim: rgba(232,223,192,0.68); }
+body { font-weight: 500; -webkit-font-smoothing: antialiased; }
+#dailyMessage, #afirmacao, #oracleText, .mensagem, .fecho, .folha-dia p, #caminhoDia p, .obra .descricao, .fav-item p { font-weight: 500; }
+.nota, .obra .breve { font-size: 15px; opacity: .8; }
+.obra .objetivo { font-size: 16px; opacity: .85; }
+.folha-dia { font-size: 18px; }
+.historico-linha small, #histLista small { font-size: 13px; opacity: .75; }
+.medalha, .historico-medalhas figcaption { font-size: 13px; }
+.checkin h2, #favLista h3, #histLista h3, #escritaLista h3, #caminhoExtras h3, #caminhoDia h3, .precisas h3, .folha-dia h3, .carta-arquivo, .obra .selo, .obra .duracao { font-size: 12px; letter-spacing: .16em; }
+.paginas-link, .livro-dica, .virar-dica { font-size: 12px; letter-spacing: .14em; opacity: .95; }
+.sons .pill, .checkin .pill, #caminhoDia .pill, .pausa-troca .pill { font-size: 12px; letter-spacing: .1em; }
+.estantes button { font-size: 12px; letter-spacing: .08em; }
+.nav-item span { font-size: 10px; letter-spacing: .08em; }
+.carta-tipos .pill { font-size: 12px; letter-spacing: .04em; }
+#caminhoNiveis .pill { font-size: 11px; letter-spacing: 0; }
+#caminhoNiveis .paginas-link { font-size: 11px; }
+.opcoes .pill, .obra .pill, .folha-dia .pill, .actions .pill, .precisas .pill, #cartaAviso { font-size: 12px; letter-spacing: .08em; }
+.carta-tipos .pill { letter-spacing: .02em; }
