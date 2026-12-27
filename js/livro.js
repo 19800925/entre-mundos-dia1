@@ -12,6 +12,37 @@
     ecra.classList.add('fechado');
   }
 
+  /* Tocar na página vira a folha e mostra a mensagem seguinte */
+  const pagina = ecra.querySelector('.oracle-card');
+  let aVirar = false;
+
+  function virar() {
+    if (aVirar) return;
+    aVirar = true;
+    const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let folha = null;
+    if (!semAnimacao) {
+      /* cópia da página atual, que roda e deixa ver a nova por baixo */
+      folha = pagina.cloneNode(true);
+      folha.querySelector('p').removeAttribute('id');
+      folha.removeAttribute('role');
+      folha.removeAttribute('tabindex');
+      folha.setAttribute('aria-hidden', 'true');
+      folha.classList.add('folha-a-virar');
+      pagina.parentNode.append(folha);
+    }
+    document.getElementById('newOracleBtn').click();
+    setTimeout(() => {
+      if (folha) folha.remove();
+      aVirar = false;
+    }, semAnimacao ? 250 : 900);
+  }
+
+  pagina.addEventListener('click', virar);
+  pagina.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); virar(); }
+  });
+
   livro.addEventListener('click', () => {
     if (livro.classList.contains('a-abrir')) return;
     /* nova página: usa o mesmo sorteio do botão NOVA MENSAGEM, sem repetições seguidas */
