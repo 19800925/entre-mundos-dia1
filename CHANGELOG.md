@@ -1,6 +1,6 @@
 # Alterações
 
-## Por publicar
+## Publicado a 27 de dezembro de 2026
 
 - Política de privacidade e aviso de saúde
 - O voltar do telemóvel recua um ecrã dentro da app
