@@ -892,3 +892,7 @@ body.de-percurso .volta-percurso { display: block; }
 #caminhoNiveis { display: flex; gap: 8px; }
 #caminhoNiveis .pill { padding: 9px 12px; font-size: .68rem; letter-spacing: .08em; }
 #caminhoNiveis .pill:disabled { opacity: .45; cursor: default; }
+#caminhoNiveis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#caminhoNiveis:empty { display: none; }
+#caminhoNiveis .pill { padding: 10px 2px; min-width: 0; white-space: nowrap; font-size: .6rem; letter-spacing: .04em; margin: 0; }
+#caminhoNiveis .paginas-link { grid-column: 1 / -1; }
