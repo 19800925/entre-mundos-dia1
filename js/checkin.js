@@ -10,7 +10,7 @@
   function mostrar(sim) {
     opcoes.hidden = !sim;
     abrir.setAttribute('aria-expanded', sim);
-    if (sim) opcoes.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (sim) document.getElementById('mensagem').scrollTo({ top: 9999, behavior: 'smooth' });
   }
 
   const hoje = () => {
