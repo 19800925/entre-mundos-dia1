@@ -4,7 +4,14 @@
 (() => {
   const CHAVE = 'entreMundos.checkin.v1';
   const botoes = document.querySelectorAll('.estado');
-  const nota = document.getElementById('checkinNota');
+  const abrir = document.getElementById('checkinBtn');
+  const opcoes = document.getElementById('checkinOpcoes');
+
+  function mostrar(sim) {
+    opcoes.hidden = !sim;
+    abrir.setAttribute('aria-expanded', sim);
+    if (sim) opcoes.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
 
   const hoje = () => {
     const d = new Date();
@@ -27,7 +34,7 @@
       b.classList.toggle('gold', ativo);
       b.setAttribute('aria-pressed', ativo);
     });
-    nota.textContent = escolhido ? 'Registado hoje ✦' : '';
+    abrir.textContent = escolhido ? `HOJE: ${escolhido.toUpperCase()} ✦` : 'COMO TE SENTES HOJE?';
   }
 
   botoes.forEach((b) => b.addEventListener('click', () => {
@@ -37,7 +44,10 @@
     try { localStorage.setItem(CHAVE, JSON.stringify(registos)); }
     catch (e) { showToast('Não foi possível guardar'); return; }
     desenhar();
+    mostrar(false);
   }));
+
+  abrir.addEventListener('click', () => mostrar(opcoes.hidden));
 
   document.addEventListener('visibilitychange', desenhar);
   desenhar();

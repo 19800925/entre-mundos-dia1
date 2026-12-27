@@ -44,15 +44,13 @@
       <h1>ENTRE<br>MUNDOS</h1>
       <div class="gold-line"><span></span></div>
       <img class="hero-eye" src="olho-de-ra.png" width="566" height="420" alt="Olho de Rá" />
-      <p class="home-copy">UM ESPAÇO PARA TE LEMBRARES<br>DE QUEM REALMENTE ÉS</p>
-      <p class="home-cta">ESCOLHE O TEU CAMINHO</p>
     </header>
     <div class="msg-card-home">
       <p id="dailyMessage">Hoje, escolhe parar.<br>Respira fundo.<br>O universo está<br>a alinhar-se contigo.<br>Confia no processo.</p>
     </div>
     <section class="checkin">
-      <h2>COMO TE SENTES HOJE?</h2>
-      <div class="checkin-opcoes">
+      <button class="pill" id="checkinBtn" aria-expanded="false">COMO TE SENTES HOJE?</button>
+      <div class="checkin-opcoes" id="checkinOpcoes" hidden>
         <button class="pill estado" aria-pressed="false">Em paz</button>
         <button class="pill estado" aria-pressed="false">Feliz</button>
         <button class="pill estado" aria-pressed="false">Com energia</button>
@@ -60,7 +58,6 @@
         <button class="pill estado" aria-pressed="false">Ansiedade</button>
         <button class="pill estado" aria-pressed="false">Tristeza</button>
       </div>
-      <p id="checkinNota" aria-live="polite"></p>
     </section>
   </main>
 
