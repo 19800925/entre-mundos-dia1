@@ -668,3 +668,27 @@ html, body, .app-shell { height: 100vh; }
 #escritaProcura { width: calc(100% - 48px); height: 42px; margin-top: 16px; padding: 0 18px; border-radius: 21px; border: 1px solid rgba(201,168,76,0.3); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
 #escritaProcura:focus { outline: none; border-color: var(--gold); }
 #escritaProcura[hidden] { display: none; }
+
+/* ─── LIVRO ORÁCULO ─── */
+.livro-zona { display: none; flex-direction: column; align-items: center; width: 100%; padding: 8px 24px 4px; }
+#oraculo.fechado .livro-zona { display: flex; }
+#oraculo.fechado .oracle-card, #oraculo.fechado .actions { display: none; }
+.livro-frase { font-style: italic; font-size: 17px; line-height: 1.5; text-align: center; color: var(--gold-light); margin-bottom: 26px; max-width: 300px; }
+#livro { position: relative; width: min(58vw, 220px); aspect-ratio: 3 / 4; border: 0; padding: 0; background: none; cursor: pointer; perspective: 1100px; font-family: inherit; }
+.livro-pagina { position: absolute; inset: 5px 0 5px 10px; border-radius: 4px 10px 10px 4px; background: repeating-linear-gradient(90deg, #e9dcb4 0 2px, #cbb986 2px 3px); box-shadow: 0 18px 34px rgba(0,0,0,0.55); }
+.livro-pagina::after { content: ''; position: absolute; inset: 0 7px 0 0; border-radius: inherit; background: radial-gradient(circle at 30% 45%, #fff6d8, #e6d5a3); }
+.livro-capa { position: absolute; inset: 0 8px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border-radius: 6px 12px 12px 6px; border: 1px solid var(--gold); background: linear-gradient(90deg, rgba(0,0,0,0.45) 0 12px, rgba(201,168,76,0.35) 12px 13px, transparent 13px), linear-gradient(150deg, #1c2458, #0d1233 55%, #2a1650); transform-origin: left center; transition: transform 0.9s cubic-bezier(.45,.05,.3,1); backface-visibility: hidden; }
+.livro-capa::before { content: ''; position: absolute; inset: 10px 10px 10px 22px; border: 1px solid rgba(201,168,76,0.45); border-radius: 4px 8px 8px 4px; }
+.livro-capa img { width: 66%; margin-left: 12px; }
+.livro-capa span { margin-left: 12px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.24em; color: var(--gold-light); }
+#livro.a-abrir .livro-capa { transform: rotateY(-155deg); }
+.livro-dica { margin-top: 18px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.22em; color: var(--gold); opacity: 0.8; }
+@media (prefers-reduced-motion: reduce) { .livro-capa { transition: none; } }
+@media (max-height: 700px) { #livro { width: 160px; } .livro-frase { margin-bottom: 16px; } }
+.livro-frase { margin-top: 14px; }
+/* a página aberta */
+#oraculo .oracle-card { background: radial-gradient(circle at 30% 30%, #fff6d8, #e6d5a3); border-color: var(--gold); border-radius: 6px 14px 14px 6px; box-shadow: inset 14px 0 18px -10px rgba(70,45,10,0.45), 0 18px 34px rgba(0,0,0,0.45); min-height: 260px; display: flex; align-items: center; justify-content: center; animation: pagina 0.5s ease both; }
+#oraculo #oracleText { color: #241d45; text-shadow: none; }
+@keyframes pagina { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #oraculo .oracle-card { animation: none; } }
+@media (max-height: 700px) { #oraculo .oracle-card { min-height: 190px; } }
