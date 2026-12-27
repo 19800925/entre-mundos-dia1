@@ -630,3 +630,8 @@ user-select: text;
 @media (display-mode: standalone) {
 html, body, .app-shell { height: 100vh; }
 }
+
+/* ─── SONS DO SILÊNCIO ─── */
+#silencio > * { flex-shrink: 0; }
+.sons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 8px 20px 0; }
+.sons .pill { min-width: 0; height: 36px; padding: 0 14px; font-size: 10px; }

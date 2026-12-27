@@ -113,6 +113,15 @@
       <button class="pill preset gold active" data-seconds="120">2 MIN</button>
       <button class="pill preset" data-seconds="300">5 MIN</button>
     </div>
+    <div class="sons">
+      <button class="pill som gold" data-som="" aria-pressed="true">SEM SOM</button>
+      <button class="pill som" data-som="chuva" aria-pressed="false">CHUVA</button>
+      <button class="pill som" data-som="mar" aria-pressed="false">MAR</button>
+      <button class="pill som" data-som="musica" aria-pressed="false">MÚSICA</button>
+      <button class="pill" id="tacaBtn" aria-pressed="false">🔔 TAÇA: NÃO</button>
+    </div>
+    <audio id="somFundo" loop preload="none"></audio>
+    <audio id="somTaca" src="sounds/taca.mp3" preload="auto"></audio>
     <div class="actions stack compact">
       <button id="startSilenceBtn" class="pill gold">INICIAR</button>
       <button id="pauseSilenceBtn" class="pill">PAUSAR</button>

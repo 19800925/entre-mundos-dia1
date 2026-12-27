@@ -1,6 +1,6 @@
 /* Entre Mundos: funcionamento sem internet.
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
-const CACHE = 'entre-mundos-v6';
+const CACHE = 'entre-mundos-v7';
 const FICHEIROS = [
   './',
   'index.html',
@@ -23,12 +23,18 @@ const FICHEIROS = [
   'assets/icon-192.png',
   'assets/icon-512.png',
 ];
+/* Os sons ficam numa cópia à parte, para não voltarem a ser descarregados a cada versão */
+const SONS = 'entre-mundos-sons-1';
+const FICHEIROS_SOM = ['sounds/chuva.mp3', 'sounds/mar.mp3', 'sounds/musica.mp3', 'sounds/taca.mp3'];
 const LETRAS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => cache.addAll(FICHEIROS.map((f) => new Request(f, { cache: 'reload' }))))
+      .then(() => caches.open(SONS))
+      .then((sons) => Promise.all(FICHEIROS_SOM.map((f) =>
+        sons.match(f).then((c) => c || sons.add(f)).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -37,7 +43,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((nomes) => Promise.all(nomes
-        .filter((n) => n.startsWith('entre-mundos-') && n !== CACHE)
+        .filter((n) => n.startsWith('entre-mundos-') && n !== CACHE && n !== SONS)
         .map((n) => caches.delete(n))))
       .then(() => self.clients.claim())
   );
@@ -51,12 +57,40 @@ async function guardar(pedido, resposta) {
   return resposta;
 }
 
+/* O iPhone pede o áudio aos bocados: responde com o bocado pedido */
+async function som(pedido) {
+  const sons = await caches.open(SONS);
+  const endereco = pedido.url.split('?')[0];
+  let completo = await sons.match(endereco);
+  if (!completo) {
+    completo = await fetch(endereco);
+    if (completo.status !== 200) return completo;
+    await sons.put(endereco, completo.clone()).catch(() => {});
+  }
+  const intervalo = /bytes=(\d+)-(\d*)/.exec(pedido.headers.get('range') || '');
+  if (!intervalo) return completo;
+  const dados = await completo.blob();
+  const inicio = Number(intervalo[1]);
+  const fim = Math.min(intervalo[2] ? Number(intervalo[2]) : dados.size - 1, dados.size - 1);
+  return new Response(dados.slice(inicio, fim + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': 'audio/mpeg',
+      'Content-Range': `bytes ${inicio}-${fim}/${dados.size}`,
+      'Content-Length': String(fim - inicio + 1),
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const pedido = event.request;
   if (pedido.method !== 'GET') return;
   const url = new URL(pedido.url);
 
-  if (LETRAS.includes(url.hostname)) {
+  if (url.origin === self.location.origin && url.pathname.endsWith('.mp3')) {
+    event.respondWith(som(pedido));
+  } else if (LETRAS.includes(url.hostname)) {
     event.respondWith(
       caches.match(pedido).then((c) => c || fetch(pedido).then((r) => guardar(pedido, r)))
     );
