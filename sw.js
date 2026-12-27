@@ -3,6 +3,7 @@
 const CACHE = 'entre-mundos-v55';
 const FICHEIROS = [
   'js/apoio.js',
+  'js/voltar.js',
   'privacidade.html',
   'js/audio.js',
   'css/envelope.css', 'js/envelope.js', 'envelope-fundo.webp', 'envelope-frente.webp', 'envelope-aba.webp', 'envelope-forro.webp', 'envelope-selo.webp',
