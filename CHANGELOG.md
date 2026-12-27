@@ -1,40 +1,21 @@
-# Changelog
+# Alterações
 
-Todas as alterações notáveis a este projeto serão documentadas neste
-ficheiro.\
-O formato segue [Keep a Changelog](https://keepachangelog.com/).
+## Por publicar
 
-------------------------------------------------------------------------
+- Política de privacidade e aviso de saúde
+- O voltar do telemóvel recua um ecrã dentro da app
+- A respiração para e o silêncio fica em pausa ao sair do ecrã
+- Mensagem sem deslizar em telemóveis baixos
+- Retirada a pasta de teste e os ficheiros sem uso
+- Pedido de armazenamento persistente
 
-## \[1.1\] --- Em desenvolvimento
+## Publicado (dezembro de 2026)
 
-### Adicionado
-
--   Favoritos no Oráculo (guardar, listar e remover frases)
--   Modos extra na respiração: Box (4-4-4-4), Alongada (4-4-6) e 4-7-8
--   Botão para som opcional nos ciclos respiratórios
--   Toggle de alto-contraste (melhor acessibilidade)
-
-### Alterado
-
--   Variação extra nas frases do Oráculo para reduzir repetições
--   Refinamentos no layout e microtransições
--   Oráculo agora aparece apenas nas abas **Mensagem** e **Frase**\
-    (ocultado em **Respiração**, **Silêncio** e **Favoritos**)
-
-### Corrigido
-
--   Otimizações de performance nas animações de respiração
--   Ajustes de acessibilidade (aria, headings, roles)
-
-------------------------------------------------------------------------
-
-## \[1.0\] --- 23-08-2025
-
-### Adicionado
-
--   Oráculo funcional com 509 frases
--   Respiração funcional (ciclo 4--4--6)
--   Layout azul-base com cartões, chips e botão WhatsApp
--   Estrutura limpa sem ficheiros duplicados
--   Backup confirmado no repositório
+- Mensagem e afirmação do dia, check-in emocional
+- Livro Oráculo com 1060 frases
+- Respiração 4-4-6 (3 ciclos) e silêncio com sons
+- 7 percursos com medalhas e histórico
+- Cartas escritas e faladas, envelope e carta para alguém
+- Escrita com cópia de segurança
+- Contactos de apoio
+- Funcionamento sem internet
