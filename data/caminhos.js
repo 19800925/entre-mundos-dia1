@@ -41,3 +41,135 @@ const medalhasCalma = [
   ['Caminho da Calma', 'Sete passos, um caminho inteiro. Este olhar é teu.'],
 ];
 const perguntaFinal = 'O que mudou em ti ao longo destes sete dias?';
+
+/* Nível 2: ir mais fundo em ti (cada dia, um desafio diferente) */
+const caminhoCalma2 = [
+  { titulo: 'Debaixo da pressa',
+    mensagem: 'A agitação costuma ser a parte visível. Hoje, desce um degrau e vê o que está por baixo.',
+    pergunta: 'O que te inquieta de verdade, por baixo da correria dos dias?',
+    pratica: 'Lê o que escreveste e pergunta «porquê?» três vezes, uma depois da outra. Fica um momento com a última resposta.' },
+  { titulo: 'O que o medo guarda',
+    mensagem: 'O medo nem sempre quer travar-te. Muitas vezes está a proteger algo que te é precioso.',
+    pergunta: 'De que tens medo quando perdes a calma, e o que está esse medo a tentar proteger?',
+    pratica: 'Dá ao teu medo uma forma: desenha-o num papel, mesmo que com poucos riscos. Desenha ao lado o que ele protege.' },
+  { titulo: 'A voz de dentro',
+    mensagem: 'Há frases que repetes há tanto tempo que já parecem tuas. Nem todas o são.',
+    pergunta: 'Que frase dura te repetes quando algo corre mal, e onde a aprendeste?',
+    pratica: 'Risca essa frase num papel. Escreve por baixo uma verdadeira e mais justa, e diz-a em voz alta.' },
+  { titulo: 'O fogo e o limite',
+    mensagem: 'A irritação pode ser um sinal de que algo importante foi pisado. Escuta-a antes de a apagar.',
+    pergunta: 'O que te tem irritado, e que limite teu está por dizer?',
+    pratica: 'Diz em voz alta, a sós, esse limite numa frase calma, sem te justificares. Experimenta-a até soar tua.' },
+  { titulo: 'A paz de criança',
+    mensagem: 'Muito antes das obrigações, já havia coisas que te devolviam a paz.',
+    pergunta: 'Em criança, o que te fazia perder a noção do tempo e sentir paz?',
+    pratica: 'Oferece-te hoje dez minutos de uma versão dessa atividade: desenhar, cantar, observar o céu, o que for.' },
+  { titulo: 'Deixar por fazer',
+    mensagem: 'O teu valor não se mede pelo que riscas de uma lista.',
+    pergunta: 'O que receias que aconteça se não conseguires fazer tudo?',
+    pratica: 'Escolhe uma tarefa pequena e sem consequências e deixa-a para amanhã, de propósito. Repara no que sentes.' },
+  { titulo: 'Fazer as pazes',
+    mensagem: 'A parte de ti que se agita não é inimiga. Há tempo que tenta dizer-te algo.',
+    pergunta: 'O que queres dizer à parte de ti que vive em alerta?',
+    pratica: 'Escreve-lhe uma carta curta, a agradecer e a explicar como vais cuidar dela. Lê-a devagar e guarda-a.' },
+];
+
+const medalhasCalma2 = [
+  ['Águas Fundas', 'Olhaste para o que estava por baixo da pressa.'],
+  ['Farol', 'Levaste luz até ao que o medo guarda.'],
+  ['Céu Aberto', 'Separaste a tua voz das frases antigas.'],
+  ['Guardião', 'Ouviste o fogo e deste nome ao limite.'],
+  ['Noite Estrelada', 'Reencontraste uma paz que já conhecias.'],
+  ['A Pausa Livre', 'Deixaste algo por fazer e o dia seguiu na mesma.'],
+  ['Ponte', 'Fizeste as pazes com uma parte de ti.'],
+  ['Mestre da Calma', 'Catorze passos. Foste fundo e voltaste com luz.'],
+];
+const perguntaFinal2 = 'O que descobriste sobre ti que antes não vias?';
+
+/* Nível 3: ser gentil contigo */
+const caminhoCalma3 = [
+  { titulo: 'Como te falas',
+    mensagem: 'Antes de mudar o tom com que falas contigo, é preciso ouvi-lo.',
+    pergunta: 'Em que momentos és mais exigente contigo?',
+    pratica: 'Sempre que hoje te criticares, faz um pequeno traço num papel. Ao fim do dia, olha para os traços sem te julgares por eles.' },
+  { titulo: 'Contar de outra forma',
+    mensagem: 'O mesmo erro pode ser contado como uma sentença ou como uma história com contexto.',
+    pergunta: 'Que erro ainda te custa lembrar? Se preferires, escolhe um pequeno.',
+    pratica: 'Conta esse momento em cinco linhas, como um narrador justo: o que sabias, o que sentias e o que era difícil.' },
+  { titulo: 'Não é só contigo',
+    mensagem: 'Sentir que falhaste pode parecer solitário. É das coisas mais partilhadas que existem.',
+    pergunta: 'Que dificuldade imaginas que outras pessoas também carregam como tu?',
+    pratica: 'Pensa em três pessoas, conhecidas ou não, que possam estar a passar por isso. Deseja-lhes bem, uma de cada vez.' },
+  { titulo: 'Abrir espaço',
+    mensagem: 'Uma emoção difícil ocupa menos quando deixas de a empurrar.',
+    pergunta: 'Que emoção tens evitado sentir?',
+    pratica: 'Dá-lhe uma cor, uma forma e um peso. Imagina espaço à volta dela durante dois minutos. Para se for demasiado.' },
+  { titulo: 'Um cuidado adiado',
+    mensagem: 'A gentileza também se faz com as mãos e com a agenda.',
+    pergunta: 'Que cuidado contigo tens deixado sempre para depois?',
+    pratica: 'Faz hoje o primeiro gesto desse cuidado: marca, prepara, compra ou começa.' },
+  { titulo: 'Pousar o peso',
+    mensagem: 'Aprender com o que aconteceu não obriga a carregar a culpa para sempre.',
+    pergunta: 'Que culpa já cumpriu a sua função e podes começar a pousar?',
+    pratica: 'Escolhe um objeto pequeno para representar essa culpa. Leva-o contigo e, ao fim do dia, pousa-o num lugar escolhido por ti.' },
+  { titulo: 'Receber',
+    mensagem: 'Dar é bonito. Saber receber também.',
+    pergunta: 'O que te custa receber dos outros, e porquê?',
+    pratica: 'Hoje aceita um elogio só com um «obrigado», ou pede uma pequena ajuda a alguém.' },
+];
+
+const medalhasCalma3 = [
+  ['Escuta Atenta', 'Ouviste a forma como te falas.'],
+  ['Outro Olhar', 'Deste contexto ao que era só culpa.'],
+  ['Entre Iguais', 'Lembraste que não és a única pessoa a sentir.'],
+  ['Espaço Aberto', 'Deixaste uma emoção existir.'],
+  ['Gesto de Cuidado', 'Passaste da intenção ao gesto.'],
+  ['Mãos Leves', 'Pousaste um peso antigo.'],
+  ['Porta Aberta', 'Deixaste o bem chegar até ti.'],
+  ['Coração Inteiro', 'Vinte e um passos. Há mais gentileza em ti.'],
+];
+const perguntaFinal3 = 'Como queres falar contigo daqui em diante?';
+
+/* Nível 4: viver com sentido */
+const caminhoCalma4 = [
+  { titulo: 'Um dia bem vivido',
+    mensagem: 'O sentido não está só nos grandes planos. Mora em horas concretas.',
+    pergunta: 'Como seria, hora a hora, um dia comum que sentisses bem vivido?',
+    pratica: 'Escolhe um momento desse dia imaginado e vive-o amanhã, mesmo em versão pequena.' },
+  { titulo: 'Agradecer a alguém',
+    mensagem: 'Há pessoas que nos mudaram sem chegarem a saber.',
+    pergunta: 'Quem fez por ti algo que nunca agradeceste como querias?',
+    pratica: 'Envia a essa pessoa uma mensagem concreta. Se não for possível, diz o agradecimento em voz alta.' },
+  { titulo: 'Ouvir por inteiro',
+    mensagem: 'Escutar sem preparar a resposta é uma forma rara de estar presente.',
+    pergunta: 'Quem sentes que precisa de ser ouvido por ti?',
+    pratica: 'Tem uma conversa de dez minutos sem interromper, sem aconselhar e sem olhar para o telemóvel.' },
+  { titulo: 'Bem em segredo',
+    mensagem: 'Há gestos que valem sem plateia.',
+    pergunta: 'Que pequeno bem podes fazer sem que ninguém saiba que foste tu?',
+    pratica: 'Faz esse gesto hoje e guarda-o só para ti.' },
+  { titulo: 'Fazer parte',
+    mensagem: 'Lá fora, o tempo anda a outro ritmo. Tu também fazes parte dele.',
+    pergunta: 'Que lugar da natureza te faz sentir parte de algo maior?',
+    pratica: 'Passa vinte minutos ao ar livre ou à janela, a seguir uma só coisa: uma árvore, uma nuvem ou a luz.' },
+  { titulo: 'O que a dificuldade deixou',
+    mensagem: 'Não é preciso agradecer o que doeu para reconhecer o que aprendeste.',
+    pergunta: 'Que força ou saber te ficou de uma fase difícil já ultrapassada?',
+    pratica: 'Usa hoje essa força, de propósito, numa situação do teu dia.' },
+  { titulo: 'Passar a chama',
+    mensagem: 'O que aprendeste cresce quando é partilhado.',
+    pergunta: 'Do que descobriste neste caminho, o que gostarias de oferecer a alguém?',
+    pratica: 'Partilha com uma pessoa um gesto que te acalma, a fazer convosco, sem o impores.' },
+];
+
+const medalhasCalma4 = [
+  ['Alvorada', 'Deste forma a um dia com sentido.'],
+  ['Carta de Luz', 'A tua gratidão chegou mais longe.'],
+  ['Presença', 'Ouviste com o tempo todo.'],
+  ['Semente', 'Fizeste o bem sem pedir nada.'],
+  ['Raiz do Mundo', 'Lembraste que fazes parte.'],
+  ['Ouro Antigo', 'Encontraste o que a dificuldade te deixou.'],
+  ['Chama Partilhada', 'Acendeste outra luz sem perder a tua.'],
+  ['Luz no Mundo', 'Vinte e oito passos. A tua calma já é caminho.'],
+];
+const perguntaFinal4 = 'Que vida queres continuar a construir a partir desta calma?';

@@ -19,7 +19,14 @@
 
   const hoje = () => new Date().toDateString();
   const data = (x) => new Date(x).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
-  const percurso = (id) => PERCURSOS.find((p) => p.id === id);
+  /* Os níveis seguintes da Calma aparecem em "Em curso" e "Concluídos" */
+  const NIVEIS = [
+    [2, 'Ir mais fundo em ti.', 'Foste fundo e voltaste com mais clareza.'],
+    [3, 'Ser gentil contigo.', 'A gentileza também se aprende. Continua a praticá-la.'],
+    [4, 'Viver com sentido.', 'A calma abriu espaço. Agora é teu para habitar.'],
+  ].map(([n, objetivo, final]) => ({ id: `calma${n}`, nome: `Recuperar a calma · Nível ${n}`, duracao: 7, simbolo: `medalha${n}-8.webp`, objetivo, final }));
+  const todosOsPercursos = () => [...PERCURSOS, ...NIVEIS];
+  const percurso = (id) => todosOsPercursos().find((p) => p.id === id);
 
   const novo = (tag, classe, texto) => {
     const el = document.createElement(tag);
@@ -47,8 +54,8 @@
 
   /* Estado de um percurso. O da Calma continua guardado onde sempre esteve */
   function estado(id) {
-    if (id === 'calma') {
-      const c = lerJSON('entreMundos.caminho.v1', {}) || {};
+    if (/^calma\d?$/.test(id)) {
+      const c = lerJSON(`entreMundos.caminho${id.slice(5)}.v1`, {}) || {};
       const feitos = c.feitos || [];
       return { inicio: c.inicio || feitos[0] || null, feitos, historico: c.historico || [], volta: 0 };
     }
@@ -118,7 +125,7 @@
 
   function iniciar(p) {
     if (p.id !== 'calma' && !estado(p.id).inicio && !mudar(p.id, (e) => { e.inicio = hoje(); })) return;
-    abrir(p.id);
+    abrir(p.id === 'calma' ? 'calma-atual' : p.id); /* a Calma abre no nível em que estás */
   }
 
   function descobrir(lista) {
@@ -157,7 +164,7 @@
   }
 
   function listaEmCurso(lista) {
-    const abertos = PERCURSOS.filter((p) => emCurso(p, estado(p.id)));
+    const abertos = todosOsPercursos().filter((p) => emCurso(p, estado(p.id)));
     if (!abertos.length) lista.append(novo('p', 'vazio', 'Ainda não começaste nenhum percurso. Quando quiseres, ele espera por ti.'));
     abertos.forEach((p) => {
       const e = estado(p.id);
@@ -172,7 +179,7 @@
 
   function listaConcluidos(lista) {
     let algum = false;
-    PERCURSOS.forEach((p) => {
+    todosOsPercursos().forEach((p) => {
       estado(p.id).historico.forEach((h) => {
         algum = true;
         const c = cartaoBase(p);
@@ -203,7 +210,11 @@
 
   /* ── Um percurso ── */
   function abrir(id, volta, dia) {
-    if (id === 'calma') { document.dispatchEvent(new CustomEvent('abrir-calma')); return; }
+    if (id.startsWith('calma')) {
+      const detail = id === 'calma-atual' ? undefined : Number(id.slice(5) || 1); /* "calma-atual" mantém o nível */
+      document.dispatchEvent(new CustomEvent('abrir-calma', { detail }));
+      return;
+    }
     const p = percurso(id);
     const e = estado(id);
     const v = volta ?? e.volta;
@@ -340,7 +351,7 @@
     c.append(novo('p', '', p.resumo || p.objetivo),
       novo('p', 'mensagem', `${p.duracao} dias concluídos`));
     if (h) c.append(novo('p', 'nota', `De ${data(h.inicio)} a ${data(h.fim)}`));
-    c.append(botao('REVER AS REFLEXÕES', 'pill', () => (id === 'calma' ? abrir(id) : abrir(id, volta, 0))),
+    c.append(botao('REVER AS REFLEXÕES', 'pill', () => (id.startsWith('calma') ? abrir(id) : abrir(id, volta, 0))),
       botao('REPETIR O PERCURSO', 'pill', () => repetir(p)),
       botao('REGRESSAR À BIBLIOTECA', 'pill gold', biblioteca));
     pagina.append(c);
@@ -348,7 +359,7 @@
 
   function repetir(p) {
     /* A Calma tem o seu próprio botão de recomeçar */
-    if (p.id === 'calma') { abrir('calma'); $('caminhoRecomecar').click(); return; }
+    if (p.id.startsWith('calma')) { abrir(p.id); $('caminhoRecomecar').click(); return; }
     const e = estado(p.id);
     if (!completo(p, e)) { abrir(p.id); return; }
     if (!confirm('Repetir desde o dia 1? As reflexões e o histórico ficam guardados.')) return;
@@ -366,10 +377,10 @@
       const r = regresso;
       definirRegresso(null);
       abrir(r.id, r.volta, r.dia);
-      if (r.id !== 'calma') pagina.querySelector('#percursoTexto')?.scrollIntoView({ block: 'center' });
+      if (!r.id.startsWith('calma')) pagina.querySelector('#percursoTexto')?.scrollIntoView({ block: 'center' });
     } else biblioteca();
   });
-  document.addEventListener('pausa-calma', () => definirRegresso({ id: 'calma' }));
+  document.addEventListener('pausa-calma', () => definirRegresso({ id: 'calma-atual' }));
 
   /* No fim da prática, um ecrã claro com o botão para voltar ao dia */
   const textoDoFim = (texto) => { $('cycleTexto').innerHTML = `${texto}<br>✦<br>Bem feito.`; };
