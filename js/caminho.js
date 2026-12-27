@@ -280,7 +280,6 @@
   }
 
   $('caminhoBtn').addEventListener('click', entrar);
-  $('caminhoVoltar').addEventListener('click', () => irPara('mensagem'));
   recomecar.addEventListener('click', () => {
     if (!confirm('Recomeçar desde o dia 1? Os textos, as medalhas e o histórico ficam guardados.')) return;
     const d = ler();
