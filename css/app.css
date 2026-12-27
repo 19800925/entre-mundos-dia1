@@ -617,3 +617,16 @@ user-select: text;
 .fav-item { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.15); border-radius: 14px; padding: 12px 8px 12px 16px; margin-bottom: 8px; }
 .fav-item p { flex: 1; font-style: italic; font-size: 16px; line-height: 1.5; }
 .fav-item button { background: none; border: none; color: var(--gold-light); font-size: 18px; width: 44px; height: 44px; cursor: pointer; }
+
+/* ─── AJUSTES PARA IPHONE ─── */
+.cosmos { height: 100vh; }
+.app-shell { padding-top: env(safe-area-inset-top, 0px); }
+#mensagem { padding-top: 0; }
+.hero { padding-top: max(12px, calc(56px - env(safe-area-inset-top, 0px))); }
+.section-header { padding-top: max(12px, calc(52px - env(safe-area-inset-top, 0px))); }
+.bottom-nav { position: absolute; height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); }
+.screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 12px); }
+/* Instalada no ecrã principal: usar a altura total do ecrã */
+@media (display-mode: standalone) {
+html, body, .app-shell { height: 100vh; }
+}
