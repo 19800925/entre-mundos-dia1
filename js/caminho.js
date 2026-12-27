@@ -252,16 +252,11 @@
         tituloReflexao.textContent = 'REFLEXÃO ✓';
         if (t.pratica) { concluir.disabled = false; falta.hidden = true; }
       });
-    } else {
-      const bEscrever = novo('button', 'pill', 'ESCREVER');
-      bEscrever.addEventListener('click', () => escrever(d.pergunta, false));
-      cartao.append(bEscrever);
-      mostrarResposta(d.pergunta);
-    }
+    } else mostrarResposta(d.pergunta); /* dia concluído: só para ler */
     const tituloPratica = titulo('PRÁTICA', tarefa.pratica);
     tituloPratica.className = 'caminho-pratica';
     cartao.append(tituloPratica, novo('p', '', d.pratica));
-    if (d.tipo) {
+    if (emCurso && d.tipo) {
       const b = novo('button', 'pill', d.tipo === 'respiracao' ? 'IR RESPIRAR' : 'IR PARA O SILÊNCIO');
       b.addEventListener('click', () => fazerPratica(d));
       cartao.append(b);

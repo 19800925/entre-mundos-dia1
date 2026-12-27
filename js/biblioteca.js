@@ -270,22 +270,29 @@
       c.append(feito);
     }
 
-    parte('MOMENTO DE SILÊNCIO');
-    const [tipo, seg] = d.pausa;
-    c.append(novo('p', 'nota', 'Se te apetecer, faz uma pausa antes de escrever.'),
-      botao(tipo === 'respiracao' ? 'IR RESPIRAR' : `SILÊNCIO · ${seg / 60} MIN`, 'pill', () => {
-        definirRegresso({ id, volta, dia });
-        if (seg) document.querySelector(`.preset[data-seconds="${seg}"]`).click();
-        document.querySelector(`[data-pausa="${tipo}"]`).click();
-      }));
+    if (porFazer) {
+      parte('MOMENTO DE SILÊNCIO');
+      const [tipo, seg] = d.pausa;
+      c.append(novo('p', 'nota', 'Se te apetecer, faz uma pausa antes de escrever.'),
+        botao(tipo === 'respiracao' ? 'IR RESPIRAR' : `SILÊNCIO · ${seg / 60} MIN`, 'pill', () => {
+          definirRegresso({ id, volta, dia });
+          if (seg) document.querySelector(`.preset[data-seconds="${seg}"]`).click();
+          document.querySelector(`[data-pausa="${tipo}"]`).click();
+        }));
 
-    parte('ESCRITA DA ALMA');
-    const aviso = novo('p', 'nota', campo.value ? 'Guardado neste telemóvel.' : '');
-    campo.addEventListener('input', () => {
-      aviso.textContent = guardarReflexao(id, dia, volta, campo.value) ? 'Guardado ✦' : 'Atenção: não foi possível guardar. Copia o teu texto.';
-      rever();
-    });
-    c.append(campo, aviso);
+      parte('ESCRITA DA ALMA');
+      const aviso = novo('p', 'nota', campo.value ? 'Guardado neste telemóvel.' : '');
+      campo.addEventListener('input', () => {
+        aviso.textContent = guardarReflexao(id, dia, volta, campo.value) ? 'Guardado ✦' : 'Atenção: não foi possível guardar. Copia o teu texto.';
+        rever();
+      });
+      c.append(campo, aviso);
+
+    } else if (campo.value) {
+      /* dia concluído: só para ler */
+      parte('A TUA REFLEXÃO');
+      c.append(novo('p', 'resposta', campo.value));
+    }
 
     if (porFazer) {
       concluir = botao('CONCLUIR O DIA ✦', 'pill gold', () => concluirDia(p, dia));
