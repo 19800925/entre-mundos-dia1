@@ -766,21 +766,42 @@ html, body, .app-shell { height: 100vh; }
 #mensagem #caminhoBtn { margin: 0 auto; }
 #caminho > * { flex-shrink: 0; }
 #caminhoVoltar { margin: 8px auto 0; }
-#caminhoTrilho { position: relative; width: min(100% - 24px, 350px); aspect-ratio: 360 / 520; margin: 8px auto 0; border-radius: 24px; overflow: hidden; border: 1px solid rgba(201,168,76,0.25); background: radial-gradient(circle at 62% 8%, rgba(120,90,220,0.45), transparent 45%), linear-gradient(#10163c, #1a1446 60%, #0b0f2a); }
+#caminhoTrilho { position: relative; width: min(100% - 20px, 360px); aspect-ratio: 360 / 520; margin: 8px auto 0; border-radius: 24px; overflow: hidden; border: 1px solid rgba(201,168,76,0.55); background: url('../caminho-fundo.webp') center / cover; box-shadow: 0 18px 40px rgba(0,0,0,0.55), inset 0 0 30px rgba(0,0,0,0.4); }
 #caminhoTrilho svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-#caminhoTrilho .monte.longe { fill: #241c55; opacity: 0.7; }
-#caminhoTrilho .monte.perto { fill: #0c1030; }
-#caminhoTrilho .lua { fill: #f0d58c; filter: drop-shadow(0 0 10px rgba(240,213,140,0.8)); }
-#caminhoTrilho .andado, #caminhoTrilho .partida { fill: none; stroke: #e8c56c; stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(232,197,108,0.9)); }
-#caminhoTrilho .por-andar { fill: none; stroke: #e8c56c; stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.6; }
-.passo { position: absolute; transform: translate(-50%, -50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gold); background: #141b42; color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 14px; cursor: pointer; }
-.passo.feito { background: var(--gold); color: #141b42; }
-.passo.aberto { box-shadow: 0 0 0 4px rgba(201,168,76,0.25), 0 0 20px rgba(201,168,76,0.7); }
-.passo:disabled { color: rgba(232,208,138,0.45); border-color: rgba(201,168,76,0.4); cursor: default; }
-.passo-nome { position: absolute; transform: translate(30px, -50%); font-size: 12px; font-style: italic; color: var(--text); opacity: 0.85; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 4px #000; }
-.passo-nome.esquerda { transform: translate(calc(-100% - 30px), -50%); }
+#caminhoTrilho .andado, #caminhoTrilho .partida { fill: none; stroke: #ffe29a; stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 0 6px #e8b84a); }
+#caminhoTrilho .por-andar { fill: none; stroke: #fff0c4; stroke-width: 3.5; stroke-dasharray: 0.1 10; stroke-linecap: round; filter: drop-shadow(0 0 3px #000); }
+.passo { position: absolute; transform: translate(-50%, -50%); width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 2px solid var(--gold); background: radial-gradient(circle at 35% 30%, #3a3f86, #10153a); color: #fff0c4; font-family: 'Cinzel', serif; font-size: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.6); }
+.passo.feito { width: 60px; height: 60px; border: 0; background: none; }
+.passo img { display: block; width: 100%; height: 100%; }
+.passo.aberto { box-shadow: 0 0 0 5px rgba(255,226,154,0.35), 0 0 26px 6px rgba(255,210,110,0.75); }
+.passo.aberto:not(.feito) { animation: pulsar 2s ease-in-out infinite alternate; }
+@keyframes pulsar { to { box-shadow: 0 0 0 9px rgba(255,226,154,0.18), 0 0 34px 10px rgba(255,210,110,0.85); } }
+.passo:disabled { border-color: rgba(232,208,138,0.55); color: rgba(255,240,196,0.65); cursor: default; }
+.passo-nome { position: absolute; transform: translate(34px, -50%); padding: 3px 10px; border-radius: 12px; background: rgba(8,12,36,0.72); font-size: 12px; font-style: italic; color: #fff3d0; white-space: nowrap; pointer-events: none; }
+.passo-nome.esquerda { transform: translate(calc(-100% - 34px), -50%); }
 #caminhoDia .caminho-concluir:disabled { opacity: 0.35; cursor: default; }
 #caminhoDia .caminho-falta { margin-top: 10px; font-size: 13px; opacity: 0.7; }
+#caminhoDia .caminho-resposta { font-style: italic; color: var(--gold-light); white-space: pre-wrap; }
+#caminhoExtras { width: 100%; padding: 8px 20px; text-align: center; }
+#caminhoExtras h3 { font-family: 'Cinzel', serif; font-size: 11px; font-weight: 400; letter-spacing: 0.22em; color: var(--gold); margin: 18px 0 12px; }
+.medalhas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; }
+.medalha { background: none; border: 0; padding: 0; color: var(--text); font-family: inherit; font-size: 11px; line-height: 1.25; cursor: pointer; }
+.medalha img { display: block; width: 100%; max-width: 76px; margin: 0 auto 4px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
+.medalha.por-ganhar { opacity: 0.45; }
+.medalha.por-ganhar img { filter: grayscale(1) brightness(0.55); }
+.medalha-legenda { margin-top: 10px; font-size: 13px; font-style: italic; opacity: 0.75; }
+.caminho-feito { font-size: 14px; margin-bottom: 6px; }
+.festa { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; background: radial-gradient(circle at 50% 42%, rgba(70,50,140,0.97), rgba(7,9,28,0.98) 70%); animation: surgir 0.4s ease both; }
+.festa-titulo { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.35em; color: var(--gold); }
+.festa-palco { position: relative; width: 230px; height: 230px; margin: 26px 0; }
+.festa-palco::before { content: ''; position: absolute; inset: -45%; border-radius: 50%; background: repeating-conic-gradient(rgba(255,216,128,0.22) 0 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); mask: radial-gradient(closest-side, #000 30%, transparent); animation: raios 24s linear infinite; }
+.festa-palco img { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.6)); animation: moeda 1.2s cubic-bezier(.2,.8,.3,1.2) both; }
+.festa h2 { font-family: 'Cinzel', serif; font-weight: 400; font-size: 22px; letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 10px; }
+.festa-frase { font-style: italic; font-size: 17px; line-height: 1.5; max-width: 280px; margin-bottom: 26px; }
+@keyframes surgir { from { opacity: 0; } }
+@keyframes moeda { from { transform: scale(0.2) rotateY(-540deg); opacity: 0; } }
+@keyframes raios { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .festa-palco::before, .festa-palco img, .passo.aberto { animation: none !important; } }
 #caminhoEstado { margin: 10px 24px 4px; text-align: center; font-style: italic; color: var(--gold-light); }
 #caminhoDia { width: calc(100% - 48px); margin: 10px 24px; padding: 24px 22px; text-align: center; border: 1px solid rgba(201,168,76,0.25); border-radius: 20px; background: rgba(255,255,255,0.03); }
 #caminhoDia:empty { display: none; }

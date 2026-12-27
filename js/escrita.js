@@ -142,11 +142,42 @@
     desenhar();
   });
 
+  /* O resto que a cópia leva: favoritos, histórico, check-in e caminho */
+  const OUTRAS = ['entreMundos.favs.v1', 'entreMundos.paginas.v1', 'entreMundos.checkin.v1', 'entreMundos.caminho.v1'];
+  const unicos = (lista, chave) => [...new Map(lista.map((x) => [chave(x), x])).values()];
+
+  function juntarOutras(dados) {
+    const [FAVS, PAGINAS, CHECKIN, CAMINHO] = OUTRAS;
+    const juntar = {
+      [FAVS]: (aqui, copia) => [...new Set([...(aqui || []), ...copia])],
+      [PAGINAS]: (aqui, copia) => unicos([...(aqui || []), ...copia], (x) => `${x.d}${x.t}`).sort((a, b) => b.d - a.d).slice(0, 500),
+      [CHECKIN]: (aqui, copia) => ({ ...copia, ...aqui }),
+      [CAMINHO]: (aqui, copia) => {
+        if (!aqui) return copia;
+        const maior = (copia.feitos || []).length > (aqui.feitos || []).length ? copia : aqui;
+        return {
+          ...maior,
+          medalhas: [...new Set([...(aqui.medalhas || []), ...(copia.medalhas || [])])],
+          historico: unicos([...(aqui.historico || []), ...(copia.historico || [])], (h) => `${h.inicio}${h.fim}`),
+        };
+      },
+    };
+    OUTRAS.forEach((c) => {
+      if (!dados[c]) return;
+      localStorage.setItem(c, JSON.stringify(juntar[c](JSON.parse(localStorage.getItem(c)), dados[c])));
+    });
+  }
+
   $('escritaExportar').addEventListener('click', async () => {
     const entradas = ler();
-    if (!entradas || !entradas.length) { showToast('Ainda não há textos'); return; }
+    if (!entradas) { showToast('Não foi possível ler os textos'); return; }
+    const dados = {};
+    OUTRAS.forEach((c) => {
+      try { const v = JSON.parse(localStorage.getItem(c)); if (v) dados[c] = v; } catch (e) { /* ilegível: fica de fora */ }
+    });
+    if (!entradas.length && !Object.keys(dados).length) { showToast('Ainda não há nada para guardar'); return; }
     const nome = `entre-mundos-escrita-${new Date().toISOString().slice(0, 10)}.txt`;
-    const ficheiro = new File([JSON.stringify(entradas, null, 2)], nome, { type: 'text/plain' });
+    const ficheiro = new File([JSON.stringify({ versao: 2, textos: entradas, dados }, null, 2)], nome, { type: 'text/plain' });
     if (navigator.canShare && navigator.canShare({ files: [ficheiro] })) {
       try { await navigator.share({ files: [ficheiro] }); return; }
       catch (e) { if (e.name === 'AbortError') return; }
@@ -166,7 +197,9 @@
     ev.target.value = '';
     if (!ficheiro) return;
     try {
-      const copia = JSON.parse(await ficheiro.text());
+      const lido = JSON.parse(await ficheiro.text());
+      /* cópias antigas são só a lista de textos */
+      const copia = Array.isArray(lido) ? lido : lido && lido.textos;
       const valida = (e) => e && typeof e.id === 'string' && typeof e.texto === 'string'
         && Number.isFinite(e.criado) && Number.isFinite(e.alterado);
       if (!Array.isArray(copia) || !copia.every(valida)) throw new Error('formato');
@@ -178,9 +211,11 @@
         if (!existente || e.alterado > existente.alterado) porId.set(e.id, e);
       });
       if (!gravar([...porId.values()])) throw new Error('espaço');
+      if (lido.dados) juntarOutras(lido.dados);
       abrir(null);
       desenhar();
       showToast('Cópia reposta ✦');
+      if (lido.dados) setTimeout(() => location.reload(), 900);
     } catch (e) { showToast('Ficheiro não reconhecido'); }
   });
 

@@ -28,3 +28,16 @@ const caminhoCalma = [
     pergunta: 'Qual foi o gesto destes dias que queres continuar a fazer?',
     pratica: 'Escolhe quando vais repetir esse gesto e aponta o momento.' },
 ];
+
+/* Uma medalha por cada conquista (a última é a do caminho completo) */
+const medalhasCalma = [
+  ['A Primeira Pausa', 'Paraste quando era mais fácil continuar a correr.'],
+  ['Escuta do Corpo', 'Deste atenção a quem te acompanha todos os dias.'],
+  ['Balança Serena', 'Separaste o que é teu do que podes largar.'],
+  ['Águas Calmas', 'Baixaste o volume ao mundo para te ouvires.'],
+  ['Coração Gentil', 'Falaste contigo com a ternura que ofereces.'],
+  ['Raízes', 'Encontraste um lugar a que podes regressar.'],
+  ['Luz Contigo', 'Levas no bolso um gesto que acende a calma.'],
+  ['Caminho da Calma', 'Sete passos, um caminho inteiro. Este olhar é teu.'],
+];
+const perguntaFinal = 'O que mudou em ti ao longo destes sete dias?';
