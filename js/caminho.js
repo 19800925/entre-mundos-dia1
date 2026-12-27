@@ -4,7 +4,9 @@
 (() => {
   const NIVEIS = {
     1: { chave: 'entreMundos.caminho.v1', dias: caminhoCalma, medalhas: medalhasCalma, final: perguntaFinal, img: 'medalha', nome: 'Recuperar a calma', fundo: '', legenda: 'Um caminho de 7 dias.' },
-    2: { chave: 'entreMundos.caminho2.v1', dias: caminhoCalma2, medalhas: medalhasCalma2, final: perguntaFinal2, img: 'medalha2', nome: 'Recuperar a calma · Nível 2', fundo: "url('caminho-fundo-2.webp')", legenda: 'Nível 2: a calma nos momentos difíceis.' },
+    2: { chave: 'entreMundos.caminho2.v1', dias: caminhoCalma2, medalhas: medalhasCalma2, final: perguntaFinal2, img: 'medalha2', nome: 'Recuperar a calma · Nível 2', fundo: "url('caminho-fundo-2.webp')", legenda: 'Nível 2: ir mais fundo em ti.' },
+    3: { chave: 'entreMundos.caminho3.v1', dias: caminhoCalma3, medalhas: medalhasCalma3, final: perguntaFinal3, img: 'medalha3', nome: 'Recuperar a calma · Nível 3', fundo: "url('caminho-fundo-3.webp')", legenda: 'Nível 3: ser gentil contigo.' },
+    4: { chave: 'entreMundos.caminho4.v1', dias: caminhoCalma4, medalhas: medalhasCalma4, final: perguntaFinal4, img: 'medalha4', nome: 'Recuperar a calma · Nível 4', fundo: "url('caminho-fundo-4.webp')", legenda: 'Nível 4: viver com sentido.' },
   };
   let nivel = 1;
   const N = () => NIVEIS[nivel];
@@ -33,16 +35,18 @@
     catch (e) { showToast('Não foi possível guardar'); return false; }
   }
 
-  /* O nível 2 abre depois de completar o primeiro */
+  /* Cada nível só abre depois de completar o anterior */
   const lerNivel = (n) => {
     try { return JSON.parse(localStorage.getItem(NIVEIS[n].chave) || 'null') || {}; }
     catch (e) { return {}; }
   };
-  function nivel2Aberto() {
-    const um = lerNivel(1);
-    return !!(um.historico?.length || um.feitos?.length >= caminhoCalma.length);
-  }
-  if (nivel2Aberto() && lerNivel(2).feitos?.length) nivel = 2;
+  const completou = (n) => {
+    const d = lerNivel(n);
+    return !!(d.historico?.length || d.feitos?.length >= NIVEIS[n].dias.length);
+  };
+  const desbloqueado = (n) => n === 1 || (desbloqueado(n - 1) && completou(n - 1));
+  /* abre no nível mais alto já começado */
+  [2, 3, 4].forEach((n) => { if (desbloqueado(n) && lerNivel(n).feitos?.length) nivel = n; });
 
   function mudarNivel(n) {
     nivel = n;
@@ -54,14 +58,15 @@
     zona.textContent = '';
     $('caminhoLegenda').textContent = N().legenda;
     trilho.style.backgroundImage = N().fundo;
-    if (nivel2Aberto()) {
-      [1, 2].forEach((n) => {
-        const b = novo('button', n === nivel ? 'pill gold' : 'pill', `NÍVEL ${n}`);
-        b.setAttribute('aria-pressed', n === nivel);
-        b.addEventListener('click', () => mudarNivel(n));
-        zona.append(b);
-      });
-    }
+    [1, 2, 3, 4].forEach((n) => {
+      const livre = desbloqueado(n);
+      const b = novo('button', n === nivel ? 'pill gold' : 'pill', livre ? `NÍVEL ${n}` : `🔒 NÍVEL ${n}`);
+      b.disabled = !livre;
+      b.setAttribute('aria-pressed', n === nivel);
+      if (!livre) b.setAttribute('aria-label', `Nível ${n}: abre depois de concluíres o nível ${n - 1}`);
+      b.addEventListener('click', () => mudarNivel(n));
+      zona.append(b);
+    });
     if (!window.EM_TESTE) return;
     const t = novo('button', 'paginas-link', window.EM_TESTE_LIVRE ? 'TESTE: DIAS ABERTOS ✓' : 'TESTE: ABRIR O DIA SEGUINTE JÁ');
     t.addEventListener('click', () => { window.EM_TESTE_LIVRE = !window.EM_TESTE_LIVRE; entrar(); });
@@ -206,9 +211,10 @@
     b.addEventListener('click', () => escrever(N().final, false));
     cartao.append(b);
     mostrarResposta(N().final);
-    if (nivel === 1) {
-      const c = novo('button', 'pill gold destaque-nivel', '✦ CONTINUAR PARA O NÍVEL 2 ✦');
-      c.addEventListener('click', () => mudarNivel(2));
+    if (NIVEIS[nivel + 1]) {
+      const proximo = nivel + 1;
+      const c = novo('button', 'pill gold destaque-nivel', `✦ CONTINUAR PARA O NÍVEL ${proximo} ✦`);
+      c.addEventListener('click', () => mudarNivel(proximo));
       cartao.append(c);
     }
   }

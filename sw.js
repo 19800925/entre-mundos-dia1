@@ -1,6 +1,6 @@
 /* Entre Mundos: funcionamento sem internet.
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
-const CACHE = 'entre-mundos-v39';
+const CACHE = 'entre-mundos-v40';
 const FICHEIROS = [
   './',
   'index.html',
@@ -42,6 +42,24 @@ const FICHEIROS = [
   'medalha2-6.webp',
   'medalha2-7.webp',
   'medalha2-8.webp',
+  'caminho-fundo-3.webp',
+  'medalha3-1.webp',
+  'medalha3-2.webp',
+  'medalha3-3.webp',
+  'medalha3-4.webp',
+  'medalha3-5.webp',
+  'medalha3-6.webp',
+  'medalha3-7.webp',
+  'medalha3-8.webp',
+  'caminho-fundo-4.webp',
+  'medalha4-1.webp',
+  'medalha4-2.webp',
+  'medalha4-3.webp',
+  'medalha4-4.webp',
+  'medalha4-5.webp',
+  'medalha4-6.webp',
+  'medalha4-7.webp',
+  'medalha4-8.webp',
   'js/caminho.js',
   'data/percursos.js',
   'js/biblioteca.js',

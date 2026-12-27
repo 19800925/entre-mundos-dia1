@@ -19,10 +19,13 @@
 
   const hoje = () => new Date().toDateString();
   const data = (x) => new Date(x).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
-  /* O nível 2 da Calma aparece em "Em curso" e "Concluídos" */
-  const NIVEL2 = { id: 'calma2', nome: 'Recuperar a calma · Nível 2', duracao: 7, simbolo: 'medalha2-8.webp',
-    objetivo: 'Levar a calma para os momentos difíceis.', final: 'A calma não evita todas as ondas. Agora sabes manter-te à tona.' };
-  const todosOsPercursos = () => [...PERCURSOS, NIVEL2];
+  /* Os níveis seguintes da Calma aparecem em "Em curso" e "Concluídos" */
+  const NIVEIS = [
+    [2, 'Ir mais fundo em ti.', 'Foste fundo e voltaste com mais clareza.'],
+    [3, 'Ser gentil contigo.', 'A gentileza também se aprende. Continua a praticá-la.'],
+    [4, 'Viver com sentido.', 'A calma abriu espaço. Agora é teu para habitar.'],
+  ].map(([n, objetivo, final]) => ({ id: `calma${n}`, nome: `Recuperar a calma · Nível ${n}`, duracao: 7, simbolo: `medalha${n}-8.webp`, objetivo, final }));
+  const todosOsPercursos = () => [...PERCURSOS, ...NIVEIS];
   const percurso = (id) => todosOsPercursos().find((p) => p.id === id);
 
   const novo = (tag, classe, texto) => {
@@ -51,8 +54,8 @@
 
   /* Estado de um percurso. O da Calma continua guardado onde sempre esteve */
   function estado(id) {
-    if (id === 'calma' || id === 'calma2') {
-      const c = lerJSON(id === 'calma' ? 'entreMundos.caminho.v1' : 'entreMundos.caminho2.v1', {}) || {};
+    if (/^calma\d?$/.test(id)) {
+      const c = lerJSON(`entreMundos.caminho${id.slice(5)}.v1`, {}) || {};
       const feitos = c.feitos || [];
       return { inicio: c.inicio || feitos[0] || null, feitos, historico: c.historico || [], volta: 0 };
     }
@@ -208,7 +211,7 @@
   /* ── Um percurso ── */
   function abrir(id, volta, dia) {
     if (id.startsWith('calma')) {
-      const detail = { calma: 1, calma2: 2 }[id]; /* "calma-atual" mantém o nível */
+      const detail = id === 'calma-atual' ? undefined : Number(id.slice(5) || 1); /* "calma-atual" mantém o nível */
       document.dispatchEvent(new CustomEvent('abrir-calma', { detail }));
       return;
     }
