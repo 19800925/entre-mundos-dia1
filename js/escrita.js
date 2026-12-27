@@ -143,12 +143,22 @@
   });
 
   /* O resto que a cópia leva: favoritos, histórico, check-in e caminho */
-  const OUTRAS = ['entreMundos.favs.v1', 'entreMundos.paginas.v1', 'entreMundos.checkin.v1', 'entreMundos.caminho.v1'];
+  const OUTRAS = ['entreMundos.favs.v1', 'entreMundos.paginas.v1', 'entreMundos.checkin.v1', 'entreMundos.caminho.v1', 'entreMundos.biblioteca.v1'];
   const unicos = (lista, chave) => [...new Map(lista.map((x) => [chave(x), x])).values()];
 
   function juntarOutras(dados) {
-    const [FAVS, PAGINAS, CHECKIN, CAMINHO] = OUTRAS;
+    const [FAVS, PAGINAS, CHECKIN, CAMINHO, BIBLIOTECA] = OUTRAS;
     const juntar = {
+      [BIBLIOTECA]: (aqui, copia) => {
+        const todos = { ...(aqui || {}) };
+        Object.entries(copia).forEach(([id, c]) => {
+          const a = todos[id];
+          if (!a) { todos[id] = c; return; }
+          const maisAdiante = c.volta > a.volta || (c.volta === a.volta && c.feitos.length > a.feitos.length);
+          todos[id] = { ...(maisAdiante ? c : a), historico: unicos([...a.historico, ...c.historico], (h) => h.volta).sort((x, y) => y.volta - x.volta) };
+        });
+        return todos;
+      },
       [FAVS]: (aqui, copia) => [...new Set([...(aqui || []), ...copia])],
       [PAGINAS]: (aqui, copia) => unicos([...(aqui || []), ...copia], (x) => `${x.d}${x.t}`).sort((a, b) => b.d - a.d).slice(0, 500),
       [CHECKIN]: (aqui, copia) => ({ ...copia, ...aqui }),

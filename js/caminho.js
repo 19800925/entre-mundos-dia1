@@ -12,7 +12,6 @@
   let aberto = 0;
 
   const hoje = () => new Date().toDateString();
-  const diasDesde = (data) => Math.round((new Date(hoje()) - new Date(data)) / 86400000);
   const vazio = () => ({ feitos: [], voltou: false, tarefa: {}, medalhas: [], historico: [], inicio: null });
 
   /* feitos: data em que cada dia foi concluído. null se não for possível ler */
@@ -29,19 +28,8 @@
     catch (e) { showToast('Não foi possível guardar'); return false; }
   }
 
-  /* Se passar um dia inteiro sem concluir, volta-se à última etapa (uma só) */
-  function atualizar() {
-    const d = ler();
-    if (!d) return null;
-    const n = d.feitos.length;
-    if (n && n < caminhoCalma.length && !d.voltou && diasDesde(d.feitos[n - 1]) >= 2) {
-      d.feitos.pop();
-      d.voltou = true;
-      d.tarefa = {};
-      gravar(d);
-    }
-    return d;
-  }
+  /* Falhar um dia não faz perder progresso */
+  const atualizar = ler;
 
   /* Um dia novo por cada dia, depois de cumprida a tarefa do anterior */
   function disponivel(i, d) {
@@ -83,6 +71,7 @@
 
   function escrever(pergunta, contaParaHoje) {
     abrirEscrita();
+    voltarPara = 'caminho';
     $('escritaNovo').click();
     const campo = $('escritaTexto');
     campo.value = `${pergunta}\n\n`;
@@ -264,7 +253,6 @@
     desenharTrilho(d);
     if (n >= caminhoCalma.length) estado.textContent = 'Completaste o caminho ✦ Podes rever qualquer dia.';
     else if (!disponivel(n, d)) estado.textContent = `Dia ${n} concluído ✦ O dia ${n + 1} abre amanhã.`;
-    else if (d.voltou) estado.textContent = `Passou mais de um dia: regressas à etapa ${n + 1}.`;
     else estado.textContent = n ? `Segue para o dia ${n + 1}.` : 'Um passo por dia, cerca de cinco minutos.';
     recomecar.hidden = !n;
     if (disponivel(aberto, d)) desenharDia(d);
@@ -285,9 +273,14 @@
     if (passo) ecra.scrollTop = Math.max(0, trilho.offsetTop + passo.offsetTop - ecra.clientHeight * 0.55);
   }
 
-  $('caminhoBtn').addEventListener('click', entrar);
-  $('escritaVoltar').addEventListener('click', () => irPara('caminho'));
-  $('caminhoTextos').addEventListener('click', () => { abrirEscrita(); $('escrita').scrollTo({ top: 0 }); });
+  document.addEventListener('abrir-calma', entrar);
+  /* A Escrita volta ao sítio de onde se veio: a Calma ou a Biblioteca */
+  let voltarPara = 'caminho';
+  $('escritaVoltar').addEventListener('click', () => {
+    if (voltarPara === 'caminho') entrar();
+    else $('caminhoBtn').click();
+  });
+  $('caminhoTextos').addEventListener('click', () => { abrirEscrita(); voltarPara = 'biblioteca'; $('escrita').scrollTo({ top: 0 }); });
   recomecar.addEventListener('click', () => {
     if (!confirm('Recomeçar desde o dia 1? Os textos, as medalhas e o histórico ficam guardados.')) return;
     const d = ler();

@@ -62,16 +62,26 @@
     </section>
   </main>
 
+  <main class="screen" id="biblioteca">
+    <header class="section-header">BIBLIOTECA DA ALMA</header>
+    <p class="section-subtitle">Caminhos para regressares a ti.</p>
+    <div class="estantes"><button data-estante="descobrir">DESCOBRIR</button><button data-estante="curso">EM CURSO</button><button data-estante="concluidos">CONCLUÍDOS</button></div>
+    <div id="bibliotecaLista"></div>
+    <button id="caminhoTextos" class="paginas-link">✎ OS MEUS TEXTOS E CÓPIA DE SEGURANÇA</button>
+  </main>
+
+  <main class="screen" id="percurso"></main>
+
   <main class="screen" id="caminho">
+    <button id="caminhoBiblioteca" class="paginas-link">← BIBLIOTECA</button>
     <header class="section-header">RECUPERAR A CALMA</header>
     <p class="section-subtitle">Um caminho de 7 dias.</p>
     <div id="caminhoTrilho"></div>
     <p id="caminhoEstado" aria-live="polite"></p>
     <article id="caminhoDia"></article>
     <section id="caminhoExtras"></section>
-    <button id="caminhoTextos" class="paginas-link">✎ OS MEUS TEXTOS E CÓPIA DE SEGURANÇA</button>
     <button id="caminhoRecomecar" class="paginas-link" hidden>RECOMEÇAR O CAMINHO</button>
-    <p class="small-meta dim caminho-aviso">Se passar um dia sem concluíres, voltas à última etapa. Este caminho acompanha-te, mas não substitui ajuda profissional.</p>
+    <p class="small-meta dim caminho-aviso">Um dia novo abre por cada dia, sem penalizações. Este caminho acompanha-te, mas não substitui ajuda profissional.</p>
   </main>
 
   <!-- RESPIRAÇÃO -->
@@ -173,7 +183,7 @@
   <!-- ESCRITA DA ALMA -->
 
   <main class="screen" id="escrita">
-    <button id="escritaVoltar" class="paginas-link">← VOLTAR AOS CAMINHOS</button>
+    <button id="escritaVoltar" class="paginas-link">← VOLTAR</button>
     <header class="section-header">ESCRITA DA ALMA</header>
     <p class="section-subtitle">Um espaço só teu.</p>
     <textarea id="escritaTexto" placeholder="Escreve o que sentes..." aria-label="O teu texto"></textarea>
@@ -198,7 +208,7 @@
     <button class="nav-item active" data-tab="mensagem">
       <span class="icon">●</span><span>MENSAGEM</span>
     </button>
-    <button class="nav-item" data-tab="caminho" id="caminhoBtn">
+    <button class="nav-item" data-tab="biblioteca" id="caminhoBtn">
       <span class="icon"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 18c9-2 9-4 4-7s-2-5 5-6"/><circle cx="16" cy="4.5" r="2"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg></span><span>CAMINHOS</span>
     </button>
     <button class="nav-item" data-tab="oraculo">
@@ -239,6 +249,8 @@
 <script src="js/afirmacao.js"></script>
 <script src="data/caminhos.js"></script>
 <script src="js/caminho.js"></script>
+<script src="data/percursos.js"></script>
+<script src="js/biblioteca.js"></script>
 <script src="js/offline.js"></script>
 
 </body>
