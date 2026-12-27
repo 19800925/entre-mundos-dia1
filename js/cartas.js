@@ -40,13 +40,11 @@
     presente: { nome: 'Carta ao meu presente', curto: 'Ao meu presente', ajuda: 'Como estás hoje, de verdade?', inicio: 'Hoje, quero dizer-te que…' },
     futuro: { nome: 'Carta ao meu futuro', curto: 'Ao meu futuro', ajuda: 'O que queres lembrar quando voltares a ler?', inicio: 'Quando voltares a ler estas palavras…' },
     quemfui: { nome: 'Carta a quem fui', curto: 'A quem fui', ajuda: 'Reconhece o caminho, as dificuldades e as conquistas.', inicio: 'Vi o caminho que fizeste…' },
-    alguem: { nome: 'Carta a alguém', curto: 'A alguém', ajuda: 'Só sai do teu telemóvel se carregares em Enviar.', inicio: 'Há algo que te quero dizer…' },
     nunca: { nome: 'Carta que nunca vou enviar', curto: 'Que nunca vou enviar', ajuda: 'O que ficou por dizer a alguém? Esta carta fica só contigo.', inicio: 'Nunca te disse que…' },
   };
   const tipoDe = (c) => TIPOS[c.tipo] || TIPOS.futuro; /* as cartas antigas eram para o futuro */
   let escolhido = 'futuro';
   let dataEscolhida = '';
-  let paraQuem = '';
 
   const emDias = (n) => {
     const d = new Date();
@@ -111,76 +109,35 @@
     desenhar();
   }
 
-  /* A carta enviada é uma imagem em papel antigo, feita no telemóvel */
-  const fundoPapel = new Image();
-  fundoPapel.src = 'papel-carta.webp';
-  const saudacao = (c) => (c.para ? `Para ${c.para},` : '');
-
-  async function imagemDaCarta(c) {
-    const letra = '500 50px "Dancing Script", "Cormorant Garamond", cursive';
-    try { await Promise.all([document.fonts.load(letra, c.texto), fundoPapel.decode()]); } catch (e) { /* usa o que houver */ }
-    const tela = document.createElement('canvas');
-    let g = tela.getContext('2d');
-    g.font = letra;
-    const linhas = [];
-    const cabe = (t) => g.measureText(t).width <= 840;
-    c.texto.trim().split('\n').forEach((paragrafo) => {
-      let linha = '';
-      paragrafo.split(' ').forEach((palavra) => {
-        const junta = linha ? `${linha} ${palavra}` : palavra;
-        if (cabe(junta)) { linha = junta; return; }
-        if (linha) linhas.push(linha);
-        linha = '';
-        for (const sinal of palavra) { /* palavras maiores do que a folha */
-          if (!cabe(linha + sinal)) { linhas.push(linha); linha = ''; }
-          linha += sinal;
-        }
-      });
-      linhas.push(linha);
-    });
-    const topo = c.para ? 300 : 200;
-    const altura = Math.max(1350, topo + linhas.length * 74 + 240);
-    if (altura > 14000) return null; /* demasiado longa para imagem: segue como texto */
-    tela.width = 1080;
-    tela.height = altura;
-    g = tela.getContext('2d');
-    g.fillStyle = '#e9d9b0';
-    g.fillRect(0, 0, 1080, altura);
-    if (fundoPapel.naturalWidth) g.drawImage(fundoPapel, 0, 0, 1080, altura);
-    g.fillStyle = '#3b2a14';
-    g.font = letra;
-    if (c.para) g.fillText(saudacao(c), 120, 190);
-    linhas.forEach((l, i) => g.fillText(l, 120, topo + i * 74));
-    g.textAlign = 'center';
-    g.font = '30px "Cinzel", serif';
-    g.fillText('✦ ENTRE MUNDOS ✦', 540, altura - 110);
-    const blob = await new Promise((ok) => tela.toBlob(ok, 'image/jpeg', 0.9));
-    return blob && new File([blob], 'carta-entre-mundos.jpg', { type: 'image/jpeg' });
-  }
-
-  /* A imagem é preparada antes do toque: o iPhone só deixa partilhar logo a seguir a ele */
-  function botaoEnviar(c) {
-    let ficheiro = null;
+  /* Carta para alguém: uma mensagem do oráculo, tirada ao acaso, que segue fechada.
+     Vai na própria ligação (o número da mensagem e o nome), sem servidor. */
+  let paraQuem = '';
+  function paraAlguem() {
+    const f = novo('article', 'folha-dia carta-alguem');
+    const nome = novo('input');
+    nome.type = 'text';
+    nome.id = 'cartaPara';
+    nome.maxLength = 30;
+    nome.placeholder = 'Para quem? (opcional)';
+    nome.setAttribute('aria-label', 'Para quem é a carta');
+    nome.value = paraQuem;
+    nome.addEventListener('input', () => { paraQuem = nome.value; });
     const enviar = async () => {
-      if (ficheiro && navigator.canShare && navigator.canShare({ files: [ficheiro] })) {
-        try { await navigator.share({ files: [ficheiro] }); return; }
+      const dados = new URLSearchParams({ c: Math.floor(Math.random() * frases.length) });
+      if (nome.value.trim()) dados.set('p', nome.value.trim());
+      const url = `${new URL('carta.html', location.href.split('#')[0])}#${dados}`;
+      const text = 'Tens uma carta à tua espera ✦';
+      if (navigator.share) {
+        try { await navigator.share({ text, url }); return; }
         catch (e) { if (e.name === 'AbortError') return; }
       }
-      if (ficheiro && !navigator.share) {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(ficheiro);
-        a.download = ficheiro.name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        showToast('Imagem guardada ✦');
-        return;
-      }
-      shareText([saudacao(c), c.texto].filter(Boolean).join('\n\n'));
+      try { await navigator.clipboard.writeText(`${text}\n${url}`); showToast('Ligação copiada ✦'); }
+      catch (e) { showToast('Partilha indisponível'); }
     };
-    const b = botao('ENVIAR ✦', 'pill gold enviar', enviar);
-    b.disabled = true;
-    imagemDaCarta(c).catch(() => null).then((f) => { ficheiro = f; b.disabled = false; });
-    return b;
+    f.append(novo('h3', '', 'UMA CARTA PARA ALGUÉM'), envelope(),
+      novo('p', 'nota', 'A carta é tirada ao acaso, como no oráculo, e segue fechada. Tu só escolhes a quem.'),
+      nome, botao('ENVIAR O ENVELOPE ✦', 'pill gold', enviar));
+    return f;
   }
 
   function abrirCarta(carta, el, env) {
@@ -215,15 +172,6 @@
     texto.value = rascunho();
     texto.addEventListener('input', () => rascunho(texto.value));
     papel.append(titulo, ajuda, texto);
-    const para = novo('input');
-    para.type = 'text';
-    para.id = 'cartaPara';
-    para.maxLength = 30;
-    para.placeholder = 'Para quem? (opcional)';
-    para.setAttribute('aria-label', 'Para quem é a carta');
-    para.value = paraQuem;
-    para.addEventListener('input', () => { paraQuem = para.value; });
-    papel.insertBefore(para, texto);
     const pergunta = novo('h3');
     const opcoes = novo('div', 'carta-datas');
     const data = novo('input');
@@ -233,8 +181,7 @@
     data.min = emDias(1);
     data.value = dataEscolhida;
     const selar = botao('', 'pill gold', () => guardar());
-    const outroDia = novo('p', 'nota', 'Ou escolhe o dia:');
-    f.append(papel, pergunta, opcoes, outroDia, data, selar);
+    f.append(papel, pergunta, opcoes, novo('p', 'nota', 'Ou escolhe o dia:'), data, selar);
 
     const atualizar = () => {
       const tipo = TIPOS[escolhido];
@@ -244,10 +191,6 @@
       pergunta.textContent = escolhido === 'futuro' ? 'QUANDO A QUERES RELER?' : 'QUERES RELÊ-LA NUMA DATA?';
       selar.textContent = data.value ? 'SELAR A CARTA ✦' : 'GUARDAR NO ENVELOPE ✦';
       if (escolhido === 'futuro') selar.textContent = 'SELAR A CARTA ✦';
-      const paraAlguem = escolhido === 'alguem';
-      para.hidden = !paraAlguem;
-      [pergunta, opcoes, outroDia, data].forEach((x) => { x.hidden = paraAlguem; });
-      if (paraAlguem) selar.textContent = 'GUARDAR NO ENVELOPE ✦';
       tipos.querySelectorAll('button').forEach((b) => marca(b, b.dataset.tipo === escolhido));
       opcoes.querySelectorAll('button').forEach((b) => {
         marca(b, b.dataset.data === data.value);
@@ -270,17 +213,15 @@
 
     function guardar() {
       if (texto.value.trim().length < 3) { showToast('Escreve primeiro a tua carta'); return; }
-      const abre = escolhido === 'alguem' ? '' : data.value;
+      const abre = data.value;
       if (escolhido === 'futuro' && !abre) { showToast('Escolhe quando a queres reler'); return; }
       if (abre && abre <= hoje()) { showToast('Escolhe uma data no futuro'); return; }
       if (abre && !confirm(`Selar a carta até ${porExtenso(abre)}? Até lá não a podes abrir.`)) return;
       const lista = ler();
       const agora = Date.now();
       const carta = { id: `${agora}-${Math.random().toString(36).slice(2, 8)}`, tipo: escolhido, criada: agora, abre, texto: texto.value, lida: false };
-      if (escolhido === 'alguem' && para.value.trim()) carta.para = para.value.trim();
       if (!lista || !gravar([...lista, carta])) { showToast('Não foi possível guardar. Copia o teu texto.'); return; }
       rascunho('');
-      paraQuem = '';
       dataEscolhida = '';
       showToast(abre ? 'Carta selada ✦' : 'Carta guardada no envelope ✦');
       desenhar();
@@ -294,10 +235,9 @@
   function cartao(c, aberta) {
     const a = novo('article', `folha-dia carta${chegou(c) ? '' : ' selada'}`);
     const quando = `Escrita a ${porExtenso(c.criada)}`;
-    a.append(novo('h3', '', (c.para ? `Carta para ${c.para}` : tipoDe(c).nome).toUpperCase()));
+    a.append(novo('h3', '', tipoDe(c).nome.toUpperCase()));
     if (chegou(c) && c.id === aberta) {
       const papel = novo('div', 'papel papel-lido');
-      if (c.para) papel.append(novo('p', 'carta-texto', saudacao(c)));
       papel.append(novo('p', 'carta-texto', c.texto), novo('p', 'papel-ajuda', quando));
       a.append(papel, botao('FECHAR O ENVELOPE', 'pill', () => desenhar()));
     } else {
@@ -312,7 +252,6 @@
         a.append(novo('p', 'nota', quando), botao(c.lida ? 'RELER' : 'ABRIR A CARTA ✦', 'pill gold', () => abrirCarta(c, a, env)));
       }
     }
-    if (c.tipo === 'alguem') a.append(botaoEnviar(c));
     a.append(botao('APAGAR', 'paginas-link', () => apagar(c)));
     return a;
   }
@@ -329,7 +268,7 @@
       const porAbrir = (c) => c.abre && chegou(c) && (!c.lida || c.id === aberta);
       const recentes = [...lista].sort((a, b) => b.criada - a.criada);
       recentes.filter(porAbrir).forEach((c) => ecra.append(cartao(c, aberta)));
-      ecra.append(formulario());
+      ecra.append(formulario(), paraAlguem());
       if (recentes.some((c) => !porAbrir(c))) ecra.append(novo('h3', 'carta-arquivo', 'AS TUAS CARTAS'));
       recentes.filter((c) => !porAbrir(c)).forEach((c) => ecra.append(cartao(c, aberta)));
     }

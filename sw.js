@@ -2,6 +2,7 @@
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
 const CACHE = 'entre-mundos-v49';
 const FICHEIROS = [
+  'carta.html',
   './',
   'index.html',
   'css/app.css',
