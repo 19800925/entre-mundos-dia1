@@ -31,6 +31,10 @@ showOracle(oraculoIndex);
 
 document.getElementById('newOracleBtn').addEventListener('click', () => {
   oraculoIndex = (oraculoIndex + 1) % frases.length;
-  if (oraculoIndex === 0) shuffle(oraculoShuffled);
+  if (oraculoIndex === 0) {
+    const ultima = oraculoShuffled[oraculoShuffled.length - 1];
+    shuffle(oraculoShuffled);
+    if (oraculoShuffled[0] === ultima) oraculoShuffled.push(oraculoShuffled.shift());
+  }
   showOracle(oraculoIndex);
 });
