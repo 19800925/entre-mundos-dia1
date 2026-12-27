@@ -885,3 +885,7 @@ body.de-percurso .volta-percurso { display: block; }
 #caminhoNiveis { flex-wrap: wrap; justify-content: center; }
 #caminhoNiveis:empty { display: none; }
 #caminhoNiveis .paginas-link { width: 100%; margin: 4px auto 0; }
+
+.pill.destaque-nivel { width: 100%; max-width: 320px; margin: 10px auto; padding: 16px 20px; font-size: 1rem; font-weight: 700; letter-spacing: .14em; color: #14102e; background: linear-gradient(135deg, #ffe9ad, #e2b857 55%, #ffd97a); border: 1px solid #fff0c4; animation: brilho-nivel 2.4s ease-in-out infinite; }
+@keyframes brilho-nivel { 0%, 100% { box-shadow: 0 0 10px rgba(255, 214, 120, .45); } 50% { box-shadow: 0 0 28px rgba(255, 214, 120, .9); } }
+@media (prefers-reduced-motion: reduce) { .pill.destaque-nivel { animation: none; box-shadow: 0 0 18px rgba(255, 214, 120, .7); } }

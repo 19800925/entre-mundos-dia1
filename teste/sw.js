@@ -1,6 +1,6 @@
 /* Entre Mundos: funcionamento sem internet.
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
-const CACHE = 'em-teste-v36';
+const CACHE = 'em-teste-v37';
 const FICHEIROS = [
   './',
   'index.html',
