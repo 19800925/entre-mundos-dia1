@@ -872,3 +872,4 @@ html, body, .app-shell { height: 100vh; }
 
 .volta-percurso { display: none; flex-shrink: 0; margin: 4px auto 0; }
 body.de-percurso .volta-percurso { display: block; }
+.folha-dia .resposta { font-style: italic; color: var(--gold-light); white-space: pre-wrap; }
