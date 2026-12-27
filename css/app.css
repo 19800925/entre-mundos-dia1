@@ -20,7 +20,7 @@ body {
 --purple: #6b3fa0;
 --text: #e8dfc0;
 --dim: rgba(232,223,192,0.45);
---nav-h: 72px;
+--nav-h: 78px;
 }
 
 /* ─── COSMOS CANVAS ─── */
@@ -1053,3 +1053,26 @@ body.alto-contraste :is(.pill, .folha-dia, .msg-card-home) { border-color: var(-
 [data-estante] { min-height: 44px; }
 .passos-dias button { min-width: 44px; min-height: 44px; }
 .hoje-extra:empty { display: none; }
+
+/* ── Menu: ícones dourados e Oráculo ao centro ── */
+.bottom-nav { overflow: visible; align-items: flex-end; padding-top: 6px; background: linear-gradient(#0d1233, #070a1c); border-top: 1px solid rgba(201,168,76,0.35); }
+.bottom-nav .nav-item { justify-content: flex-end; gap: 4px; }
+.bottom-nav .nav-item::after, .bottom-nav .nav-item.active::after { display: none; }
+.nav-item .icon { height: 34px; width: 46px; }
+.nav-item .icon svg { width: 31px; height: 31px; fill: none; stroke: none; opacity: .66; }
+.nav-item svg .traco { fill: none; stroke: url(#ouroMenu); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nav-item svg .traco .cheio, .nav-item svg .traco.cheio, .nav-item svg .cheio { fill: url(#ouroMenu); fill-opacity: .22; }
+.nav-item svg .ouro { fill: url(#ouroMenu); }
+.nav-item.active .icon svg { opacity: 1; filter: drop-shadow(0 0 6px rgba(240,208,120,0.85)); }
+.bottom-nav .nav-item.active { color: #ffe6a0; font-weight: 700; }
+.nav-item.nav-centro .icon { width: 64px; height: 64px; margin-top: -30px; border-radius: 50%; border: 2px solid #d9b256; background: radial-gradient(circle at 50% 30%, #4a3a86, #141040); box-shadow: 0 0 0 5px #0a0e28, 0 0 18px rgba(240,208,120,0.5); }
+.nav-item.nav-centro .icon svg { width: 40px; height: 40px; opacity: 1; filter: none; }
+.nav-item.nav-centro.active .icon { box-shadow: 0 0 0 5px #0a0e28, 0 0 26px 4px rgba(240,208,120,0.85); }
+/* o que fica por cima do menu não pode tapar o círculo */
+.mini-leitor { bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 26px); }
+.toast, body.com-leitor .toast { bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 32px); }
+body.com-leitor .toast { bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 90px); }
+.screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 36px); }
+body.com-leitor .screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 90px); }
+#mensagem.screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 12px); }
+@media (max-height: 600px) { #mensagem .hero { padding-bottom: 8px; } #mensagem .hero-eye { width: 60px; flex-shrink: 0; } }
