@@ -973,3 +973,15 @@ body { font-weight: 500; -webkit-font-smoothing: antialiased; }
 .carta-comecos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
 .folha-dia .carta-comecos .pill { min-width: 0; margin: 0; min-height: 48px; padding: 8px 6px; font-size: 11px; letter-spacing: .02em; }
 .carta-partida { margin-bottom: 12px; }
+
+/* Cartas faladas */
+.carta-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.folha-dia .carta-modos .pill { min-width: 0; margin: 0; min-height: 44px; }
+.gravador { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 0; }
+.gravador[hidden], .carta-comecos[hidden] { display: none; }
+.gravador-tempo { font-size: 24px; font-variant-numeric: tabular-nums; color: #3b2a14; }
+.gravador.a-gravar .gravador-tempo { color: #8a1f1f; }
+.papel .gravador .pill { margin: 0; color: #3b2a14; border-color: #7a5a24; background: rgba(122,90,36,.12); }
+.gravador-nota { font-size: 15px; color: #5a4526; }
+.papel audio { width: 100%; max-width: 280px; }
+.papel audio[hidden], .papel textarea[hidden] { display: none; }

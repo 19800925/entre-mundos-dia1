@@ -53,6 +53,7 @@
   const tipoDe = (c) => TIPOS[c.tipo] || TIPOS.futuro; /* as cartas antigas eram para o futuro */
   let escolhido = 'futuro';
   let dataEscolhida = '';
+  let modo = 'escrever';
 
   const emDias = (n) => {
     const d = new Date();
@@ -97,6 +98,7 @@
     if (!confirm('Apagar esta carta? Não é possível recuperar.')) return;
     const lista = ler();
     if (!lista || !gravar(lista.filter((c) => c.id !== carta.id))) { showToast('Não foi possível apagar'); return; }
+    if (carta.audio) AUDIO.apagar(carta.id);
     desenhar();
   }
 
@@ -153,6 +155,18 @@
     const tipos = novo('div', 'carta-tipos');
     f.append(tipos);
 
+    const modos = novo('div', 'carta-modos');
+    const voz = AUDIO.gravador();
+    [['✎ Escrever', 'escrever'], ['● Falar', 'falar']].forEach(([nome, m]) => {
+      const b = botao(nome, 'pill', () => {
+        if (voz.gravando()) { showToast('Pára a gravação primeiro'); return; }
+        modo = m;
+        atualizar();
+      });
+      b.dataset.modo = m;
+      modos.append(b);
+    });
+
     const papel = novo('div', 'papel');
     const titulo = novo('p', 'papel-titulo');
     const ajuda = novo('p', 'papel-ajuda');
@@ -165,7 +179,7 @@
       rascunho(texto.value);
       chips.querySelectorAll('button').forEach((b) => marca(b, texto.value.startsWith(b.dataset.comeco.trim())));
     });
-    papel.append(titulo, ajuda, texto);
+    papel.append(titulo, ajuda, texto, voz);
     const partida = novo('div', 'carta-partida');
     const chips = novo('div', 'carta-comecos');
     COMECOS.forEach(([nome, comeco]) => {
@@ -191,7 +205,7 @@
     data.min = emDias(1);
     data.value = dataEscolhida;
     const selar = botao('', 'pill gold', () => guardar());
-    f.append(partida, papel, pergunta, opcoes, novo('p', 'nota', 'Ou escolhe o dia:'), data, selar);
+    f.append(modos, partida, papel, pergunta, opcoes, novo('p', 'nota', 'Ou escolhe o dia:'), data, selar);
 
     const atualizar = () => {
       const tipo = TIPOS[escolhido];
@@ -201,6 +215,12 @@
       pergunta.textContent = escolhido === 'futuro' ? 'QUANDO A QUERES RELER?' : 'QUERES RELÊ-LA NUMA DATA?';
       selar.textContent = data.value ? 'SELAR A CARTA ✦' : 'GUARDAR NO ENVELOPE ✦';
       if (escolhido === 'futuro') selar.textContent = 'SELAR A CARTA ✦';
+      const falar = modo === 'falar';
+      texto.hidden = falar;
+      voz.hidden = !falar;
+      chips.hidden = falar;
+      partida.querySelector('.nota').hidden = falar;
+      modos.querySelectorAll('button').forEach((b) => marca(b, b.dataset.modo === modo));
       partida.hidden = escolhido !== 'nunca';
       if (partida.hidden && soComeco(texto.value)) { texto.value = ''; rascunho(''); }
       chips.querySelectorAll('button').forEach((b) => marca(b, texto.value.startsWith(b.dataset.comeco.trim())));
@@ -224,17 +244,34 @@
     });
     data.addEventListener('input', () => { dataEscolhida = data.value; atualizar(); });
 
-    function guardar() {
-      if (texto.value.trim().length < 3 || soComeco(texto.value)) { showToast('Escreve primeiro a tua carta'); return; }
+    let aGuardar = false;
+    async function guardar() {
+      if (aGuardar) return;
+      const falada = modo === 'falar';
+      if (falada && voz.gravando()) { showToast('Pára a gravação primeiro'); return; }
+      const gravada = falada ? voz.atual() : null;
+      if (falada && !gravada) { showToast('Grava primeiro a tua carta'); return; }
+      if (!falada && (texto.value.trim().length < 3 || soComeco(texto.value))) { showToast('Escreve primeiro a tua carta'); return; }
       const abre = data.value;
       if (escolhido === 'futuro' && !abre) { showToast('Escolhe quando a queres reler'); return; }
       if (abre && abre <= hoje()) { showToast('Escolhe uma data no futuro'); return; }
       if (abre && !confirm(`Selar a carta até ${porExtenso(abre)}? Até lá não a podes abrir.`)) return;
-      const lista = ler();
       const agora = Date.now();
-      const carta = { id: `${agora}-${Math.random().toString(36).slice(2, 8)}`, tipo: escolhido, criada: agora, abre, texto: texto.value, lida: false };
-      if (!lista || !gravar([...lista, carta])) { showToast('Não foi possível guardar. Copia o teu texto.'); return; }
-      rascunho('');
+      const carta = { id: `${agora}-${Math.random().toString(36).slice(2, 8)}`, tipo: escolhido, criada: agora, abre, texto: falada ? '' : texto.value, lida: false };
+      if (falada) {
+        carta.audio = gravada.segundos;
+        aGuardar = true;
+        try { await AUDIO.guardar(carta.id, gravada.blob, gravada.segundos); }
+        catch (e) { aGuardar = false; showToast('Não há espaço para guardar o áudio'); return; }
+      }
+      const lista = ler();
+      if (!lista || !gravar([...lista, carta])) {
+        aGuardar = false;
+        if (falada) AUDIO.apagar(carta.id);
+        showToast(falada ? 'Não foi possível guardar' : 'Não foi possível guardar. Copia o teu texto.');
+        return;
+      }
+      if (falada) voz.limpar(); else rascunho('');
       dataEscolhida = '';
       showToast(abre ? 'Carta selada ✦' : 'Carta guardada no envelope ✦');
       desenhar();
@@ -247,11 +284,11 @@
 
   function cartao(c, aberta) {
     const a = novo('article', `folha-dia carta${chegou(c) ? '' : ' selada'}`);
-    const quando = `Escrita a ${porExtenso(c.criada)}`;
+    const quando = `${c.audio ? `Gravada (${AUDIO.tempo(c.audio)})` : 'Escrita'} a ${porExtenso(c.criada)}`;
     a.append(novo('h3', '', tipoDe(c).nome.toUpperCase()));
     if (chegou(c) && c.id === aberta) {
       const papel = novo('div', 'papel papel-lido');
-      papel.append(novo('p', 'carta-texto', c.texto), novo('p', 'papel-ajuda', quando));
+      papel.append(c.audio ? AUDIO.leitor(c.id) : novo('p', 'carta-texto', c.texto), novo('p', 'papel-ajuda', quando));
       a.append(papel, botao('FECHAR O ENVELOPE', 'pill', () => desenhar()));
     } else {
       const env = criarEnvelope();
@@ -270,6 +307,7 @@
   }
 
   function desenhar(aberta) {
+    AUDIO.parar();
     ecra.textContent = '';
     ecra.append(botao('← BIBLIOTECA', 'paginas-link', () => $('caminhoBtn').click()),
       novo('header', 'section-header', 'CARTA PARA MIM'),
@@ -296,6 +334,12 @@
   }
 
   $('cartasBtn').addEventListener('click', mostrar);
+  /* sair do ecrã pára a gravação e o som */
+  new MutationObserver(() => {
+    if (ecra.classList.contains('active')) return;
+    AUDIO.parar();
+    ecra.querySelectorAll('audio').forEach((a) => a.pause());
+  }).observe(ecra, { attributes: true, attributeFilter: ['class'] });
   aviso.addEventListener('click', () => {
     document.querySelector('#caminhoBtn').click();
     mostrar();

@@ -184,6 +184,13 @@
     });
   }
 
+  /* Os áudios são preparados ao abrir o ecrã: o iPhone só deixa partilhar logo a seguir ao toque */
+  const listaCartas = () => { try { return JSON.parse(localStorage.getItem('entreMundos.cartas.v1')) || []; } catch (e) { return []; } };
+  let audios = null;
+  new MutationObserver(() => {
+    audios = $('escrita').classList.contains('active') ? AUDIO.exportar(listaCartas()) : null;
+  }).observe($('escrita'), { attributes: true, attributeFilter: ['class'] });
+
   $('escritaExportar').addEventListener('click', async () => {
     const entradas = ler();
     if (!entradas) { showToast('Não foi possível ler os textos'); return; }
@@ -193,7 +200,7 @@
     });
     if (!entradas.length && !Object.keys(dados).length) { showToast('Ainda não há nada para guardar'); return; }
     const nome = `entre-mundos-escrita-${new Date().toISOString().slice(0, 10)}.txt`;
-    const ficheiro = new File([JSON.stringify({ versao: 2, textos: entradas, dados }, null, 2)], nome, { type: 'text/plain' });
+    const ficheiro = new File([JSON.stringify({ versao: 2, textos: entradas, dados, audios: await (audios || AUDIO.exportar(listaCartas())) }, null, 2)], nome, { type: 'text/plain' });
     if (navigator.canShare && navigator.canShare({ files: [ficheiro] })) {
       try { await navigator.share({ files: [ficheiro] }); return; }
       catch (e) { if (e.name === 'AbortError') return; }
@@ -228,6 +235,7 @@
       });
       if (!gravar([...porId.values()])) throw new Error('espaço');
       if (lido.dados) juntarOutras(lido.dados);
+      if (lido.audios) await AUDIO.importar(lido.audios);
       abrir(null);
       desenhar();
       showToast('Cópia reposta ✦');
