@@ -976,3 +976,14 @@ body { font-weight: 500; -webkit-font-smoothing: antialiased; }
 #caminhoNiveis .paginas-link { font-size: 11px; }
 .opcoes .pill, .obra .pill, .folha-dia .pill, .actions .pill, .precisas .pill, #cartaAviso { font-size: 12px; letter-spacing: .08em; }
 .carta-tipos .pill { letter-spacing: .02em; }
+
+/* Envelope abre devagar */
+.envelope { transition: margin 1s ease; }
+.env-folha { transition: transform 1.3s ease 1.1s; }
+.env-aba { transition: transform 1.1s ease .4s; }
+.env-selo { transition: opacity .7s ease, transform .7s ease; }
+/* Carta a alguém */
+#cartaPara { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid rgba(59,42,20,.35); color: inherit; font: 20px var(--manuscrita, 'Dancing Script', cursive); padding: 6px 2px; margin-bottom: 8px; }
+#cartaPara::placeholder { color: rgba(59,42,20,.55); }
+#cartaPara[hidden], #cartaData[hidden], .carta-datas[hidden], .folha-dia h3[hidden], .folha-dia .nota[hidden] { display: none; }
+.pill.enviar:disabled { opacity: .5; }
