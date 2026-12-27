@@ -194,7 +194,7 @@
     if (!ecra.classList.contains('fechado')) return;
     /* vibração: no Android por aqui; no iPhone vem do interruptor tocado com o dedo */
     if (navigator.vibrate) navigator.vibrate(18);
-    const antes = livro.getBoundingClientRect();
+    const antes = livro.querySelector('.livro-capa').getBoundingClientRect();
     /* nova página: usa o mesmo sorteio do Oráculo, sem repetições seguidas */
     document.getElementById('newOracleBtn').click();
     texto.textContent = frases[oraculoShuffled[oraculoIndex]];
@@ -215,13 +215,24 @@
     pagina.parentNode.append(capa);
     pagina.classList.add('com-luz');
     aVirar = true;
+    ecra.classList.add('a-abrir-livro');
+    /* A página e a capa crescem juntas, do tamanho do livro para o da página,
+       para a página nunca aparecer maior por trás da capa */
+    const folhas = pagina.parentNode;
+    folhas.style.transformOrigin = `${pagina.offsetLeft}px ${pagina.offsetTop}px`;
     const noLivro = `translate(${antes.left - depois.left}px, ${antes.top - depois.top}px) scale(${antes.width / depois.width}, ${antes.height / depois.height})`;
+    const tempo = { duration: 1100, easing: 'cubic-bezier(.4,.1,.4,1)' };
+    const crescer = folhas.animate([
+      { transform: noLivro },
+      { transform: 'none', offset: 0.6 },
+      { transform: 'none' },
+    ], tempo);
     const animacao = capa.animate([
-      { transform: `${noLivro} rotateY(0deg)`, opacity: 1 },
-      { transform: 'translate(0px, 0px) scale(1, 1) rotateY(-25deg)', opacity: 1, offset: 0.35 },
-      { transform: 'translate(0px, 0px) scale(1, 1) rotateY(-105deg)', opacity: 0 },
-    ], { duration: 1100, easing: 'cubic-bezier(.4,.1,.4,1)', fill: 'forwards' });
-    const acabar = () => { capa.remove(); pagina.classList.remove('com-luz'); aVirar = false; };
+      { transform: 'rotateY(0deg)', opacity: 1 },
+      { transform: 'rotateY(-60deg)', opacity: 1, offset: 0.6 },
+      { transform: 'rotateY(-105deg)', opacity: 0 },
+    ], { ...tempo, fill: 'forwards' });
+    const acabar = () => { ecra.classList.remove('a-abrir-livro'); crescer.cancel(); capa.remove(); pagina.classList.remove('com-luz'); aVirar = false; };
     animacao.onfinish = acabar;
     animacao.oncancel = acabar;
   }
