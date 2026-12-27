@@ -62,21 +62,32 @@
     </section>
   </main>
 
+  <main class="screen" id="biblioteca">
+    <header class="section-header">BIBLIOTECA DA ALMA</header>
+    <p class="section-subtitle">Caminhos para regressares a ti.</p>
+    <div class="estantes"><button data-estante="descobrir">DESCOBRIR</button><button data-estante="curso">EM CURSO</button><button data-estante="concluidos">CONCLUÍDOS</button></div>
+    <div id="bibliotecaLista"></div>
+    <button id="caminhoTextos" class="paginas-link">✎ OS MEUS TEXTOS E CÓPIA DE SEGURANÇA</button>
+  </main>
+
+  <main class="screen" id="percurso"></main>
+
   <main class="screen" id="caminho">
+    <button id="caminhoBiblioteca" class="paginas-link">← BIBLIOTECA</button>
     <header class="section-header">RECUPERAR A CALMA</header>
     <p class="section-subtitle">Um caminho de 7 dias.</p>
     <div id="caminhoTrilho"></div>
     <p id="caminhoEstado" aria-live="polite"></p>
     <article id="caminhoDia"></article>
     <section id="caminhoExtras"></section>
-    <button id="caminhoTextos" class="paginas-link">✎ OS MEUS TEXTOS E CÓPIA DE SEGURANÇA</button>
     <button id="caminhoRecomecar" class="paginas-link" hidden>RECOMEÇAR O CAMINHO</button>
-    <p class="small-meta dim caminho-aviso">Se passar um dia sem concluíres, voltas à última etapa. Este caminho acompanha-te, mas não substitui ajuda profissional.</p>
+    <p class="small-meta dim caminho-aviso">Um dia novo abre por cada dia, sem penalizações. Este caminho acompanha-te, mas não substitui ajuda profissional.</p>
   </main>
 
   <!-- RESPIRAÇÃO -->
 
   <main class="screen" id="respiracao">
+    <button class="paginas-link volta-percurso">← VOLTAR AO MEU DIA</button>
     <header class="section-header">RESPIRAÇÃO</header>
     <div class="pausa-troca"><button class="pill gold" data-pausa="respiracao" aria-pressed="true">RESPIRAR</button><button class="pill" data-pausa="silencio" aria-pressed="false">SILÊNCIO</button></div>
     <p class="section-subtitle">Sente. Respira. Confia.</p>
@@ -84,7 +95,7 @@
       <span id="breathStage">INSPIRA<br><strong>4s</strong></span>
     </div>
     <p class="small-meta">4 • 4 • 6</p>
-    <p class="small-meta dim" id="cycleCount">5 CICLOS</p>
+    <p class="small-meta dim" id="cycleCount">3 CICLOS</p>
     <div class="actions stack">
       <button id="startBreathBtn" class="pill gold">COMEÇAR</button>
       <button id="resetBreathBtn" class="pill">REINICIAR</button>
@@ -129,6 +140,7 @@
   <!-- SILÊNCIO -->
 
   <main class="screen" id="silencio">
+    <button class="paginas-link volta-percurso">← VOLTAR AO MEU DIA</button>
     <header class="section-header">SILÊNCIO</header>
     <div class="pausa-troca"><button class="pill" data-pausa="respiracao" aria-pressed="false">RESPIRAR</button><button class="pill gold" data-pausa="silencio" aria-pressed="true">SILÊNCIO</button></div>
     <p class="section-subtitle">Encontra-te no silêncio.<br>Volta para ti.</p>
@@ -173,11 +185,12 @@
   <!-- ESCRITA DA ALMA -->
 
   <main class="screen" id="escrita">
-    <button id="escritaVoltar" class="paginas-link">← VOLTAR AOS CAMINHOS</button>
+    <button id="escritaVoltar" class="paginas-link">← VOLTAR</button>
     <header class="section-header">ESCRITA DA ALMA</header>
     <p class="section-subtitle">Um espaço só teu.</p>
     <textarea id="escritaTexto" placeholder="Escreve o que sentes..." aria-label="O teu texto"></textarea>
     <p id="escritaEstado" aria-live="polite"></p>
+    <button id="escritaContinuar" class="pill gold">GUARDAR E VOLTAR AO DIA ✦</button>
     <div class="escrita-botoes">
       <button class="pill gold" id="escritaNovo">NOVO TEXTO</button>
       <button class="pill" id="escritaApagar" hidden>APAGAR</button>
@@ -198,7 +211,7 @@
     <button class="nav-item active" data-tab="mensagem">
       <span class="icon">●</span><span>MENSAGEM</span>
     </button>
-    <button class="nav-item" data-tab="caminho" id="caminhoBtn">
+    <button class="nav-item" data-tab="biblioteca" id="caminhoBtn">
       <span class="icon"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 18c9-2 9-4 4-7s-2-5 5-6"/><circle cx="16" cy="4.5" r="2"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg></span><span>CAMINHOS</span>
     </button>
     <button class="nav-item" data-tab="oraculo">
@@ -217,7 +230,7 @@
 <!-- Cycle done overlay -->
 
 <div class="cycle-done" id="cycleDone">
-  <p>CICLO COMPLETO<br>✦<br>Bem feito.</p>
+  <p id="cycleTexto">CICLO COMPLETO<br>✦<br>Bem feito.</p>
   <button class="pill gold" id="closeCycleBtn">FECHAR</button>
 </div>
 
@@ -239,6 +252,8 @@
 <script src="js/afirmacao.js"></script>
 <script src="data/caminhos.js"></script>
 <script src="js/caminho.js"></script>
+<script src="data/percursos.js"></script>
+<script src="js/biblioteca.js"></script>
 <script src="js/offline.js"></script>
 
 </body>

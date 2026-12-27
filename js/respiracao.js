@@ -4,7 +4,7 @@
 let breathTimer = null;
 let breathRunning = false;
 let currentCycle = 0;
-const totalCycles = 5;
+const totalCycles = 3;
 const phases = [
   { label: 'INSPIRA', secs: 4, class: 'expanding' },
   { label: 'RETÉM',   secs: 4, class: 'holding' },
@@ -61,7 +61,7 @@ function resetBreath() {
   countdown = phases[0].secs;
   breathOrb.className = 'breath-orb';
   breathStage.innerHTML = `INSPIRA<br><strong>4s</strong>`;
-  cycleCountEl.textContent = '5 CICLOS';
+  cycleCountEl.textContent = `${totalCycles} CICLOS`;
 }
 
 document.getElementById('startBreathBtn').addEventListener('click', startBreath);

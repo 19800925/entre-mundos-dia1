@@ -824,3 +824,52 @@ html, body, .app-shell { height: 100vh; }
 
 #escritaVoltar { margin: 8px auto 0; }
 #caminho #caminhoTextos { flex-shrink: 0; }
+
+/* ── Biblioteca da Alma ── */
+#biblioteca > *, #percurso > * { flex-shrink: 0; }
+.estantes { display: flex; gap: 4px; margin: 10px auto 6px; border-bottom: 1px solid rgba(201,168,76,0.25); }
+.estantes button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--dim); font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.16em; padding: 12px 10px; cursor: pointer; }
+.estantes button.ativo { color: var(--gold); border-bottom-color: var(--gold); }
+#bibliotecaLista { width: 100%; max-width: 380px; padding: 8px 20px; text-align: center; }
+.precisas h3, .folha-dia h3 { font-family: 'Cinzel', serif; font-size: 10px; font-weight: 400; letter-spacing: 0.22em; color: var(--gold); margin: 20px 0 10px; }
+.precisas .opcoes { display: grid; gap: 8px; }
+.precisas .pill { width: 100%; min-width: 0; height: 40px; }
+.obra { margin: 18px 0; padding: 22px 18px; border: 1px solid rgba(201,168,76,0.3); border-radius: 22px; background: linear-gradient(180deg, rgba(44,34,92,0.45), rgba(12,18,48,0.6)); }
+.obra.sugerida { border-color: var(--gold); box-shadow: 0 0 26px rgba(201,168,76,0.28); }
+.obra img { width: 112px; height: 112px; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.55)); }
+.obra h2 { font-family: 'Cinzel', serif; font-weight: 400; font-size: 17px; letter-spacing: 0.06em; color: var(--text); margin: 10px 0 6px; }
+.obra .selo, .obra .duracao { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 8px; }
+.obra .descricao { font-style: italic; font-size: 17px; line-height: 1.45; }
+.obra .objetivo { font-size: 14px; line-height: 1.5; opacity: 0.7; margin: 8px 0 14px; }
+.obra .breve, .nota { font-size: 13px; line-height: 1.5; opacity: 0.6; margin: 8px 0; text-align: center; }
+.vazio, .filosofia { font-style: italic; font-size: 16px; line-height: 1.5; opacity: 0.8; margin: 34px 6px; }
+.barra { height: 5px; margin: 4px 14px 10px; border-radius: 3px; background: rgba(232,223,192,0.15); overflow: hidden; }
+.barra span { display: block; height: 100%; background: var(--gold); }
+.passos-dias { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 16px; }
+.passos-dias button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.4); background: none; color: var(--text); cursor: pointer; }
+.passos-dias button.feito { color: var(--gold); }
+.passos-dias button.aberto { border-color: var(--gold); box-shadow: 0 0 14px rgba(201,168,76,0.6); }
+.passos-dias button:disabled { opacity: 0.3; cursor: default; }
+.folha-dia { width: calc(100% - 32px); max-width: 360px; margin: 8px auto; padding: 22px 18px; border: 1px solid rgba(201,168,76,0.3); border-radius: 22px; background: rgba(12,18,48,0.55); text-align: center; font-size: 16px; line-height: 1.6; }
+.folha-dia h2 { font-family: 'Cinzel', serif; font-weight: 400; font-size: 14px; letter-spacing: 0.14em; color: var(--gold-light); }
+.folha-dia .mensagem, .folha-dia .fecho { font-style: italic; font-size: 19px; line-height: 1.5; }
+.folha-dia .pergunta { font-size: 18px; color: var(--gold-light); }
+.folha-dia .fecho { margin: 18px 0; }
+.folha-dia .pill { display: block; margin: 12px auto 4px; min-width: 0; padding: 0 22px; }
+.folha-dia .pill:disabled { opacity: 0.35; cursor: default; }
+.folha-dia textarea { width: 100%; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 1px solid rgba(201,168,76,0.35); background: rgba(5,8,24,0.6); color: var(--text); font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; }
+.fim-simbolo { width: 160px; height: 160px; margin: 6px auto; filter: drop-shadow(0 0 24px rgba(201,168,76,0.45)); }
+.fim-mensagem { font-style: italic; font-size: 20px; line-height: 1.5; max-width: 320px; margin: 10px 20px; text-align: center; }
+#caminhoBiblioteca { margin: 8px auto 0; }
+
+/* A escrever a partir da jornada: só o texto e o regresso ao dia */
+#escrita:not(.da-jornada) #escritaContinuar { display: none; }
+#escrita.da-jornada #escritaContinuar { min-width: 0; padding: 0 24px; margin: 10px auto; flex-shrink: 0; }
+#escrita.da-jornada #escritaEstado ~ *:not(#escritaContinuar) { display: none; }
+
+#caminhoDia textarea { width: 100%; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 1px solid rgba(201,168,76,0.35); background: rgba(5,8,24,0.6); color: var(--text); font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; }
+#caminhoGuardar { min-width: 0; padding: 0 18px; }
+
+.volta-percurso { display: none; flex-shrink: 0; margin: 4px auto 0; }
+body.de-percurso .volta-percurso { display: block; }
+.folha-dia .resposta { font-style: italic; color: var(--gold-light); white-space: pre-wrap; }
