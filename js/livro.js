@@ -4,11 +4,9 @@
 (() => {
   const ecra = document.getElementById('oraculo');
   const livro = document.getElementById('livro');
-  let aEspera = null;
 
   function fechar() {
-    clearTimeout(aEspera);
-    livro.classList.remove('a-abrir');
+    ecra.querySelectorAll('.capa-a-abrir').forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
     ecra.classList.add('fechado');
   }
 
@@ -191,20 +189,41 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); virar(); }
   });
 
+  /* A capa abre por cima da própria página, que já tem a mensagem: não há página em branco */
   function abrir() {
-    if (livro.classList.contains('a-abrir')) return;
+    if (!ecra.classList.contains('fechado')) return;
     /* vibração: no Android por aqui; no iPhone vem do interruptor tocado com o dedo */
     if (navigator.vibrate) navigator.vibrate(18);
+    const antes = livro.getBoundingClientRect();
     /* nova página: usa o mesmo sorteio do Oráculo, sem repetições seguidas */
     document.getElementById('newOracleBtn').click();
-    livro.classList.add('a-abrir');
-    const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    aEspera = setTimeout(() => {
-      ecra.classList.remove('fechado');
-      livro.classList.remove('a-abrir');
-      ecra.scrollTo({ top: 0 });
-      window.registarPagina(texto.textContent);
-    }, semAnimacao ? 250 : 1500);
+    texto.textContent = frases[oraculoShuffled[oraculoIndex]];
+    ecra.classList.remove('fechado');
+    ecra.scrollTo({ top: 0 });
+    window.registarPagina(texto.textContent);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const depois = pagina.getBoundingClientRect();
+    const capa = document.createElement('img');
+    capa.src = 'capa-livro.webp';
+    capa.alt = '';
+    capa.className = 'capa-a-abrir';
+    Object.assign(capa.style, {
+      left: `${pagina.offsetLeft}px`, top: `${pagina.offsetTop}px`,
+      width: `${pagina.offsetWidth}px`, height: `${pagina.offsetHeight}px`,
+    });
+    pagina.parentNode.append(capa);
+    pagina.classList.add('com-luz');
+    aVirar = true;
+    const noLivro = `translate(${antes.left - depois.left}px, ${antes.top - depois.top}px) scale(${antes.width / depois.width}, ${antes.height / depois.height})`;
+    const animacao = capa.animate([
+      { transform: `${noLivro} rotateY(0deg)`, opacity: 1 },
+      { transform: 'translate(0px, 0px) scale(1, 1) rotateY(-25deg)', opacity: 1, offset: 0.35 },
+      { transform: 'translate(0px, 0px) scale(1, 1) rotateY(-105deg)', opacity: 0 },
+    ], { duration: 1100, easing: 'cubic-bezier(.4,.1,.4,1)', fill: 'forwards' });
+    const acabar = () => { capa.remove(); pagina.classList.remove('com-luz'); aVirar = false; };
+    animacao.onfinish = acabar;
+    animacao.oncancel = acabar;
   }
 
   livro.addEventListener('click', abrir);
