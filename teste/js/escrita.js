@@ -143,11 +143,11 @@
   });
 
   /* O resto que a cópia leva: favoritos, histórico, check-in e caminho */
-  const OUTRAS = ['entreMundosTeste.favs.v1', 'entreMundosTeste.paginas.v1', 'entreMundosTeste.checkin.v1', 'entreMundosTeste.caminho.v1', 'entreMundosTeste.biblioteca.v1'];
+  const OUTRAS = ['entreMundosTeste.favs.v1', 'entreMundosTeste.paginas.v1', 'entreMundosTeste.checkin.v1', 'entreMundosTeste.caminho.v1', 'entreMundosTeste.biblioteca.v1', 'entreMundosTeste.caminho2.v1'];
   const unicos = (lista, chave) => [...new Map(lista.map((x) => [chave(x), x])).values()];
 
   function juntarOutras(dados) {
-    const [FAVS, PAGINAS, CHECKIN, CAMINHO, BIBLIOTECA] = OUTRAS;
+    const [FAVS, PAGINAS, CHECKIN, CAMINHO, BIBLIOTECA, CAMINHO2] = OUTRAS;
     const juntar = {
       [BIBLIOTECA]: (aqui, copia) => {
         const todos = { ...(aqui || {}) };
@@ -172,6 +172,7 @@
         };
       },
     };
+    juntar[CAMINHO2] = juntar[CAMINHO];
     OUTRAS.forEach((c) => {
       if (!dados[c]) return;
       localStorage.setItem(c, JSON.stringify(juntar[c](JSON.parse(localStorage.getItem(c)), dados[c])));

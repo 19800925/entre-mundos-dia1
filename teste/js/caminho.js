@@ -2,7 +2,12 @@
    CAMINHOS DE REGRESSO A TI · Recuperar a calma (guardado só neste telemóvel)
 ══════════════════════════════════ */
 (() => {
-  const CHAVE = 'entreMundosTeste.caminho.v1';
+  const NIVEIS = {
+    1: { chave: 'entreMundosTeste.caminho.v1', dias: caminhoCalma, medalhas: medalhasCalma, final: perguntaFinal, img: 'medalha', nome: 'Recuperar a calma', fundo: '', legenda: 'Um caminho de 7 dias.' },
+    2: { chave: 'entreMundosTeste.caminho2.v1', dias: caminhoCalma2, medalhas: medalhasCalma2, final: perguntaFinal2, img: 'medalha2', nome: 'Recuperar a calma · Nível 2', fundo: "url('caminho-fundo-2.webp')", legenda: 'Nível 2: a calma nos momentos difíceis.' },
+  };
+  let nivel = 1;
+  const N = () => NIVEIS[nivel];
   const $ = (id) => document.getElementById(id);
   const ecra = $('caminho');
   const trilho = $('caminhoTrilho');
@@ -17,15 +22,55 @@
   /* feitos: data em que cada dia foi concluído. null se não for possível ler */
   function ler() {
     try {
-      const d = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+      const d = JSON.parse(localStorage.getItem(N().chave) || 'null');
       if (d === null) return vazio();
       return d && Array.isArray(d.feitos) ? { ...vazio(), ...d } : null;
     } catch (e) { return null; }
   }
 
   function gravar(d) {
-    try { localStorage.setItem(CHAVE, JSON.stringify(d)); return true; }
+    try { localStorage.setItem(N().chave, JSON.stringify(d)); return true; }
     catch (e) { showToast('Não foi possível guardar'); return false; }
+  }
+
+  /* O nível 2 abre depois de completar o primeiro */
+  const lerNivel = (n) => {
+    try { return JSON.parse(localStorage.getItem(NIVEIS[n].chave) || 'null') || {}; }
+    catch (e) { return {}; }
+  };
+  function nivel2Aberto() {
+    const um = lerNivel(1);
+    return !!(um.historico?.length || um.feitos?.length >= caminhoCalma.length || lerNivel(2).feitos?.length || window.EM_TESTE_NIVEL2);
+  }
+  if (lerNivel(2).feitos?.length) nivel = 2;
+
+  function mudarNivel(n) {
+    nivel = n;
+    entrar();
+  }
+
+  function desenharNiveis() {
+    const zona = $('caminhoNiveis');
+    zona.textContent = '';
+    $('caminhoLegenda').textContent = N().legenda;
+    trilho.style.backgroundImage = N().fundo;
+    if (nivel2Aberto()) {
+      [1, 2].forEach((n) => {
+        const b = novo('button', n === nivel ? 'pill gold' : 'pill', `NÍVEL ${n}`);
+        b.setAttribute('aria-pressed', n === nivel);
+        b.addEventListener('click', () => mudarNivel(n));
+        zona.append(b);
+      });
+    }
+    if (!window.EM_TESTE) return;
+    if (!nivel2Aberto()) {
+      const b = novo('button', 'paginas-link', 'TESTE: ABRIR O NÍVEL 2');
+      b.addEventListener('click', () => { window.EM_TESTE_NIVEL2 = true; mudarNivel(2); });
+      zona.append(b);
+    }
+    const t = novo('button', 'paginas-link', window.EM_TESTE_LIVRE ? 'TESTE: DIAS ABERTOS ✓' : 'TESTE: ABRIR O DIA SEGUINTE JÁ');
+    t.addEventListener('click', () => { window.EM_TESTE_LIVRE = !window.EM_TESTE_LIVRE; entrar(); });
+    zona.append(t);
   }
 
   /* Falhar um dia não faz perder progresso */
@@ -35,13 +80,13 @@
   function disponivel(i, d) {
     const n = d.feitos.length;
     if (i < n) return true;
-    return i === n && (d.voltou || d.feitos[n - 1] !== hoje());
+    return i === n && (window.EM_TESTE_LIVRE || d.voltou || d.feitos[n - 1] !== hoje());
   }
 
   /* A tarefa de hoje: escrever a reflexão e fazer a prática */
   function marcar(parte) {
     const d = ler();
-    if (!d || d.feitos.length >= caminhoCalma.length || !disponivel(d.feitos.length, d)) return;
+    if (!d || d.feitos.length >= N().dias.length || !disponivel(d.feitos.length, d)) return;
     const dia = d.feitos.length;
     if (d.tarefa.dia !== dia) d.tarefa = { dia };
     if (d.tarefa[parte]) return;
@@ -89,7 +134,7 @@
   /* A prática conta quando o exercício chega ao fim */
   const praticaDeHoje = () => {
     const d = ler();
-    return d && caminhoCalma[d.feitos.length];
+    return d && N().dias[d.feitos.length];
   };
   document.addEventListener('respiracao-completa', () => {
     if (praticaDeHoje()?.tipo === 'respiracao') marcar('pratica');
@@ -101,7 +146,7 @@
 
   function imagemMedalha(i) {
     const img = novo('img');
-    img.src = `medalha-${i + 1}.webp`;
+    img.src = `${N().img}-${i + 1}.webp`;
     img.alt = '';
     return img;
   }
@@ -124,7 +169,7 @@
   function festejar(novas) {
     if (!novas.length) return;
     const [i, ...resto] = novas;
-    const [nome, frase] = medalhasCalma[i];
+    const [nome, frase] = N().medalhas[i];
     const fundo = novo('div', 'festa');
     fundo.setAttribute('role', 'dialog');
     fundo.setAttribute('aria-label', `Medalha: ${nome}`);
@@ -142,14 +187,14 @@
     zona.append(novo('h3', '', 'AS TUAS MEDALHAS'));
     const grelha = novo('div', 'medalhas');
     const legenda = novo('p', 'medalha-legenda', 'Toca numa medalha para a conhecer.');
-    medalhasCalma.forEach(([nome, frase], i) => {
+    N().medalhas.forEach(([nome, frase], i) => {
       const ganha = d.medalhas.includes(i);
       const b = novo('button', ganha ? 'medalha' : 'medalha por-ganhar');
       b.setAttribute('aria-label', ganha ? nome : `${nome}, por conquistar`);
       b.append(imagemMedalha(i), novo('span', '', nome));
       b.addEventListener('click', () => {
         if (ganha) festejar([i]);
-        else legenda.textContent = i < caminhoCalma.length ? `Conclui o dia ${i + 1} para a conquistar.` : 'Completa os sete dias para a conquistar.';
+        else legenda.textContent = i < N().dias.length ? `Conclui o dia ${i + 1} para a conquistar.` : 'Completa os sete dias para a conquistar.';
       });
       grelha.append(b);
     });
@@ -157,15 +202,20 @@
     if (!d.historico.length) return;
     zona.append(novo('h3', '', 'CAMINHOS CONCLUÍDOS'));
     const data = (x) => new Date(x).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
-    d.historico.forEach((h) => zona.append(novo('p', 'caminho-feito', `Recuperar a calma · ${data(h.inicio)} a ${data(h.fim)}`)));
+    d.historico.forEach((h) => zona.append(novo('p', 'caminho-feito', `${N().nome} · ${data(h.inicio)} a ${data(h.fim)}`)));
   }
 
   function desenharFinal() {
-    cartao.append(novo('h3', 'final', 'REFLEXÃO FINAL'), novo('p', '', perguntaFinal));
+    cartao.append(novo('h3', 'final', 'REFLEXÃO FINAL'), novo('p', '', N().final));
     const b = novo('button', 'pill', 'ESCREVER');
-    b.addEventListener('click', () => escrever(perguntaFinal, false));
+    b.addEventListener('click', () => escrever(N().final, false));
     cartao.append(b);
-    mostrarResposta(perguntaFinal);
+    mostrarResposta(N().final);
+    if (nivel === 1) {
+      const c = novo('button', 'pill gold', 'CONTINUAR PARA O NÍVEL 2 ✦');
+      c.addEventListener('click', () => mudarNivel(2));
+      cartao.append(c);
+    }
   }
 
   /* A reflexão de hoje escreve-se no próprio dia e fica nos textos, como sempre */
@@ -236,7 +286,7 @@
   }
 
   function desenharDia(estadoAtual) {
-    const d = caminhoCalma[aberto];
+    const d = N().dias[aberto];
     const emCurso = aberto === estadoAtual.feitos.length;
     const tarefa = estadoAtual.tarefa.dia === aberto ? estadoAtual.tarefa : {};
     const titulo = (nome, feito) => novo('h3', '', emCurso && feito ? `${nome} ✓` : nome);
@@ -274,8 +324,8 @@
       const atual = ler();
       if (!atual || atual.feitos.length !== aberto) return;
       const feitos = [...atual.feitos, hoje()];
-      const completo = feitos.length === caminhoCalma.length;
-      const novas = [aberto, ...(completo ? [caminhoCalma.length] : [])].filter((m) => !atual.medalhas.includes(m));
+      const completo = feitos.length === N().dias.length;
+      const novas = [aberto, ...(completo ? [N().dias.length] : [])].filter((m) => !atual.medalhas.includes(m));
       const inicio = atual.inicio || feitos[0];
       const historico = completo ? [{ inicio, fim: hoje() }, ...atual.historico] : atual.historico;
       if (!gravar({ feitos, voltou: false, tarefa: {}, medalhas: [...atual.medalhas, ...novas], historico, inicio })) return;
@@ -302,7 +352,7 @@
       `<path d="${troco(i)}" class="${i < d.feitos.length ? 'andado' : 'por-andar'}"/>`).join('');
     trilho.innerHTML = `<svg viewBox="0 0 360 520" aria-hidden="true">
       <path class="partida" d="M180 520 V480"/>${linhas}</svg>`;
-    caminhoCalma.forEach((dia, i) => {
+    N().dias.forEach((dia, i) => {
       const [x, y] = PONTOS[i];
       const b = novo('button', 'passo', i < d.feitos.length ? '' : String(i + 1));
       if (i < d.feitos.length) b.append(imagemMedalha(i));
@@ -322,17 +372,18 @@
 
   function desenhar() {
     const d = atualizar();
+    desenharNiveis();
     trilho.textContent = '';
     cartao.textContent = '';
     if (!d) { estado.textContent = 'Não foi possível ler o teu caminho.'; return; }
     const n = d.feitos.length;
     desenharTrilho(d);
-    if (n >= caminhoCalma.length) estado.textContent = 'Completaste o caminho ✦ Podes rever qualquer dia.';
+    if (n >= N().dias.length) estado.textContent = 'Completaste o caminho ✦ Podes rever qualquer dia.';
     else if (!disponivel(n, d)) estado.textContent = `Dia ${n} concluído ✦ O dia ${n + 1} abre amanhã.`;
     else estado.textContent = n ? `Segue para o dia ${n + 1}.` : 'Um passo por dia, cerca de cinco minutos.';
     recomecar.hidden = !n;
     if (disponivel(aberto, d)) desenharDia(d);
-    if (n >= caminhoCalma.length && aberto === caminhoCalma.length - 1) desenharFinal();
+    if (n >= N().dias.length && aberto === N().dias.length - 1) desenharFinal();
     desenharExtras(d);
   }
 
@@ -340,7 +391,7 @@
   function entrar() {
     const d = atualizar() || vazio();
     const n = d.feitos.length;
-    aberto = n < caminhoCalma.length && disponivel(n, d) ? n : Math.max(n - 1, 0);
+    aberto = n < N().dias.length && disponivel(n, d) ? n : Math.max(n - 1, 0);
     document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
     ecra.classList.add('active');
     desenhar();
@@ -354,7 +405,7 @@
     if (passo) ecra.scrollTop = Math.max(0, trilho.offsetTop + passo.offsetTop - ecra.clientHeight * 0.55);
   }
 
-  document.addEventListener('abrir-calma', entrar);
+  document.addEventListener('abrir-calma', (e) => { if (e.detail) nivel = e.detail; entrar(); });
   /* A Escrita volta ao sítio de onde se veio: a Calma ou a Biblioteca */
   let voltarPara = 'caminho';
   $('escritaVoltar').addEventListener('click', () => {
