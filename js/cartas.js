@@ -54,6 +54,7 @@
   let escolhido = 'futuro';
   let dataEscolhida = '';
   let modo = 'escrever';
+  let vista = 'menu'; /* menu, escrever, arquivo ou alguem */
 
   const emDias = (n) => {
     const d = new Date();
@@ -274,7 +275,7 @@
       if (falada) voz.limpar(); else rascunho('');
       dataEscolhida = '';
       showToast(abre ? 'Carta selada ✦' : 'Carta guardada no envelope ✦');
-      desenhar();
+      ir('arquivo'); /* mostra o envelope acabado de fechar */
     }
 
     atualizar();
@@ -306,44 +307,70 @@
     return a;
   }
 
+  /* Os três cartões do menu das cartas */
+  function escolha(id, titulo, frase, texto, destino, extra) {
+    const c = novo('article', 'folha-dia carta-escolha');
+    if (extra) c.append(extra);
+    const b = botao(texto, 'pill gold', () => ir(destino));
+    b.id = id;
+    c.append(novo('h3', '', titulo), novo('p', 'nota', frase), b);
+    return c;
+  }
+
+  function resumo(lista) {
+    if (!lista.length) return 'Ainda não há cartas.';
+    const proxima = lista.filter((c) => !chegou(c)).map((c) => c.abre).sort()[0];
+    const n = lista.length === 1 ? '1 guardada' : `${lista.length} guardadas`;
+    return proxima ? `${n} · a próxima abre a ${porExtenso(proxima)}` : n;
+  }
+
   function desenhar(aberta) {
     AUDIO.parar();
     ecra.textContent = '';
-    ecra.append(botao('← BIBLIOTECA', 'paginas-link', () => $('caminhoBtn').click()),
-      novo('header', 'section-header', 'CARTA PARA MIM'),
-      novo('p', 'nota', 'Guardada só neste telemóvel.'));
+    const titulos = { menu: 'CARTAS', escrever: 'CARTA PARA MIM', arquivo: 'AS MINHAS CARTAS', alguem: 'PARA ALGUÉM' };
+    if (vista !== 'menu') ecra.append(botao('← CARTAS', 'paginas-link', () => ir('menu')));
+    ecra.append(novo('header', 'section-header', titulos[vista]));
     const lista = ler();
-    if (!lista) ecra.append(novo('p', 'nota', 'Não foi possível ler as cartas.'));
-    else {
-      /* primeiro o que chegou hoje por abrir, depois escrever, depois o arquivo */
-      const porAbrir = (c) => c.abre && chegou(c) && (!c.lida || c.id === aberta);
-      const recentes = [...lista].sort((a, b) => b.criada - a.criada);
+    const recentes = [...(lista || [])].sort((a, b) => b.criada - a.criada);
+    /* o que chegou e está por abrir aparece logo no menu */
+    const porAbrir = (c) => c.abre && chegou(c) && (!c.lida || c.id === aberta);
+    if (!lista && vista !== 'alguem') ecra.append(novo('p', 'nota', 'Não foi possível ler as cartas.'));
+    if (vista === 'menu') {
+      ecra.append(novo('p', 'nota', 'Palavras para ti e para quem gostas.'));
       recentes.filter(porAbrir).forEach((c) => ecra.append(cartao(c, aberta)));
-      ecra.append(formulario(), paraAlguem());
-      if (recentes.some((c) => !porAbrir(c))) ecra.append(novo('h3', 'carta-arquivo', 'AS TUAS CARTAS'));
-      recentes.filter((c) => !porAbrir(c)).forEach((c) => ecra.append(cartao(c, aberta)));
+      const env = criarEnvelope();
+      env.addEventListener('click', () => ir('escrever'));
+      ecra.append(escolha('irEscrever', 'ESCREVER-ME UMA CARTA', 'Escreve ou fala. Abre quando quiseres.', 'COMEÇAR ✦', 'escrever', env),
+        escolha('irArquivo', 'AS MINHAS CARTAS', resumo(recentes), 'VER O ARQUIVO', 'arquivo'),
+        escolha('irAlguem', 'UMA CARTA PARA ALGUÉM', 'Ao acaso, em envelope fechado.', 'ENVIAR ✦', 'alguem'));
+    } else if (vista === 'escrever') {
+      ecra.append(novo('p', 'nota', 'Guardada só neste telemóvel.'));
+      if (lista) ecra.append(formulario());
+    } else if (vista === 'arquivo') {
+      ecra.append(novo('p', 'nota', 'Guardadas só neste telemóvel.'));
+      if (lista && !recentes.length) ecra.append(novo('p', 'nota', 'Ainda não há cartas.'));
+      recentes.forEach((c) => ecra.append(cartao(c, aberta)));
+    } else {
+      ecra.append(paraAlguem());
     }
     atualizarAviso();
   }
 
-  function mostrar() {
+  function ir(destino) {
+    vista = destino;
     desenhar();
-    document.querySelectorAll('.screen').forEach((e) => e.classList.remove('active'));
-    ecra.classList.add('active');
     ecra.scrollTop = 0;
   }
 
-  $('cartasBtn').addEventListener('click', mostrar);
+  const separador = document.querySelector('.nav-item[data-tab="cartas"]');
+  separador.addEventListener('click', () => ir('menu'));
+  aviso.addEventListener('click', () => separador.click());
   /* sair do ecrã pára a gravação e o som */
   new MutationObserver(() => {
     if (ecra.classList.contains('active')) return;
     AUDIO.parar();
     ecra.querySelectorAll('audio').forEach((a) => a.pause());
   }).observe(ecra, { attributes: true, attributeFilter: ['class'] });
-  aviso.addEventListener('click', () => {
-    document.querySelector('#caminhoBtn').click();
-    mostrar();
-  });
   document.addEventListener('visibilitychange', atualizarAviso);
   atualizarAviso();
 })();
