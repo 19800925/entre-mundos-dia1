@@ -227,7 +227,7 @@
     const porFazer = atual && dia === n && dia < p.duracao;
     const d = p.dias[dia];
     pagina.textContent = '';
-    pagina.append(botao('← BIBLIOTECA', 'paginas-link', () => Router.voltar('#/caminhos')),
+    pagina.append(botao('← BIBLIOTECA', 'paginas-link', () => Router.ir('#/caminhos')),
       novo('header', 'section-header', p.nome.toUpperCase()));
 
     const passos = novo('div', 'passos-dias');
@@ -345,7 +345,7 @@
     const img = novo('img', 'fim-simbolo');
     img.src = p.simbolo;
     img.alt = '';
-    pagina.append(botao('← BIBLIOTECA', 'paginas-link', () => Router.voltar('#/caminhos')), img,
+    pagina.append(botao('← BIBLIOTECA', 'paginas-link', () => Router.ir('#/caminhos')), img,
       novo('header', 'section-header', p.nome.toUpperCase()),
       novo('p', 'fim-mensagem', `«${p.final || 'Sete passos, um caminho inteiro. Volta a ele sempre que precisares.'}»`));
     const c = novo('article', 'folha-dia');
@@ -409,5 +409,5 @@
   });
   $('closeCycleBtn').addEventListener('click', () => { $('cycleDone').classList.remove('show'); voltar(); });
   document.querySelectorAll('.volta-percurso').forEach((b) => b.addEventListener('click', voltar));
-  $('caminhoBiblioteca').addEventListener('click', () => Router.voltar('#/caminhos'));
+  $('caminhoBiblioteca').addEventListener('click', () => Router.ir('#/caminhos'));
 })();
