@@ -873,3 +873,11 @@ html, body, .app-shell { height: 100vh; }
 .volta-percurso { display: none; flex-shrink: 0; margin: 4px auto 0; }
 body.de-percurso .volta-percurso { display: block; }
 .folha-dia .resposta { font-style: italic; color: var(--gold-light); white-space: pre-wrap; }
+
+/* ── Som de abertura ── */
+#mensagem { position: relative; }
+#somAbertura { position: absolute; top: 10px; right: 12px; z-index: 5; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; color: var(--gold); opacity: 0.7; }
+#somAbertura svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+#somAbertura .corte, #somAbertura.desligado .ondas { display: none; }
+#somAbertura.desligado .corte { display: inline; }
+#somAbertura.desligado { opacity: 0.45; }
