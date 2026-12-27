@@ -42,6 +42,7 @@
   <!-- MENSAGEM (home) -->
 
   <main class="screen active" id="mensagem">
+    <button class="apoio-atalho" data-apoio>♡ APOIO</button>
     <header class="hero">
       <h1>ENTRE<br>MUNDOS</h1>
       <div class="gold-line"><span></span></div>
@@ -70,6 +71,7 @@
     <p class="section-subtitle">Caminhos para regressares a ti.</p>
     <div class="estantes"><button data-estante="descobrir">DESCOBRIR</button><button data-estante="curso">EM CURSO</button><button data-estante="concluidos">CONCLUÍDOS</button></div>
     <div id="bibliotecaLista"></div>
+    <button class="paginas-link" data-apoio>♡ CONTACTOS DE APOIO</button>
     <button id="historicoBtn" class="paginas-link">◷ O MEU HISTÓRICO</button>
     <button id="caminhoTextos" class="paginas-link">✎ OS MEUS TEXTOS E CÓPIA DE SEGURANÇA</button>
   </main>
@@ -77,6 +79,34 @@
   <main class="screen" id="percurso"></main>
   <main class="screen" id="historico"></main>
   <main class="screen" id="cartas"></main>
+  <main class="screen" id="apoio">
+    <button id="apoioVoltar" class="paginas-link">← VOLTAR</button>
+    <header class="section-header">APOIO</header>
+    <p class="nota">Não tens de passar por isto sozinho ou sozinha. Pedir ajuda é um bom passo.</p>
+    <article class="folha-dia apoio-bloco">
+      <h3>EM PERIGO IMEDIATO</h3>
+      <div class="apoio-linha"><h4>Emergência</h4><p>24 horas</p><div><a class="pill" href="tel:112" aria-label="Ligar Emergência 112">✆ 112</a></div></div>
+    </article>
+    <article class="folha-dia apoio-bloco">
+      <h3>AJUDA A QUALQUER HORA</h3>
+      <div class="apoio-linha"><h4>Linha Nacional de Prevenção do Suicídio</h4><p>Gratuita · 24 horas, todos os dias</p><div><a class="pill" href="tel:1411" aria-label="Ligar Linha Nacional de Prevenção do Suicídio 1411">✆ 1411</a></div></div>
+      <div class="apoio-linha"><h4>SNS 24 · Aconselhamento psicológico</h4><p>24 horas · escolhe a opção 4</p><div><a class="pill" href="tel:808242424" aria-label="Ligar SNS 24 · Aconselhamento psicológico 808 24 24 24">✆ 808 24 24 24</a></div></div>
+    </article>
+    <article class="folha-dia apoio-bloco">
+      <h3>PARA CONVERSAR</h3>
+      <div class="apoio-linha"><h4>SOS Voz Amiga</h4><p>Todos os dias, 15h30 às 00h30</p><div><a class="pill" href="tel:213544545" aria-label="Ligar SOS Voz Amiga 213 544 545">✆ 213 544 545</a><a class="pill" href="tel:912802669" aria-label="Ligar SOS Voz Amiga 912 802 669">✆ 912 802 669</a><a class="pill" href="tel:963524660" aria-label="Ligar SOS Voz Amiga 963 524 660">✆ 963 524 660</a></div></div>
+      <div class="apoio-linha"><h4>Conversa Amiga</h4><p>15h às 22h</p><div><a class="pill" href="tel:808237327" aria-label="Ligar Conversa Amiga 808 237 327">✆ 808 237 327</a><a class="pill" href="tel:210027159" aria-label="Ligar Conversa Amiga 210 027 159">✆ 210 027 159</a></div></div>
+      <div class="apoio-linha"><h4>Telefone da Amizade</h4><p>16h às 23h</p><div><a class="pill" href="tel:228323535" aria-label="Ligar Telefone da Amizade 228 323 535">✆ 228 323 535</a></div></div>
+      <div class="apoio-linha"><h4>Voz de Apoio</h4><p>21h às 00h</p><div><a class="pill" href="tel:225506070" aria-label="Ligar Voz de Apoio 225 506 070">✆ 225 506 070</a></div></div>
+    </article>
+    <article class="folha-dia apoio-bloco">
+      <h3>ASSOCIAÇÃO</h3>
+      <div class="apoio-linha"><h4>ADEB · Depressão e doença bipolar</h4><p>Segunda a sexta, 10h às 13h e 14h às 18h</p><div><a class="pill" href="tel:218540740" aria-label="Ligar ADEB · Depressão e doença bipolar 218 540 740">✆ 218 540 740</a></div><a class="paginas-link" href="https://www.adeb.pt/contactos" target="_blank" rel="noopener">adeb.pt</a></div>
+    </article>
+    <p class="nota">A Entre Mundos não substitui o acompanhamento de um profissional de saúde. O custo das chamadas depende do teu tarifário.</p>
+    <p class="nota">Contactos confirmados em dezembro de 2026.</p>
+  </main>
+
 
   <main class="screen" id="caminho">
     <button id="caminhoBiblioteca" class="paginas-link">← BIBLIOTECA</button>
@@ -269,6 +299,7 @@
 <script src="js/envelope.js"></script>
 <script src="js/cartas.js"></script>
 <script src="js/assinatura.js"></script>
+<script src="js/apoio.js"></script>
 <script src="js/offline.js"></script>
 
 </body>
