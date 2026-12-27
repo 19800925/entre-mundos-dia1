@@ -122,6 +122,26 @@
     <p class="small-meta dim" style="margin-top:12px;padding:0 32px;">Respira. Fica. Não tens de fazer mais nada.</p>
   </main>
 
+  <!-- ESCRITA DA ALMA -->
+
+  <main class="screen" id="escrita">
+    <header class="section-header">ESCRITA DA ALMA</header>
+    <p class="section-subtitle">Um espaço só teu.</p>
+    <textarea id="escritaTexto" placeholder="Escreve o que sentes..." aria-label="O teu texto"></textarea>
+    <p id="escritaEstado" aria-live="polite"></p>
+    <div class="escrita-botoes">
+      <button class="pill gold" id="escritaNovo">NOVO TEXTO</button>
+      <button class="pill" id="escritaApagar" hidden>APAGAR</button>
+    </div>
+    <div id="escritaLista"></div>
+    <div class="escrita-botoes">
+      <button class="pill" id="escritaExportar">GUARDAR CÓPIA</button>
+      <button class="pill" id="escritaImportar">REPOR CÓPIA</button>
+      <input type="file" id="escritaFicheiro" accept=".txt,.json,text/plain,application/json" hidden />
+    </div>
+    <p class="small-meta dim" style="margin-top:12px;padding:0 32px;">Os textos ficam apenas neste telemóvel.</p>
+  </main>
+
   <!-- NAV -->
 
   <nav class="bottom-nav">
@@ -136,6 +156,9 @@
     </button>
     <button class="nav-item" data-tab="silencio">
       <span class="icon">◯</span><span>SILÊNCIO</span>
+    </button>
+    <button class="nav-item" data-tab="escrita">
+      <span class="icon">✎</span><span>ESCRITA</span>
     </button>
   </nav>
 </div>
@@ -160,6 +183,7 @@
 <script src="js/respiracao.js"></script>
 <script src="js/silencio.js"></script>
 <script src="js/mensagem-diaria.js"></script>
+<script src="js/escrita.js"></script>
 <script src="js/offline.js"></script>
 
 </body>
