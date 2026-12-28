@@ -64,6 +64,9 @@ final class Ponte: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDelega
         var comprado = false
         if case .verified(let t)? = await Transaction.currentEntitlement(for: produto), t.revocationDate == nil { comprado = true }
         let preco = (try? await Product.products(for: [produto]))?.first?.displayPrice ?? ""
+        #if TESTE_ABERTO
+        comprado = true // só nas versões de teste; nunca na versão enviada para a App Store
+        #endif
         return ["comprado": comprado, "preco": preco]
     }
 
