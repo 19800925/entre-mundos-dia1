@@ -3,7 +3,7 @@ import AVFoundation
 
 @main
 struct EntreMundosApp: App {
-    /// "escuro" (por defeito), "claro" ou "auto" (segue o iPhone); escolhido nas Definições
+    /// "escuro" (por defeito) ou "claro"; escolhido nas Definições
     @AppStorage("aparencia") private var aparencia = "escuro"
 
     init() {
@@ -15,7 +15,7 @@ struct EntreMundosApp: App {
             Ecra()
                 .ignoresSafeArea()
                 .background(Color("Fundo").ignoresSafeArea())
-                .preferredColorScheme(aparencia == "claro" ? .light : aparencia == "auto" ? nil : .dark)
+                .preferredColorScheme(aparencia == "claro" ? .light : .dark)
         }
     }
 }

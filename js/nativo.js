@@ -151,11 +151,15 @@
   const somNota = novo('p', 'nota');
   somNota.setAttribute('role', 'status');
 
-  /* aparência: escuro (o de sempre), claro "Pergaminho" ou automático, como o iPhone */
-  const claroNoIphone = window.matchMedia('(prefers-color-scheme: light)');
+  /* aparência: escuro (o de sempre) ou claro "Pergaminho" */
   let aparencia = 'escuro';
   try { aparencia = localStorage.getItem('entreMundos.aparencia') || 'escuro'; } catch (e) { /* fica escuro */ }
-  const opcoes = [['ESCURO', 'escuro'], ['CLARO', 'claro'], ['AUTOMÁTICO', 'auto']].map(([nome, modo]) => {
+  /* quem experimentou o antigo "Automático" fica com a cor que estava a ver */
+  if (aparencia === 'auto') {
+    aparencia = window.matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+    try { localStorage.setItem('entreMundos.aparencia', aparencia); } catch (e) { /* só não se lembra */ }
+  }
+  const opcoes = [['ESCURO', 'escuro'], ['CLARO', 'claro']].map(([nome, modo]) => {
     const b = botao(nome, 'pill', () => {
       aparencia = modo;
       try { localStorage.setItem('entreMundos.aparencia', modo); } catch (e) { /* só não se lembra */ }
@@ -171,9 +175,8 @@
       b.setAttribute('aria-pressed', sim);
     });
     await pedir('aparencia', { modo: aparencia });
-    document.body.classList.toggle('claro', aparencia === 'claro' || (aparencia === 'auto' && claroNoIphone.matches));
+    document.body.classList.toggle('claro', aparencia === 'claro');
   }
-  claroNoIphone.addEventListener('change', aplicarAparencia);
   aplicarAparencia();
   const escolha = novo('div', 'escolha-cor');
   escolha.append(...opcoes);
