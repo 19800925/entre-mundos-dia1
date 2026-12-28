@@ -1,0 +1,39 @@
+name: EntreMundos
+options:
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  EntreMundos:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: www
+        type: folder
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Entre Mundos
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: pt_PT
+        CFBundleLocalizations: [pt-PT]
+        UILaunchScreen:
+          UIColorName: Fundo
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: A Entre Mundos usa o microfone apenas quando escolhes gravar uma carta em voz. A gravação fica no teu iPhone.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pt.entremundos.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO

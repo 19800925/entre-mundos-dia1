@@ -142,7 +142,7 @@
       const dados = new URLSearchParams({ t: base64url(sorteada) });
       if (paraQuem.trim()) dados.set('p', paraQuem.trim());
       if (deQuem.trim()) dados.set('d', deQuem.trim());
-      const url = `${new URL('carta.html', location.href.split('#')[0])}#${dados}`;
+      const url = `${new URL('carta.html', window.EM_BASE || location.href.split('#')[0])}#${dados}`;
       const text = 'Tens uma carta à tua espera ✦';
       if (navigator.share) {
         try { await navigator.share({ text, url }); return; }

@@ -1076,3 +1076,8 @@ body.com-leitor .toast { bottom: calc(var(--nav-h) + env(safe-area-inset-bottom,
 body.com-leitor .screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 90px); }
 #mensagem.screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 12px); }
 @media (max-height: 600px) { #mensagem .hero { padding-bottom: 8px; } #mensagem .hero-eye { width: 60px; flex-shrink: 0; } }
+
+/* só na app de iPhone */
+.hora-lembrete { font: inherit; font-size: 20px; min-height: 44px; padding: 4px 16px; border-radius: 12px; border: 1px solid var(--gold-dim); background: #0d1233; color: var(--gold-light); color-scheme: dark; }
+body.nativo #somAbertura, body.nativo .apoio-topo { margin-top: env(safe-area-inset-top, 0px); }
+body.nativo .screen { padding-top: env(safe-area-inset-top, 0px); }
