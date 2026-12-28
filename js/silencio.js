@@ -31,12 +31,13 @@ function updateSilenceUI() {
   miniLeitor();
 }
 
-/* Leitor pequeno por cima do menu, para o silêncio continuar visível noutros ecrãs */
+/* Leitor pequeno por cima do menu, para o silêncio continuar visível noutros ecrãs (menos no Respirar) */
 function miniLeitor() {
   const mini = document.getElementById('miniSilencio');
   const emCurso = silenceRunning || (silenceLeft > 0 && silenceLeft < silenceTotal);
   const noEcra = document.getElementById('silencio').classList.contains('active');
-  mini.hidden = !emCurso || noEcra;
+  const noRespirar = document.getElementById('respiracao').classList.contains('active');
+  mini.hidden = !emCurso || noEcra || noRespirar;
   document.body.classList.toggle('com-leitor', !mini.hidden);
   document.getElementById('miniTempo').textContent = silenceTimeEl.textContent;
   document.getElementById('miniPausa').textContent = silenceRunning ? 'PAUSA' : 'CONTINUAR';
@@ -127,4 +128,5 @@ updateSilenceUI();
 document.getElementById('miniPausa').addEventListener('click', () => (silenceRunning ? pauseSilence() : startSilence()));
 document.getElementById('miniParar').addEventListener('click', resetSilence);
 document.getElementById('miniAbrir').addEventListener('click', () => Router.ir('#/pausa/silencio'));
-document.addEventListener('rota', miniLeitor);
+/* Ao ir respirar, o silêncio fica em pausa: as duas práticas não correm ao mesmo tempo */
+document.addEventListener('rota', (e) => (e.detail === 'respiracao' && silenceRunning ? pauseSilence() : miniLeitor()));
