@@ -1083,3 +1083,5 @@ body.com-leitor .screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inse
 .hora-lembrete { font: inherit; font-size: 20px; min-height: 44px; padding: 4px 16px; border-radius: 12px; border: 1px solid var(--gold-dim); background: #0d1233; color: var(--gold-light); color-scheme: dark; }
 body.nativo #somAbertura, body.nativo .apoio-topo { margin-top: env(safe-area-inset-top, 0px); }
 body.nativo .screen { padding-top: env(safe-area-inset-top, 0px); }
+/* o título começa sempre abaixo dos botões Apoio e Lembrete */
+@media (max-height: 700px) { #mensagem .hero { padding-top: 62px; } }
