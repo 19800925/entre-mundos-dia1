@@ -962,7 +962,7 @@ body { font-weight: 500; -webkit-font-smoothing: antialiased; }
 
 /* Contactos de apoio */
 #mensagem { position: relative; }
-.apoio-atalho { position: absolute; left: 10px; top: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--gold); border-radius: 22px; background: rgba(201,168,76,0.14); color: var(--gold-light); font: 600 13px 'Cinzel', serif; letter-spacing: .1em; white-space: nowrap; cursor: pointer; z-index: 2; box-shadow: 0 0 14px rgba(201,168,76,0.22); }
+.apoio-atalho { position: absolute; left: 10px; top: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--gold); border-radius: 22px; background: rgba(201,168,76,0.14); color: #fff; font: 700 13px 'Cinzel', serif; letter-spacing: .1em; white-space: nowrap; cursor: pointer; z-index: 2; box-shadow: 0 0 14px rgba(201,168,76,0.22); }
 .apoio-atalho:active { background: rgba(201,168,76,0.3); }
 .lembrete-atalho { left: auto; right: 60px; }
 #apoio > * { flex-shrink: 0; }
