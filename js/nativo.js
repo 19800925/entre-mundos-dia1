@@ -131,23 +131,46 @@
   /* mudar a hora com o lembrete ligado atualiza-o logo */
   hora.addEventListener('change', () => { if (ligado) ligar(); });
   mostrar();
-  /* atalho discreto no ecrã Hoje, do lado oposto ao do Apoio; abre uma janela pequena */
-  const janela = novo('div', 'boas-vindas');
-  janela.id = 'lembreteJanela';
-  janela.setAttribute('role', 'dialog');
-  janela.setAttribute('aria-label', 'Lembrete diário');
-  janela.append(novo('h2', '', 'LEMBRETE DIÁRIO'), estado, hora, interruptor,
-    botao('FECHAR', 'paginas-link', () => janela.remove()));
-  const atalho = botao('☾ LEMBRETE', 'apoio-atalho lembrete-atalho', () => {
-    mostrar();
-    document.querySelector('.app-shell').append(janela);
-  });
-  document.getElementById('mensagem').prepend(atalho);
-  document.addEventListener('rota', () => janela.remove());
+  /* ── Definições: um ecrã só, aberto pela roda no ecrã Hoje ── */
+  const ecra = novo('main', 'screen');
+  ecra.id = 'definicoes';
+  const bloco = (titulo, ...coisas) => {
+    const el = novo('article', 'folha-dia apoio-bloco');
+    el.append(novo('h3', '', titulo), ...coisas);
+    return el;
+  };
 
-  zona.append(
-    botao('ENTRE MUNDOS COMPLETO', 'paginas-link', async () => {
-      if ((await actualizar()).comprado) showToast('Já tens a versão completa ✦'); else oferta();
-    }));
-  document.getElementById('apoio').append(zona);
+  /* o som de abertura usa o botão que já existe (fica escondido na app) */
+  const somEstado = () => document.getElementById('somAbertura').getAttribute('aria-pressed') === 'true';
+  const som = botao('', 'pill', () => { document.getElementById('somAbertura').click(); mostrarSom(); });
+  function mostrarSom() {
+    som.textContent = somEstado() ? 'DESLIGAR' : 'LIGAR';
+    som.classList.toggle('gold', !somEstado());
+    somNota.textContent = somEstado() ? 'Ligado. Toca quando abres a app.' : 'Desligado.';
+  }
+  const somNota = novo('p', 'nota');
+  somNota.setAttribute('role', 'status');
+
+  const leitura = document.querySelector('#apoio .leitura');
+  ecra.append(
+    botao('← VOLTAR', 'paginas-link', () => Router.voltar('#/hoje')),
+    novo('header', 'section-header', 'DEFINIÇÕES'),
+    bloco('LEMBRETE DIÁRIO', estado, hora, interruptor),
+    bloco('SOM DE ABERTURA', somNota, som),
+    bloco('LEITURA', ...(leitura ? [leitura] : [])),
+    bloco('ENTRE MUNDOS COMPLETO',
+      botao('VER VERSÃO COMPLETA', 'pill', async () => {
+        if ((await actualizar()).comprado) showToast('Já tens a versão completa ✦'); else oferta();
+      }),
+      botao('RESTAURAR COMPRA', 'paginas-link', async () => {
+        showToast((await actualizar('restaurar')).comprado ? 'Está tudo aberto ✦' : 'Não encontrámos nenhuma compra.');
+      })),
+    botao('♡ APOIO E CONTACTOS', 'pill', () => Router.ir('#/apoio')),
+    botao('POLÍTICA DE PRIVACIDADE', 'paginas-link', () => Router.ir('#/privacidade')));
+  document.getElementById('privacidade').after(ecra);
+  Router.rota(/^#\/definicoes$/, () => { mostrar(); mostrarSom(); Router.abrir('definicoes').scrollTop = 0; });
+
+  const roda = botao('⚙\uFE0E', 'apoio-atalho definicoes-atalho', () => Router.ir('#/definicoes'));
+  roda.setAttribute('aria-label', 'Definições');
+  document.getElementById('mensagem').prepend(roda);
 })();

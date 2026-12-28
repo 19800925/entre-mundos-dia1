@@ -964,7 +964,6 @@ body { font-weight: 500; -webkit-font-smoothing: antialiased; }
 #mensagem { position: relative; }
 .apoio-atalho { position: absolute; left: 10px; top: 10px; min-height: 44px; padding: 0 16px; border: 0; background: none; color: #fff; font: 700 13px 'Cinzel', serif; letter-spacing: .1em; white-space: nowrap; cursor: pointer; z-index: 2; }
 .apoio-atalho:active { opacity: .6; }
-.lembrete-atalho { left: auto; right: 60px; }
 #apoio > * { flex-shrink: 0; }
 .apoio-bloco h4 { font-size: 19px; font-weight: 600; margin-top: 14px; }
 .apoio-linha p { font-size: 15px; opacity: .8; margin-bottom: 8px; }
@@ -1083,5 +1082,10 @@ body.com-leitor .screen { padding-bottom: calc(var(--nav-h) + env(safe-area-inse
 .hora-lembrete { font: inherit; font-size: 20px; min-height: 44px; padding: 4px 16px; border-radius: 12px; border: 1px solid var(--gold-dim); background: #0d1233; color: var(--gold-light); color-scheme: dark; }
 body.nativo #somAbertura, body.nativo .apoio-topo { margin-top: env(safe-area-inset-top, 0px); }
 body.nativo .screen { padding-top: env(safe-area-inset-top, 0px); }
-/* o título começa sempre abaixo dos botões Apoio e Lembrete */
-@media (max-height: 700px) { #mensagem .hero { padding-top: 62px; } }
+/* o título começa sempre abaixo do Apoio e da roda das definições */
+body.nativo #mensagem .hero { padding-top: 60px; }
+body.nativo #somAbertura { display: none; }
+.definicoes-atalho { left: auto; right: 6px; padding: 0 12px; font-size: 24px; font-weight: 400; }
+#definicoes > * { flex-shrink: 0; }
+#definicoes .apoio-bloco { text-align: center; }
+#definicoes .leitura .paginas-link { padding: 0 6px; }
