@@ -4,7 +4,7 @@ A app web vai guardada dentro de uma app nativa. O site continua igual.
 
 ## O que só tu podes fazer
 1. **Conta Apple Developer** (99 US$ por ano): developer.apple.com/programs
-2. **Contacto público**: um nome e um email para a privacidade e o apoio. Guardar numa linha em `ios/contacto.txt`.
+2. ~~Contacto público~~ feito: está na página de privacidade.
 3. **Preço** da versão completa.
 4. No App Store Connect: criar a app com o identificador `pt.entremundos.app`, aceitar o acordo de apps pagas, preencher os dados bancários e fiscais e o estatuto de comerciante (UE: os dados de quem vende ficam públicos).
 5. Criar a compra descrita em `loja.md`.

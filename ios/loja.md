@@ -29,7 +29,7 @@ Entre Mundos completo (compra única): todos os percursos, os níveis 2 a 4 e as
 A Entre Mundos não é um tratamento médico nem substitui ajuda profissional. No ecrã Apoio há contactos de ajuda em Portugal, sempre gratuitos.
 
 **URL de privacidade:** https://19800925.github.io/entre-mundos-dia1/privacidade.html
-**URL de apoio:** por definir (precisa do teu contacto)
+**URL de apoio:** https://19800925.github.io/entre-mundos-dia1/privacidade.html (secção "Contacto e apoio"; só fica ativo depois de publicado no site)
 
 ## Compra na app
 - Tipo: **Non-Consumable** (compra única)

@@ -43,8 +43,5 @@ assert antigo, "secção 'Serviços de terceiros' não encontrada"
 novo = """<h2>Compras e notificações</h2>
 <p>A compra da versão completa é feita pela Apple; não recebemos os teus dados de pagamento. O lembrete diário é criado no próprio iPhone, sem servidores.</p>
 <p>A aplicação não carrega conteúdos de terceiros. As cartas que envias por ligação abrem num site alojado no GitHub Pages, que recebe dados técnicos do pedido, como o endereço IP.</p>"""
-contacto = raiz / "ios" / "contacto.txt"
-if contacto.exists():
-    novo += f"\n<h2>Contacto</h2>\n<p>{contacto.read_text(encoding='utf-8').strip()}</p>"
 p.write_text(texto.replace(antigo.group(0), novo), encoding="utf-8")
 print("ios/www pronto")
