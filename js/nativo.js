@@ -102,21 +102,36 @@
   let guardada = null;
   try { guardada = localStorage.getItem('entreMundos.lembrete'); } catch (e) { /* sem lembrete guardado */ }
   hora.value = guardada || '09:00';
-  const estado = novo('p', 'nota', guardada ? `Lembrete ligado às ${guardada}.` : 'Uma notificação calma por dia, à hora que escolheres.');
-  zona.append(novo('h3', '', 'LEMBRETE DIÁRIO'), estado, hora,
-    botao('LIGAR', 'pill gold', async () => {
-      const [h, m] = hora.value.split(':').map(Number);
-      if (Number.isNaN(h) || Number.isNaN(m)) return;
-      if (await pedir('lembrete', { hora: h, minuto: m })) {
-        try { localStorage.setItem('entreMundos.lembrete', hora.value); } catch (e) { /* fica ligado na mesma */ }
-        estado.textContent = `Lembrete ligado às ${hora.value}.`;
-      } else estado.textContent = 'Para ligar, autoriza as notificações nas Definições do iPhone.';
-    }),
-    botao('DESLIGAR', 'paginas-link', async () => {
-      await pedir('semLembrete');
-      try { localStorage.removeItem('entreMundos.lembrete'); } catch (e) { /* nada a apagar */ }
-      estado.textContent = 'Lembrete desligado.';
-    }),
+  /* um só botão: o texto e o botão dizem sempre se o lembrete está ligado ou desligado */
+  let ligado = guardada;
+  const estado = novo('p', 'nota');
+  estado.setAttribute('role', 'status');
+  const interruptor = botao('', 'pill', () => (ligado ? desligar() : ligar()));
+  function mostrar(aviso) {
+    estado.textContent = aviso || (ligado ? `Ligado. Todos os dias às ${ligado}.` : 'Desligado. Se quiseres, uma notificação calma por dia.');
+    interruptor.textContent = ligado ? 'DESLIGAR' : 'LIGAR';
+    interruptor.classList.toggle('gold', !ligado);
+  }
+  async function ligar() {
+    const valor = hora.value;
+    const [h, m] = valor.split(':').map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return;
+    if (await pedir('lembrete', { hora: h, minuto: m })) {
+      ligado = valor;
+      try { localStorage.setItem('entreMundos.lembrete', valor); } catch (e) { /* fica ligado na mesma */ }
+      mostrar();
+    } else mostrar('Para ligar, autoriza as notificações nas Definições do iPhone.');
+  }
+  async function desligar() {
+    await pedir('semLembrete');
+    ligado = null;
+    try { localStorage.removeItem('entreMundos.lembrete'); } catch (e) { /* nada a apagar */ }
+    mostrar();
+  }
+  /* mudar a hora com o lembrete ligado atualiza-o logo */
+  hora.addEventListener('change', () => { if (ligado) ligar(); });
+  mostrar();
+  zona.append(novo('h3', '', 'LEMBRETE DIÁRIO'), estado, hora, interruptor,
     botao('ENTRE MUNDOS COMPLETO', 'paginas-link', async () => {
       if ((await actualizar()).comprado) showToast('Já tens a versão completa ✦'); else oferta();
     }));
