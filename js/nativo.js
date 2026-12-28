@@ -151,11 +151,39 @@
   const somNota = novo('p', 'nota');
   somNota.setAttribute('role', 'status');
 
+  /* aparência: escuro (o de sempre), claro "Pergaminho" ou automático, como o iPhone */
+  const claroNoIphone = window.matchMedia('(prefers-color-scheme: light)');
+  let aparencia = 'escuro';
+  try { aparencia = localStorage.getItem('entreMundos.aparencia') || 'escuro'; } catch (e) { /* fica escuro */ }
+  const opcoes = [['ESCURO', 'escuro'], ['CLARO', 'claro'], ['AUTOMÁTICO', 'auto']].map(([nome, modo]) => {
+    const b = botao(nome, 'pill', () => {
+      aparencia = modo;
+      try { localStorage.setItem('entreMundos.aparencia', modo); } catch (e) { /* só não se lembra */ }
+      aplicarAparencia();
+    });
+    b.dataset.modo_cor = modo;
+    return b;
+  });
+  async function aplicarAparencia() {
+    opcoes.forEach((b) => {
+      const sim = b.dataset.modo_cor === aparencia;
+      b.classList.toggle('gold', sim);
+      b.setAttribute('aria-pressed', sim);
+    });
+    await pedir('aparencia', { modo: aparencia });
+    document.body.classList.toggle('claro', aparencia === 'claro' || (aparencia === 'auto' && claroNoIphone.matches));
+  }
+  claroNoIphone.addEventListener('change', aplicarAparencia);
+  aplicarAparencia();
+  const escolha = novo('div', 'escolha-cor');
+  escolha.append(...opcoes);
+
   const leitura = document.querySelector('#apoio .leitura');
   ecra.append(
     botao('← VOLTAR', 'paginas-link', () => Router.voltar('#/hoje')),
     novo('header', 'section-header', 'DEFINIÇÕES'),
     bloco('LEMBRETE DIÁRIO', estado, hora, interruptor),
+    bloco('APARÊNCIA', escolha),
     bloco('SOM DE ABERTURA', somNota, som),
     bloco('LEITURA', ...(leitura ? [leitura] : [])),
     bloco('ENTRE MUNDOS COMPLETO',

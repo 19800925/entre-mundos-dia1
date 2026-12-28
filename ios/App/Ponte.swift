@@ -23,6 +23,9 @@ final class Ponte: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDelega
     func userContentController(_ controlador: WKUserContentController, didReceive mensagem: WKScriptMessage) async -> (Any?, String?) {
         guard let corpo = mensagem.body as? [String: Any], let acao = corpo["acao"] as? String else { return (nil, "pedido inválido") }
         switch acao {
+        case "aparencia":
+            UserDefaults.standard.set(corpo["modo"] as? String ?? "escuro", forKey: "aparencia")
+            return (true, nil)
         case "vibrar":
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             return (true, nil)

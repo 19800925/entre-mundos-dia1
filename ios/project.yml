@@ -28,7 +28,6 @@ targets:
           UIColorName: Fundo
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
-        UIUserInterfaceStyle: Dark
         ITSAppUsesNonExemptEncryption: false
         NSMicrophoneUsageDescription: A Entre Mundos usa o microfone apenas quando escolhes gravar uma carta em voz. A gravação fica no teu iPhone.
     settings:

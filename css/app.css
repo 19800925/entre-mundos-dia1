@@ -1090,3 +1090,35 @@ body.nativo #somAbertura { display: none; }
 #definicoes .apoio-bloco { text-align: center; }
 #definicoes .leitura .paginas-link { padding: 0 6px; }
 body.nativo #mensagem .apoio-atalho[data-apoio] { display: none; } /* na app, o Apoio abre-se nas Definições */
+
+/* ══ Tema claro "Pergaminho" (opcional, na app). O escuro continua a ser o principal ══ */
+.escolha-cor { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.escolha-cor .pill { min-width: 0; padding: 0 16px; }
+body.claro { --gold: #8a6516; --gold-light: #7a550c; --gold-dim: rgba(138,101,22,0.5); --text: #1b2150; --dim: rgba(27,33,80,0.65); --deep: #f6eedb; --mid: #efe3c6; background: #f3e9d2; color: var(--text); }
+body.claro .cosmos { background: radial-gradient(ellipse 90% 60% at 50% 30%, #fbf6e9 0%, #f3e9d2 60%, #e8dabb 100%); }
+body.claro .cosmos::before, body.claro .cosmos::after, body.claro .sparkle { display: none; }
+body.claro .hero-eye { filter: brightness(.82) saturate(1.35) contrast(1.15); }
+body.claro :is(.msg-card-home, .folha-dia, #caminhoDia, .obra, .escrita-item, .fav-item, #escritaProcura, .carta-nome) { background: rgba(255,252,243,0.75); border-color: rgba(138,101,22,0.4); color: var(--text); }
+body.claro :is(.msg-card-home)::before, body.claro :is(.msg-card-home)::after { background: #fbf6e9; }
+body.claro :is(.folha-dia textarea, #caminhoDia textarea, #cartaData, #cartaPara, .hora-lembrete) { background: #fffaf0; color: var(--text); color-scheme: light; }
+body.claro .papel textarea { background: transparent !important; color: #2e200e !important; }
+body.claro .pill.gold { background: rgba(201,168,76,0.28); }
+body.claro .apoio-atalho { color: var(--text); }
+body.claro .barra { background: rgba(27,33,80,0.14); }
+body.claro .mes span { background: rgba(27,33,80,0.07); }
+body.claro .mes span.vago { background: none; }
+body.claro :is(.boas-vindas, .festa) { background: rgba(246,238,219,0.98); }
+body.claro :is(.toast, .mini-leitor, .versao-nova) { background: #fffaf0; }
+body.claro .passo-nome { background: rgba(255,250,240,0.92); color: var(--text); }
+body.claro .bottom-nav { background: linear-gradient(#f3e8cd, #ecdfbf); border-top-color: rgba(138,101,22,0.4); }
+body.claro .bottom-nav .nav-item { color: #4a4668; }
+body.claro .bottom-nav .nav-item.active { color: #6e4c08; }
+body.claro .nav-item:not(.nav-centro) .icon svg { opacity: .85; }
+body.claro .nav-item.active:not(.nav-centro) .icon svg { opacity: 1; filter: none; }
+body.claro .nav-item:not(.nav-centro) :is(.traco, .traco *) { stroke: var(--gold); }
+body.claro .nav-item:not(.nav-centro) :is(.cheio, .ouro) { fill: var(--gold); }
+body.claro.alto-contraste { --gold: #5c3f00; --gold-light: #4a3200; --text: #000; --gold-dim: rgba(92,63,0,0.85); }
+body.claro.alto-contraste .screen, body.claro.alto-contraste :is(.nota, .dim, p, small) { color: #000; }
+body.claro #breathStage { color: #1f3f8a; }
+body.claro #breathStage strong { color: var(--text); }
+body.claro .pill { border-color: rgba(138,101,22,0.55); }
