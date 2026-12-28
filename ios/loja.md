@@ -36,7 +36,7 @@ A Entre Mundos não é um tratamento médico nem substitui ajuda profissional. N
 - ID do produto: `pt.entremundos.completo` (tem de ser exatamente este)
 - Nome: Entre Mundos completo
 - Descrição: Todos os percursos e cartas em voz
-- Preço: escolhes tu (proposta: 9,99 €)
+- Preço: **9,99 €**
 
 ## Privacidade da app
 Responder **"Não recolhemos dados"**. Sem rastreio.
