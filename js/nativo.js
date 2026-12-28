@@ -131,7 +131,21 @@
   /* mudar a hora com o lembrete ligado atualiza-o logo */
   hora.addEventListener('change', () => { if (ligado) ligar(); });
   mostrar();
-  zona.append(novo('h3', '', 'LEMBRETE DIÁRIO'), estado, hora, interruptor,
+  /* atalho discreto no ecrã Hoje, do lado oposto ao do Apoio; abre uma janela pequena */
+  const janela = novo('div', 'boas-vindas');
+  janela.id = 'lembreteJanela';
+  janela.setAttribute('role', 'dialog');
+  janela.setAttribute('aria-label', 'Lembrete diário');
+  janela.append(novo('h2', '', 'LEMBRETE DIÁRIO'), estado, hora, interruptor,
+    botao('FECHAR', 'paginas-link', () => janela.remove()));
+  const atalho = botao('☾ LEMBRETE', 'apoio-atalho lembrete-atalho', () => {
+    mostrar();
+    document.querySelector('.app-shell').append(janela);
+  });
+  document.getElementById('mensagem').prepend(atalho);
+  document.addEventListener('rota', () => janela.remove());
+
+  zona.append(
     botao('ENTRE MUNDOS COMPLETO', 'paginas-link', async () => {
       if ((await actualizar()).comprado) showToast('Já tens a versão completa ✦'); else oferta();
     }));

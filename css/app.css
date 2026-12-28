@@ -963,6 +963,7 @@ body { font-weight: 500; -webkit-font-smoothing: antialiased; }
 /* Contactos de apoio */
 #mensagem { position: relative; }
 .apoio-atalho { position: absolute; left: 6px; top: 6px; min-height: 44px; padding: 0 12px; background: none; border: 0; color: var(--gold); font: 12px 'Cinzel', serif; letter-spacing: .12em; cursor: pointer; z-index: 2; }
+.lembrete-atalho { left: auto; right: 58px; }
 #apoio > * { flex-shrink: 0; }
 .apoio-bloco h4 { font-size: 19px; font-weight: 600; margin-top: 14px; }
 .apoio-linha p { font-size: 15px; opacity: .8; margin-bottom: 8px; }
