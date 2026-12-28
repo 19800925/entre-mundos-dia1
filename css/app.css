@@ -1122,3 +1122,5 @@ body.claro.alto-contraste .screen, body.claro.alto-contraste :is(.nota, .dim, p,
 body.claro #breathStage { color: #1f3f8a; }
 body.claro #breathStage strong { color: var(--text); }
 body.claro .pill { border-color: rgba(138,101,22,0.55); }
+/* o que se escreve nas cartas é a preto, para se ler bem sobre o papel (o título continua castanho) */
+.papel textarea, .folha-dia .papel textarea, .papel .carta-texto, body.claro .papel textarea { color: #111 !important; caret-color: #111; }
