@@ -1089,3 +1089,4 @@ body.nativo #somAbertura { display: none; }
 #definicoes > * { flex-shrink: 0; }
 #definicoes .apoio-bloco { text-align: center; }
 #definicoes .leitura .paginas-link { padding: 0 6px; }
+body.nativo #mensagem .apoio-atalho[data-apoio] { display: none; } /* na app, o Apoio abre-se nas Definições */
