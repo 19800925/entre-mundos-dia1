@@ -22,7 +22,7 @@ def pedir(metodo, caminho, corpo=None):
         erros = "; ".join(x.get("detail", x.get("title", "")) for x in json.loads(e.read() or b"{}").get("errors", []))
         raise RuntimeError(f"{metodo} {caminho.split('?')[0]} -> {e.code} {erros}")
 
-def nota(t): print("::notice::" + t, flush=True)
+def nota(t): print(t, flush=True)  # o GitHub só mostra 10 avisos: o resumo vai num só
 
 falhas = []
 def tentar(nome, f):
@@ -98,5 +98,5 @@ try:
     extra = "Captura de revisão da compra: " + (r["attributes"].get("fileName", "existe") if r else "VAZIA")
 except Exception as e:
     extra = f"Captura de revisão da compra: {e}"
-nota(f"Na ficha: {estado}. {extra}")
+print(f"::notice::Na ficha: {estado}. {extra}", flush=True)
 sys.exit(1 if falhas else 0)
