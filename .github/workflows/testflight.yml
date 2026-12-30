@@ -34,7 +34,7 @@ jobs:
           cd ios
           xcodebuild -project EntreMundos.xcodeproj -scheme EntreMundos -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/em.xcarchive" \
-            DEVELOPMENT_TEAM="$TEAM" SWIFT_ACTIVE_COMPILATION_CONDITIONS=TESTE_ABERTO CURRENT_PROJECT_VERSION="${{ github.run_number }}" CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="${{ github.run_number }}" CODE_SIGNING_ALLOWED=NO \
             archive > arquivo.log 2>&1 || { grep -E "error:" arquivo.log | head -30; exit 1; }
       - name: Assinar e enviar
         run: |
