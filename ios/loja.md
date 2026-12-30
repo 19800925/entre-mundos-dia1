@@ -45,7 +45,7 @@ Responder **"Não recolhemos dados"**. Sem rastreio.
 Responder com verdade ao questionário. A app fala de bem-estar emocional (ansiedade, tristeza) e tem contactos de apoio; não tem chat público, compras aleatórias, jogo nem conteúdo adulto.
 
 ## Notas para a revisão (em inglês, campo "Notes")
-Entre Mundos is a wellbeing and reflection journal in European Portuguese. It includes guided multi-day paths with writing prompts, sealed letters to your future self (text or voice), guided breathing, a silence timer with sounds, a mood log and a daily local reminder. The "Oráculo" tab is a book of original reflective messages; the app makes no predictions and offers no fortune telling. All content is bundled and works offline. No account is needed and no data is collected. The full version is a single non-consumable purchase (tab Hoje > Apoio > "Entre Mundos completo"), with Restore. Microphone is used only to record voice letters, stored on device.
+Entre Mundos is a wellbeing and reflection journal in European Portuguese. It includes guided multi-day paths with writing prompts, sealed letters to your future self (text or voice), guided breathing, a silence timer with sounds, a mood log and a daily local reminder. The "Oráculo" tab is a book of original reflective messages; the app makes no predictions and offers no fortune telling. All content is bundled and works offline. No account is needed and no data is collected. The full version is a single non-consumable purchase (gear icon at the top right of the first screen > "VER VERSÃO COMPLETA"), with Restore. Microphone is used only to record voice letters, stored on device.
 
 ## Capturas de ecrã
 Tirar no teu iPhone (pela TestFlight) ou no simulador: Hoje, Caminhos, Cartas, Respirar, Oráculo.
