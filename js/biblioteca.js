@@ -131,7 +131,7 @@
       b.setAttribute('aria-pressed', sugerido === p.id);
       opcoes.append(b);
     });
-    escolher.append(opcoes, novo('p', 'nota', 'É apenas uma sugestão, não um diagnóstico. Podes escolher qualquer percurso.'));
+    escolher.append(opcoes, novo('p', 'nota', `É apenas uma sugestão, não um diagnóstico.${Site.gratuito ? '' : ' Podes escolher qualquer percurso.'}`));
     lista.append(escolher);
 
     PERCURSOS.forEach((p) => {

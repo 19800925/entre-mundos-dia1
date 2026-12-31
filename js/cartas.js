@@ -366,7 +366,7 @@
       recentes.filter(porAbrir).forEach((c) => ecra.append(cartao(c, aberta)));
       const env = criarEnvelope();
       env.addEventListener('click', () => ir('escrever'));
-      ecra.append(escolha('irEscrever', 'ESCREVER-ME UMA CARTA', 'Escreve ou fala. Abre quando quiseres.', 'COMEÇAR ✦', 'escrever', env),
+      ecra.append(escolha('irEscrever', 'ESCREVER-ME UMA CARTA', Site.gratuito ? 'Escreve e abre quando quiseres.' : 'Escreve ou fala. Abre quando quiseres.', 'COMEÇAR ✦', 'escrever', env),
         escolha('irArquivo', 'AS MINHAS CARTAS', resumo(recentes), 'VER O ARQUIVO', 'arquivo'),
         escolha('irAlguem', 'UMA CARTA PARA ALGUÉM', 'Ao acaso, em envelope fechado.', 'ENVIAR ✦', 'alguem'));
     } else if (vista === 'escrever') {

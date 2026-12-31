@@ -4,7 +4,7 @@
    Quem já tinha começado um percurso pode acabá-lo e rever tudo o que fez.
 ══════════════════════════════════ */
 const Site = (() => {
-  if (window.webkit?.messageHandlers?.em) return { fechado: () => false, aviso: () => {} };
+  if (window.webkit?.messageHandlers?.em) return { gratuito: false, fechado: () => false, aviso: () => {} };
 
   const LISTA = 'entreMundos.jaComecados.v1';
   const ler = (chave) => {
@@ -77,5 +77,5 @@ const Site = (() => {
     aviso();
   }, true);
 
-  return { fechado, aviso };
+  return { gratuito: true, fechado, aviso };
 })();
