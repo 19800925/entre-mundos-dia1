@@ -70,7 +70,8 @@
   document.addEventListener('rota', async () => {
     await pronto;
     if (!loja.comprado && PAGOS.test(location.hash)) {
-      Router.ir('#/caminhos', { substituir: true });
+      /* nos níveis da Calma volta ao nível 1, que é grátis; senão a Calma ficava presa no nível pago */
+      Router.ir(/^#\/caminhos\/calma\d/.test(location.hash) ? '#/caminhos/calma' : '#/caminhos', { substituir: true });
       oferta();
     }
   });
