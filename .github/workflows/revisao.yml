@@ -1,0 +1,20 @@
+name: Preparar a revisão na App Store
+# Só corre quando o ramo revisao é atualizado
+on:
+  push:
+    branches: [revisao]
+permissions:
+  contents: read
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt==2.10.1 cryptography
+      - name: Trocar a compilação e as notas
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 ios/preparar_revisao.py
