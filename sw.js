@@ -1,10 +1,11 @@
 /* Entre Mundos: funcionamento sem internet.
    Com internet usa sempre a versão mais recente; sem internet usa a cópia guardada. */
-const CACHE = 'entre-mundos-v64';
+const CACHE = 'entre-mundos-v65';
 const FICHEIROS = [
   'js/apoio.js',
   'js/router.js',
   'js/motor.js',
+  'js/site.js',
   'js/hoje.js',
   'js/imagem.js',
   'privacidade.html',

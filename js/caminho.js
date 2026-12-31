@@ -49,6 +49,7 @@
 
   const idNivel = (n) => (n === 1 ? 'calma' : `calma${n}`);
   function mudarNivel(n) {
+    if (Site.fechado(idNivel(n))) { Site.aviso(); return; }
     Router.ir(`#/caminhos/${idNivel(n)}`);
   }
 

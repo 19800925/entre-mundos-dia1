@@ -1,5 +1,10 @@
 # Alterações
 
+## Publicado a 31 de dezembro de 2026
+
+- O site fica com a parte gratuita, igual à da app. Os percursos pagos, os níveis 2 a 4 e as cartas em voz mostram "Em breve na app"
+- Quem já tinha começado um percurso pode acabá-lo; nada do que está guardado é apagado
+
 ## Publicado a 27 de dezembro de 2026
 
 - Política de privacidade e aviso de saúde

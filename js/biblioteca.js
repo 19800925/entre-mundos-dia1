@@ -113,6 +113,7 @@
   }
 
   function iniciar(p) {
+    if (Site.fechado(p.id)) { Site.aviso(); return; }
     if (p.id !== 'calma' && !estado(p.id).inicio && !mudar(p.id, (e) => { e.inicio = hoje(); })) return;
     Router.ir(`#/caminhos/${p.id === 'calma' ? 'calma-atual' : p.id}`); /* a Calma abre no nível em que estás */
   }
@@ -146,7 +147,8 @@
         /* a Calma só fica "vista" quando o último nível estiver concluído */
         const porSubir = p.id === 'calma' && completo(p, e) && !estado('calma4').historico.length;
         const rotulo = porSubir ? 'CONTINUAR' : completo(p, e) ? 'VER PERCURSO' : e.inicio ? 'CONTINUAR' : 'INICIAR PERCURSO';
-        c.append(botao(rotulo, 'pill gold', () => iniciar(p)));
+        const fechado = Site.fechado(p.id);
+        c.append(botao(fechado ? 'EM BREVE NA APP' : rotulo, fechado ? 'pill' : 'pill gold', () => iniciar(p)));
       }
       lista.append(c);
     });
