@@ -3,6 +3,9 @@
 Aplicação de orientação diária, reflexão e tranquilidade, em português de Portugal.
 PWA em HTML, CSS e JavaScript, sem frameworks, publicada no GitHub Pages.
 
+> **© Todos os direitos reservados.** Este projeto não é de código aberto. Não é permitido copiar
+> nem reutilizar o código, os textos, as imagens ou os sons sem autorização. Ver [LICENSE](LICENSE).
+
 ## O que existe
 
 - Mensagem do dia, afirmação do dia e check-in emocional
