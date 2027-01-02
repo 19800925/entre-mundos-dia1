@@ -142,7 +142,7 @@
       }
       c.append(novo('p', 'duracao', `${p.duracao} DIAS`), novo('p', 'descricao', p.descricao), novo('p', 'objetivo', p.objetivo));
       const e = estado(p.id);
-      if (p.id !== 'calma' && !p.dias) c.append(novo('p', 'breve', 'Em preparação'));
+      if (p.id !== 'calma' && !p.dias && !Site.fechado(p.id)) c.append(novo('p', 'breve', 'Em preparação'));
       else {
         /* a Calma só fica "vista" quando o último nível estiver concluído */
         const porSubir = p.id === 'calma' && completo(p, e) && !estado('calma4').historico.length;
@@ -156,6 +156,8 @@
       novo('p', 'nota', 'Um espaço de bem-estar. Não substitui acompanhamento psicológico ou médico. Para sempre que te sentires desconfortável.'));
   }
 
+  const verTextos = () => $('caminhoTextos').click();
+
   function listaEmCurso(lista) {
     const abertos = todosOsPercursos().filter((p) => emCurso(p, estado(p.id)));
     if (!abertos.length) lista.append(novo('p', 'vazio', 'Ainda não começaste nenhum percurso. Quando quiseres, ele espera por ti.'));
@@ -165,7 +167,9 @@
       const c = cartaoBase(p);
       c.append(novo('p', 'duracao', `DIA ${n + 1} DE ${p.duracao}`), barra(n, p.duracao),
         novo('p', 'objetivo', `${n} ${n === 1 ? 'dia concluído' : 'dias concluídos'} · começado a ${data(e.inicio)}`),
-        botao('CONTINUAR', 'pill gold', () => Router.ir(`#/caminhos/${p.id}`)));
+        ...(Site.fechado(p.id)
+          ? [novo('p', 'nota', 'A continuação deste percurso fica na app. O que escreveste continua guardado.'), botao('VER OS MEUS TEXTOS', 'pill', verTextos)]
+          : [botao('CONTINUAR', 'pill gold', () => Router.ir(`#/caminhos/${p.id}`))]));
       lista.append(c);
     });
   }
@@ -209,7 +213,11 @@
       return;
     }
     const p = percurso(id);
-    if (!p || !p.dias) { Router.ir('#/caminhos', { substituir: true }); return; }
+    if (!p || !p.dias) {
+      Router.ir('#/caminhos', { substituir: true });
+      if (p && Site.fechado(id)) Site.aviso();
+      return;
+    }
     const e = estado(id);
     const v = volta ?? e.volta;
     const n = v === e.volta ? e.feitos.length : p.duracao;
@@ -348,15 +356,17 @@
     img.src = p.simbolo;
     img.alt = '';
     pagina.append(botao('← BIBLIOTECA', 'paginas-link', () => Router.ir('#/caminhos')), img,
-      novo('header', 'section-header', p.nome.toUpperCase()),
-      novo('p', 'fim-mensagem', `«${p.final || 'Sete passos, um caminho inteiro. Volta a ele sempre que precisares.'}»`));
+      novo('header', 'section-header', p.nome.toUpperCase()));
+    const fechado = Site.fechado(id);
+    if (!fechado) pagina.append(novo('p', 'fim-mensagem', `«${p.final || 'Sete passos, um caminho inteiro. Volta a ele sempre que precisares.'}»`));
     const c = novo('article', 'folha-dia');
     c.append(novo('p', '', p.resumo || p.objetivo),
       novo('p', 'mensagem', `${p.duracao} dias concluídos`));
     if (h) c.append(novo('p', 'nota', `De ${data(h.inicio)} a ${data(h.fim)}`));
-    c.append(botao('REVER AS REFLEXÕES', 'pill', () => Router.ir(id.startsWith('calma') ? `#/caminhos/${id}` : `#/caminhos/${id}/dia/1/volta/${volta}`)),
-      botao('REPETIR O PERCURSO', 'pill', () => repetir(p)),
-      botao('REGRESSAR À BIBLIOTECA', 'pill gold', () => Router.ir('#/caminhos')));
+    if (fechado) c.append(botao('VER OS MEUS TEXTOS', 'pill', verTextos));
+    else c.append(botao('REVER AS REFLEXÕES', 'pill', () => Router.ir(id.startsWith('calma') ? `#/caminhos/${id}` : `#/caminhos/${id}/dia/1/volta/${volta}`)),
+      botao('REPETIR O PERCURSO', 'pill', () => repetir(p)));
+    c.append(botao('REGRESSAR À BIBLIOTECA', 'pill gold', () => Router.ir('#/caminhos')));
     pagina.append(c);
   }
 

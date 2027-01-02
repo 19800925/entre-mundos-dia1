@@ -1,32 +1,13 @@
 /* ══════════════════════════════════
    SITE: a parte paga só existe na app. Dentro da app isto não faz nada
    (lá é o js/nativo.js que trata da compra).
-   Quem já tinha começado um percurso pode acabá-lo e rever tudo o que fez.
+   O que cada pessoa escreveu e concluiu continua guardado e pode ser sempre lido.
 ══════════════════════════════════ */
 const Site = (() => {
   if (window.webkit?.messageHandlers?.em) return { gratuito: false, fechado: () => false, aviso: () => {} };
 
-  const LISTA = 'entreMundos.jaComecados.v1';
-  const ler = (chave) => {
-    try { return JSON.parse(localStorage.getItem(chave) || 'null'); } catch (e) { return null; }
-  };
-  const nivelCalma = (id) => (/^calma[2-4]$/.test(id) ? ler(`entreMundos.caminho${id.slice(5)}.v1`) : null);
-  const progresso = (id) => nivelCalma(id) || (ler('entreMundos.biblioteca.v1') || {})[id] || {};
-  const comecou = (e) => !!(e.inicio || e.feitos?.length || e.historico?.length || Object.keys(e.tarefa || {}).length);
-
-  /* Na primeira visita depois desta mudança, regista o que cada pessoa já tinha começado */
-  let comecados = ler(LISTA);
-  if (!Array.isArray(comecados)) {
-    comecados = ['calma2', 'calma3', 'calma4', ...Object.keys(ler('entreMundos.biblioteca.v1') || {})].filter((id) => comecou(progresso(id)));
-    try { localStorage.setItem(LISTA, JSON.stringify(comecados)); } catch (e) { /* volta a ver na próxima visita */ }
-  }
-
-  function fechado(id) {
-    if (id === 'calma' || id === 'calma-atual' || comecados.includes(id)) return false;
-    /* dias já concluídos (por exemplo, repostos de uma cópia) também dão acesso */
-    const e = progresso(id);
-    return !(e.feitos?.length || e.historico?.length);
-  }
+  /* Os textos pagos não estão no site: só o nível 1 da Calma se abre */
+  const fechado = (id) => id !== 'calma' && id !== 'calma-atual';
 
   function aviso() {
     document.getElementById('versaoCompleta')?.remove();
@@ -52,15 +33,10 @@ const Site = (() => {
 
   /* Um endereço aberto diretamente também não passa */
   document.addEventListener('rota', () => {
+    if (/\/fim\/\d+$/.test(location.hash)) return; /* o encerramento de um percurso já feito */
     const id = /^#\/caminhos\/([a-z0-9-]+)/.exec(location.hash)?.[1];
     if (!id || !fechado(id)) return;
-    let destino = '#/caminhos';
-    if (/^calma[2-4]$/.test(id)) { /* volta ao nível mais alto que está aberto */
-      let n = Number(id.slice(5)) - 1;
-      while (n > 1 && fechado(`calma${n}`)) n -= 1;
-      destino = `#/caminhos/calma${n > 1 ? n : ''}`;
-    }
-    Router.ir(destino, { substituir: true });
+    Router.ir(/^calma[2-4]$/.test(id) ? '#/caminhos/calma' : '#/caminhos', { substituir: true });
     aviso();
   });
 

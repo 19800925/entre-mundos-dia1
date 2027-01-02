@@ -2,11 +2,12 @@
    CAMINHOS DE REGRESSO A TI · Recuperar a calma (guardado só neste telemóvel)
 ══════════════════════════════════ */
 (() => {
+  /* Os níveis 2 a 4 só existem na app. Aqui fica a chave, para se saber o que já foi feito */
   const NIVEIS = {
     1: { chave: 'entreMundos.caminho.v1', dias: caminhoCalma, medalhas: medalhasCalma, final: perguntaFinal, img: 'medalha', nome: 'Recuperar a calma', fundo: '', legenda: 'Um caminho de 7 dias.' },
-    2: { chave: 'entreMundos.caminho2.v1', dias: caminhoCalma2, medalhas: medalhasCalma2, final: perguntaFinal2, img: 'medalha2', nome: 'Recuperar a calma · Nível 2', fundo: "url('caminho-fundo-2.webp')", legenda: 'Nível 2: ir mais fundo em ti.' },
-    3: { chave: 'entreMundos.caminho3.v1', dias: caminhoCalma3, medalhas: medalhasCalma3, final: perguntaFinal3, img: 'medalha3', nome: 'Recuperar a calma · Nível 3', fundo: "url('caminho-fundo-3.webp')", legenda: 'Nível 3: ser gentil contigo.' },
-    4: { chave: 'entreMundos.caminho4.v1', dias: caminhoCalma4, medalhas: medalhasCalma4, final: perguntaFinal4, img: 'medalha4', nome: 'Recuperar a calma · Nível 4', fundo: "url('caminho-fundo-4.webp')", legenda: 'Nível 4: viver com sentido.' },
+    2: { chave: 'entreMundos.caminho2.v1' },
+    3: { chave: 'entreMundos.caminho3.v1' },
+    4: { chave: 'entreMundos.caminho4.v1' },
   };
   let nivel = 1;
   const N = () => NIVEIS[nivel];
@@ -41,11 +42,11 @@
   };
   const completou = (n) => {
     const d = lerNivel(n);
-    return !!(d.historico?.length || d.feitos?.length >= NIVEIS[n].dias.length);
+    return !!(d.historico?.length || d.feitos?.length >= 7);
   };
   const desbloqueado = (n) => n === 1 || (desbloqueado(n - 1) && completou(n - 1));
   /* abre no nível mais alto já começado */
-  [2, 3, 4].forEach((n) => { if (desbloqueado(n) && (lerNivel(n).feitos?.length || lerNivel(n).tarefa)) nivel = n; });
+  [2, 3, 4].forEach((n) => { if (!Site.fechado(`calma${n}`) && desbloqueado(n) && (lerNivel(n).feitos?.length || lerNivel(n).tarefa)) nivel = n; });
 
   const idNivel = (n) => (n === 1 ? 'calma' : `calma${n}`);
   function mudarNivel(n) {
@@ -381,7 +382,7 @@
 
   document.addEventListener('abrir-calma', (e) => {
     const { nivel: pedido, dia } = e.detail || {};
-    if (pedido && desbloqueado(pedido)) nivel = pedido;
+    if (pedido && !Site.fechado(idNivel(pedido)) && desbloqueado(pedido)) nivel = pedido;
     entrar(dia);
   });
   $('escritaVoltar').addEventListener('click', () => Router.voltar('#/caminhos'));

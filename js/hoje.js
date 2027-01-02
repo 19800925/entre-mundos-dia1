@@ -26,9 +26,10 @@
   /* O primeiro percurso começado e ainda por concluir */
   function percursoEmCurso() {
     const biblioteca = ler('entreMundos.biblioteca.v1') || {};
-    const p = PERCURSOS.find((x) => x.id !== 'calma' && biblioteca[x.id]?.inicio && biblioteca[x.id].feitos.length < x.duracao);
+    const p = PERCURSOS.find((x) => !Site.fechado(x.id) && x.id !== 'calma' && biblioteca[x.id]?.inicio && biblioteca[x.id].feitos.length < x.duracao);
     if (p) return p.id;
     const calma = [4, 3, 2, 1].find((n) => {
+      if (n > 1 && Site.fechado(`calma${n}`)) return false;
       const c = ler(`entreMundos.caminho${n > 1 ? n : ''}.v1`);
       return c && (c.feitos?.length || c.tarefa?.dia !== undefined) && (c.feitos?.length || 0) < 7;
     });

@@ -1,5 +1,11 @@
 # Alterações
 
+## Publicado a 2 de janeiro de 2027
+
+- Os textos dos percursos pagos e dos níveis 2 a 4 saíram do site: só existem na app
+- As reflexões, as medalhas e os percursos concluídos de cada pessoa continuam guardados
+- Não juntar este ramo ao da app: `data/percursos.js` e `data/caminhos.js` são agora diferentes nos dois
+
 ## Publicado a 31 de dezembro de 2026
 
 - O site fica com a parte gratuita, igual à da app. Os percursos pagos, os níveis 2 a 4 e as cartas em voz mostram "Em breve na app"
